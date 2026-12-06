@@ -1,0 +1,14 @@
+{
+  "algo": "ppo",
+  "type": "ppo",
+  "seed_model": "ppo_seed3",
+  "best_reward": -1872.19,
+  "activation": "tanh",
+  "layer_sizes": [
+    5,
+    64,
+    64,
+    3
+  ],
+  "num_layers": 3
+}

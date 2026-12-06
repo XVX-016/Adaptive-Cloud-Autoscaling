@@ -1,0 +1,14 @@
+{
+  "algo": "dqn_stable",
+  "type": "dqn",
+  "seed_model": "dqn_seed3_stable",
+  "best_reward": -2045.23,
+  "activation": "relu",
+  "layer_sizes": [
+    5,
+    64,
+    64,
+    3
+  ],
+  "num_layers": 3
+}
