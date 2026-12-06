@@ -1,0 +1,66 @@
+seed: 42
+
+env:
+  max_vms: 20
+  min_vms: 1
+  initial_vms: 2
+  startup_delay: 2
+  episode_len: 500
+  vm_capacity: 50.0
+  vm_cost_per_step: 1.0
+  sla_latency_threshold: 100.0
+  max_queue_len: 1000.0
+  base_latency_ms: 10.0
+  queue_latency_factor: 0.5
+  trend_window: 5
+
+reward:
+  w_cost: 0.5
+  w_latency: 0.05
+  w_sla: 1.0
+  sla_penalty: 50.0
+  w_scale: 0.0
+
+stable:
+  w_scale: 2.0
+  model_suffix: "_stable"
+
+workload:
+  base_rate: 120.0
+  cycle_amplitude: 80.0
+  cycle_period: 100
+  spike_prob: 0.03
+  spike_magnitude: 200.0
+  spike_duration: 8
+  unseen_cycle_amplitude: 130.0
+  unseen_cycle_period: 75
+  unseen_spike_prob: 0.06
+  unseen_spike_magnitude: 280.0
+  unseen_spike_duration: 10
+
+baseline:
+  scale_up_threshold: 0.75
+  scale_down_threshold: 0.30
+  cooldown_steps: 3
+
+train:
+  total_timesteps: 100000
+  n_seeds: 5
+  train_seeds: [0, 1, 2, 3, 4]
+  eval_seeds: [100, 101, 102, 103, 104]
+  eval_freq: 5000
+  dqn:
+    learning_rate: 0.0005
+    buffer_size: 50000
+    batch_size: 64
+    gamma: 0.99
+    exploration_fraction: 0.2
+    target_update_interval: 500
+  ppo:
+    learning_rate: 0.0003
+    n_steps: 1024
+    batch_size: 64
+    gamma: 0.99
+    gae_lambda: 0.95
+    ent_coef: 0.01
+    clip_range: 0.2
