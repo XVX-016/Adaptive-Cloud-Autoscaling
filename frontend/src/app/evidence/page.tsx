@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Download, Terminal, FileText } from "lucide-react";
+import Link from "next/link";
+import { Download, Terminal, FileText, ClipboardList } from "lucide-react";
 import { ResultRow, CurvesData, SpikeRow, formatNum } from "@/lib/types";
 import { ResultsTables } from "@/components/evidence/results-tables";
 import { LearningCurvesChart } from "@/components/evidence/learning-curves-chart";
@@ -180,6 +181,100 @@ export default function EvidencePage() {
 python scripts/evaluate.py --config configs/config.yaml
 python scripts/export_web_data.py`}
           </pre>
+        </div>
+      </div>
+
+      {/* Rubric Map */}
+      <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 sm:p-6 space-y-4">
+        <div className="flex items-center gap-2 text-base font-semibold text-neutral-900 dark:text-neutral-100">
+          <ClipboardList className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+          <h3>Rubric Map</h3>
+        </div>
+        <p className="text-xs text-neutral-600 dark:text-neutral-400">
+          Quick index mapping typical evaluation criteria to the corresponding pages and repository files.
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr className="border-b border-neutral-200 dark:border-neutral-800 text-xs text-neutral-500 dark:text-neutral-400">
+                <th className="py-2 pr-4 font-medium">Criterion</th>
+                <th className="py-2 pr-4 font-medium">Where to View (App)</th>
+                <th className="py-2 font-medium">Repository File</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs sm:text-sm">
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Problem Definition</td>
+                <td className="py-2.5 pr-4">
+                  <Link href="/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                    Overview (/)
+                  </Link>
+                </td>
+                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                  src/env/autoscale_env.py
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Novelty</td>
+                <td className="py-2.5 pr-4">
+                  <Link href="/simulator" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                    Simulator (/simulator)
+                  </Link>
+                </td>
+                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                  configs/config.yaml
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Method</td>
+                <td className="py-2.5 pr-4">
+                  <Link href="/simulator" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                    Simulator (/simulator)
+                  </Link>
+                </td>
+                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                  src/agents/
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Experiments</td>
+                <td className="py-2.5 pr-4">
+                  <Link href="/evidence" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                    Evidence (/evidence)
+                  </Link>
+                </td>
+                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                  scripts/evaluate.py
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Reproducibility</td>
+                <td className="py-2.5 pr-4">
+                  <Link href="/evidence" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                    Evidence (/evidence)
+                  </Link>
+                </td>
+                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                  scripts/train.py
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Limitations</td>
+                <td className="py-2.5 pr-4">
+                  <Link href="/limitations" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                    Limitations (/limitations)
+                  </Link>
+                  {" · "}
+                  <Link href="/replay" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+                    Replay (/replay)
+                  </Link>
+                </td>
+                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                  backend/app/main.py
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

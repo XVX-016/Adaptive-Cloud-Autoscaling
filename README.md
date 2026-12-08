@@ -1,5 +1,9 @@
 # Safe Multi-Objective RL for Adaptive Cloud Autoscaling
 
+## Live Demo
+- **Frontend (Vercel)**: `https://rl-autoscaler.vercel.app` *(placeholder — replace with your Vercel URL)*
+- **Backend API (Render)**: `https://rl-autoscaler-api.onrender.com` *(placeholder — replace with your Render URL)*
+
 ## Overview
 This project trains Reinforcement Learning agents (DQN and PPO) to autoscale cloud virtual machines (VMs) under non-stationary workloads, balancing VM cost, request latency, and Service Level Agreement (SLA) violations, and compares them against a tuned rule-based threshold autoscaler.
 
@@ -88,13 +92,46 @@ This project trains Reinforcement Learning agents (DQN and PPO) to autoscale clo
 - Results are from 5 training seeds; the ablation used 3.
 
 ## Reproduce
-Install dependencies:
+Install training/evaluation dependencies:
 ```bash
 pip install -r requirements.txt
 ```
-Run the interactive dashboard:
+Run the legacy Streamlit dashboard:
 ```bash
 streamlit run src/dashboard/app.py
+```
+
+### Local Web App (Backend + Frontend)
+**Backend (FastAPI):**
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+**Frontend (Next.js):**
+```bash
+cd frontend
+cp .env.example .env.local   # sets NEXT_PUBLIC_API_URL=http://localhost:8000
+npm install
+npm run dev
+```
+
+## Deployment
+### Backend on Render
+1. Connect this repository to Render and use the root [`render.yaml`](render.yaml) Blueprint (or create a Web Service with `rootDir: backend`).
+2. Render will run `pip install -r requirements.txt` and start `uvicorn app.main:app --host 0.0.0.0 --port $PORT` with health check `/api/health`.
+3. Set `ALLOWED_ORIGINS` to your deployed Vercel frontend URL (e.g. `https://rl-autoscaler.vercel.app`).
+
+### Frontend on Vercel
+1. Import this repository in Vercel and set the **Root Directory** to `frontend`.
+2. Add the environment variable `NEXT_PUBLIC_API_URL` pointing to your Render backend URL (e.g. `https://rl-autoscaler-api.onrender.com`).
+3. Deploy.
+
+### Smoke Test
+Verify a deployed backend with the dependency-free smoke script:
+```bash
+python scripts/smoke_test.py --url https://rl-autoscaler-api.onrender.com
 ```
 
 ## Repo Structure

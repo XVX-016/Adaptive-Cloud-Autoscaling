@@ -33,10 +33,16 @@ export interface PolicyStyle {
 
 export const POLICY_STYLES: Record<string, PolicyStyle> = {
   Threshold: { color: "#71717a", dashed: false, label: "Threshold" },
+  threshold: { color: "#71717a", dashed: false, label: "Threshold" },
+  threshold_stable: { color: "#71717a", dashed: true, label: "Threshold (stable)" },
   DQN: { color: "#d97706", dashed: false, label: "DQN" },
+  dqn: { color: "#d97706", dashed: false, label: "DQN" },
   DQN_stable: { color: "#d97706", dashed: true, label: "DQN (stable)" },
+  dqn_stable: { color: "#d97706", dashed: true, label: "DQN (stable)" },
   PPO: { color: "#4f46e5", dashed: false, label: "PPO" },
+  ppo: { color: "#4f46e5", dashed: false, label: "PPO" },
   PPO_stable: { color: "#4f46e5", dashed: true, label: "PPO (stable)" },
+  ppo_stable: { color: "#4f46e5", dashed: true, label: "PPO (stable)" },
 };
 
 export function getPolicyStyle(policy: string): PolicyStyle {
