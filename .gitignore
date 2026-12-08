@@ -13,3 +13,5 @@ results/logs/
 .agent/
 GOAL.md
 goal.d
+!backend/app/env/
+!backend/app/env/**
