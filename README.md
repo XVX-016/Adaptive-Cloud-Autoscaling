@@ -153,3 +153,7 @@ results/plots/               # Generated comparison and diagnostic figures
 3. Qiu, H., et al. (2023). *AWARE: Automate Workload Autoscaling with Reinforcement Learning in Production Cloud Systems*. USENIX ATC 2023.
 4. *DRe-SCale: Deep Reinforcement Learning for Cloud Autoscaling* (reference benchmark).
 5. *Calibrated Baselines for RL Cloud Autoscaling* (benchmark paper).
+
+## Trace Replay Note
+
+The Azure Functions 2019 preset (`frontend/public/traces/azure_functions_2019_d01.csv`) represents serverless function traffic, not web server traffic, and percentile mapping rescales it to the environment's normalized load range. As a result, Trace Replay demonstrates how the trained policies cope with a real traffic shape rather than real capacity numbers.

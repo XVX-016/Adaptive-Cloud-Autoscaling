@@ -32,9 +32,16 @@ const SPEED_OPTIONS = [1, 2, 4, 8];
 
 const PRESET_TRACES = [
   {
+    id: "azure_functions_2019_d01",
+    label: "Azure Functions 2019, day 1 (real trace)",
+    path: "/traces/azure_functions_2019_d01.csv",
+    note: "Per-minute total invocations across a sample of Azure Functions apps, July 2019. Source: Azure Public Dataset, CC-BY. Shahrad et al., 'Serverless in the Wild', USENIX ATC 2020.",
+  },
+  {
     id: "synthetic_sample",
-    label: "Synthetic Sample (60 rows, diurnal + burst)",
+    label: "Synthetic Sample (synthetic traffic, 60 rows, diurnal + burst)",
     path: "/traces/synthetic_sample.csv",
+    note: null as string | null,
   },
 ];
 
@@ -233,7 +240,7 @@ export default function ReplayPage() {
       {/* Header */}
       <div className="space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
-          Real-World Trace Replay
+          Trace Replay
         </h1>
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
           Test trained autoscaling policies on external or custom request-rate
@@ -303,17 +310,24 @@ export default function ReplayPage() {
             </div>
 
             {sourceMode === "preset" ? (
-              <select
-                value={selectedPreset}
-                onChange={(e) => setSelectedPreset(e.target.value)}
-                className="w-full rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 px-3 py-2 text-sm text-neutral-900 dark:text-neutral-100"
-              >
-                {PRESET_TRACES.map((t) => (
-                  <option key={t.id} value={t.path}>
-                    {t.label}
-                  </option>
-                ))}
-              </select>
+              <div className="space-y-1.5">
+                <select
+                  value={selectedPreset}
+                  onChange={(e) => setSelectedPreset(e.target.value)}
+                  className="w-full rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 px-3 py-2 text-sm text-neutral-900 dark:text-neutral-100"
+                >
+                  {PRESET_TRACES.map((t) => (
+                    <option key={t.id} value={t.path}>
+                      {t.label}
+                    </option>
+                  ))}
+                </select>
+                {PRESET_TRACES.find((p) => p.path === selectedPreset)?.note && (
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    {PRESET_TRACES.find((p) => p.path === selectedPreset)?.note}
+                  </p>
+                )}
+              </div>
             ) : (
               <div className="text-xs text-neutral-600 dark:text-neutral-400">
                 {uploadedFileName ? (
@@ -339,7 +353,11 @@ export default function ReplayPage() {
             {parsedTrace && !traceError && (
               <p className="text-xs text-emerald-700 dark:text-emerald-400">
                 Validated {parsedTrace.rawRows} rows → resampled to{" "}
-                {parsedTrace.resampled.length} fixed steps.
+                {parsedTrace.resampled.length} fixed steps
+                {parsedTrace.minutesPerStep !== null && (
+                  <> (1 step = {formatNum(parsedTrace.minutesPerStep, 2)} minutes)</>
+                )}
+                .
               </p>
             )}
           </div>

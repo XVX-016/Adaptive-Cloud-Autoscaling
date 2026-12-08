@@ -31,7 +31,8 @@ function SimulatorContent() {
   // Initialize from URL query string
   const initialMode =
     searchParams.get("mode") === "unseen" ? "unseen" : "train";
-  const initialSeedRaw = Number(searchParams.get("seed"));
+  const seedParam = searchParams.get("seed");
+  const initialSeedRaw = seedParam !== null && seedParam !== "" ? Number(seedParam) : Number.NaN;
   const initialSeed =
     Number.isFinite(initialSeedRaw) && initialSeedRaw >= 0
       ? Math.floor(initialSeedRaw)
@@ -293,6 +294,9 @@ function SimulatorContent() {
               onChange={(e) => handleSeedChange(e.target.value)}
               className="w-full rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 px-3 py-2 text-sm text-neutral-900 dark:text-neutral-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
+            <p className="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400">
+              Evaluation seeds are 100-104; seeds 0-4 were used in training.
+            </p>
           </div>
 
           {/* Run Button */}
@@ -446,6 +450,16 @@ function SimulatorContent() {
                 </button>
               ))}
             </div>
+            {meta?.model_seeds && Object.keys(meta.model_seeds).length > 0 && (
+              <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
+                Best-seed checkpoints loaded from{" "}
+                <code className="font-mono text-[11px]">/api/meta</code>:{" "}
+                {Object.entries(meta.model_seeds)
+                  .map(([policy, modelSeed]) => `${getPolicyStyle(policy).label} (seed ${modelSeed})`)
+                  .join(", ")}
+                .
+              </p>
+            )}
           </div>
 
           {/* Three Aligned Charts */}
@@ -537,6 +551,16 @@ function SimulatorContent() {
                 );
               })}
             </div>
+            {meta?.model_seeds && Object.keys(meta.model_seeds).length > 0 && (
+              <p className="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
+                Best-seed checkpoints loaded from{" "}
+                <code className="font-mono text-[11px]">/api/meta</code>:{" "}
+                {Object.entries(meta.model_seeds)
+                  .map(([policy, modelSeed]) => `${getPolicyStyle(policy).label} (seed ${modelSeed})`)
+                  .join(", ")}
+                .
+              </p>
+            )}
           </div>
 
           {/* How to read this collapsible */}

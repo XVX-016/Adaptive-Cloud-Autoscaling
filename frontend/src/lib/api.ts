@@ -22,6 +22,7 @@ export interface MetaResponse {
   policies: string[];
   modes: ("train" | "unseen")[];
   env: EnvMeta;
+  model_seeds?: Record<string, number>;
 }
 
 export interface SummaryMetrics {

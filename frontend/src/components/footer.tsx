@@ -7,7 +7,7 @@ export function Footer() {
         <p>Safe Multi-Objective RL for Adaptive Cloud Autoscaling</p>
         <div className="flex items-center gap-4">
           <Link
-            href="https://github.com/placeholder/rl-autoscaler"
+            href="https://github.com/XVX-016/Adaptive-Cloud-Autoscaling"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"

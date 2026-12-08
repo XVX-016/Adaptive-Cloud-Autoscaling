@@ -63,7 +63,7 @@ export function LearningCurvesChart({ curves }: LearningCurvesChartProps) {
               tick={{ fontSize: 11 }}
               tickFormatter={(v) => `${Math.round(Number(v) / 1000)}k`}
             />
-            <YAxis tick={{ fontSize: 11 }} width={56} />
+            <YAxis domain={[-6000, 0]} allowDataOverflow tick={{ fontSize: 11 }} width={56} />
             <Tooltip
               contentStyle={{
                 fontSize: "12px",
@@ -111,6 +111,9 @@ export function LearningCurvesChart({ curves }: LearningCurvesChartProps) {
           </ComposedChart>
         </ResponsiveContainer>
       </div>
+      <p className="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
+        y-axis clipped; early DQN values go lower.
+      </p>
     </div>
   );
 }

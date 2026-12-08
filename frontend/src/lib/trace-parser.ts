@@ -1,10 +1,11 @@
 export const MAX_TRACE_ROWS = 5000;
-export const DEFAULT_RESAMPLE_STEPS = 100;
+export const DEFAULT_RESAMPLE_STEPS = 500;
 
 export interface ParsedTrace {
   rawRows: number;
   requests: number[];
   resampled: number[];
+  minutesPerStep: number | null;
 }
 
 export function resampleToFixedSteps(
@@ -65,6 +66,7 @@ export function parseAndValidateTraceCsv(
   }
 
   const requests: number[] = [];
+  const timestamps: string[] = [];
   for (let i = 0; i < dataLines.length; i++) {
     const cols = dataLines[i].split(",").map((c) => c.trim());
     if (cols.length <= Math.max(tsIdx, reqIdx)) {
@@ -81,12 +83,23 @@ export function parseAndValidateTraceCsv(
         `Invalid non-negative numeric "requests" value at line ${i + 2}: "${rawReq}".`
       );
     }
+    timestamps.push(rawTs);
     requests.push(num);
+  }
+
+  let minutesPerStep: number | null = null;
+  if (timestamps.length >= 2 && targetSteps >= 2) {
+    const firstMs = Date.parse(timestamps[0]);
+    const lastMs = Date.parse(timestamps[timestamps.length - 1]);
+    if (Number.isFinite(firstMs) && Number.isFinite(lastMs) && lastMs > firstMs) {
+      minutesPerStep = (lastMs - firstMs) / 60000 / (targetSteps - 1);
+    }
   }
 
   return {
     rawRows: requests.length,
     requests,
     resampled: resampleToFixedSteps(requests, targetSteps),
+    minutesPerStep,
   };
 }

@@ -14,18 +14,29 @@ interface StatCardProps {
 }
 
 function StatCard({ title, ppoValue, thresholdValue, deltaText, icon }: StatCardProps) {
+  const isMissing = (v: string) => v === "n/a";
   return (
     <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 flex flex-col gap-2">
       <div className="flex items-center justify-between text-xs font-medium text-neutral-500 dark:text-neutral-400">
         <span>{title}</span>
         <span className="text-indigo-600 dark:text-indigo-400">{icon}</span>
       </div>
-      <div className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+      <div
+        className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
+        title={isMissing(ppoValue) ? "Metric not available in results.json" : undefined}
+      >
         {ppoValue}
       </div>
       <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
-        <span>Threshold: {thresholdValue}</span>
-        <span className="font-medium text-indigo-600 dark:text-indigo-400">{deltaText}</span>
+        <span title={isMissing(thresholdValue) ? "Metric not available in results.json" : undefined}>
+          Threshold: {thresholdValue}
+        </span>
+        <span
+          className="font-medium text-indigo-600 dark:text-indigo-400"
+          title={isMissing(deltaText) ? "Delta unavailable" : undefined}
+        >
+          {deltaText}
+        </span>
       </div>
     </div>
   );
@@ -136,15 +147,15 @@ export default function HomePage() {
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {metricsConfig.map((m) => {
-              const ppo = getMetric("PPO_stable", m.key);
+              const ppo = getMetric("PPO", m.key);
               const thr = getMetric("Threshold", m.key);
-              const ppoVal = ppo ? formatNum(ppo.mean, m.decimals) : "—";
-              const thrVal = thr ? formatNum(thr.mean, m.decimals) : "—";
+              const ppoVal = ppo ? formatNum(ppo.mean, m.decimals) : "n/a";
+              const thrVal = thr ? formatNum(thr.mean, m.decimals) : "n/a";
               const diff =
                 ppo && thr ? ppo.mean - thr.mean : Number.NaN;
               const deltaText = Number.isFinite(diff)
                 ? `${diff >= 0 ? "+" : ""}${formatNum(diff, m.decimals)}`
-                : "—";
+                : "n/a";
 
               return (
                 <StatCard
