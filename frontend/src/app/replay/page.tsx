@@ -58,6 +58,9 @@ export default function ReplayPage() {
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [parsedTrace, setParsedTrace] = useState<ParsedTrace | null>(null);
   const [traceError, setTraceError] = useState<string | null>(null);
+  const [scaleMode, setScaleMode] = useState<
+    "mean" | "peak" | "percentile" | "none"
+  >("peak");
 
   const [results, setResults] = useState<Record<string, PolicyRollout> | null>(
     null
@@ -190,7 +193,7 @@ export default function ReplayPage() {
         {
           load: parsedTrace.resampled,
           policies: selectedPolicies,
-          scale_mode: "percentile",
+          scale_mode: scaleMode,
         },
         {
           onColdStart: () => setWakingUp(true),
@@ -208,7 +211,7 @@ export default function ReplayPage() {
     } finally {
       setRunning(false);
     }
-  }, [parsedTrace, selectedPolicies]);
+  }, [parsedTrace, selectedPolicies, scaleMode]);
 
   // Playback timer
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -238,35 +241,57 @@ export default function ReplayPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-6">
       {/* Header */}
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+      <div className="space-y-2">
+        <h1 className="text-4xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
           Trace Replay
         </h1>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <p className="text-base leading-[1.6] text-neutral-600 dark:text-neutral-400">
           Test trained autoscaling policies on external or custom request-rate
           traces.
         </p>
       </div>
 
       {/* Transfer Warning Banner */}
-      <div className="rounded-lg border border-amber-200 dark:border-amber-900/70 bg-amber-50 dark:bg-amber-950/30 p-4 flex items-start gap-3 text-sm text-amber-900 dark:text-amber-200">
-        <AlertTriangle className="h-5 w-5 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400" />
-        <div className="space-y-1.5">
-          <p className="font-medium">
+      <div className="overflow-hidden rounded-lg border border-neutral-300 bg-white text-neutral-900">
+        <div className="bg-[#FACC15] px-4 py-2.5 flex items-center gap-2.5 text-sm font-bold text-black">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-black" />
+          <span>
             Agents were trained on synthetic traffic. This replay tests
             transfer. Results may be worse than the benchmark, and are reported
             as they come.
-          </p>
-          <p className="text-xs text-amber-800 dark:text-amber-300/90 flex items-start gap-1.5">
-            <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-            <span>
-              <strong>Scaling method: percentile mapping.</strong> Raw{" "}
-              <code>requests</code> values are resampled to{" "}
-              {DEFAULT_RESAMPLE_STEPS} fixed steps and mapped by empirical
-              percentile onto the environment&apos;s normalized load range so
-              policies observe demand within their trained operating scale.
-            </span>
-          </p>
+          </span>
+        </div>
+        <div className="px-4 py-3 text-xs leading-[1.6] text-neutral-800 flex items-start gap-2">
+          <Info className="h-4 w-4 shrink-0 mt-0.5 text-neutral-600" />
+          <span>
+            <strong>Scaling mode: {scaleMode}.</strong>{" "}
+            {scaleMode === "peak" &&
+              "Scales linearly so the trace's 99th percentile matches the training workload's 95th percentile (372.0)."}
+            {scaleMode === "mean" &&
+              "Scales linearly so the trace's mean matches the training workload's mean (159.2)."}
+            {scaleMode === "percentile" &&
+              "Scales linearly so the trace's 95th percentile equals 70% of max capacity (700.0), which exceeds the training workload's max (438.0)."}
+            {scaleMode === "none" &&
+              "Uses raw resampled request rates without scaling; loads may fall outside the training range."}
+            {" "}
+            Warm start initializes VMs to{" "}
+            <code className="font-mono">ceil(first_load / (0.7 * vm_capacity))</code> clamped to{" "}
+            <code className="font-mono">[min_vms, max_vms]</code>.
+            {results && runPolicies.length > 0 && results[runPolicies[0]] && (() => {
+              const l = results[runPolicies[0]].load;
+              const mn = Math.min(...l).toFixed(1);
+              const mx = Math.max(...l).toFixed(1);
+              const av = (l.reduce((a, b) => a + b, 0) / Math.max(1, l.length)).toFixed(1);
+              return (
+                <>
+                  {" "}
+                  Mapped load (min/mean/max):{" "}
+                  <strong className="font-mono tabular-nums">{mn} / {av} / {mx}</strong> vs. training workload:{" "}
+                  <strong className="font-mono tabular-nums">19.0 / 159.2 / 438.0</strong>.
+                </>
+              );
+            })()}
+          </span>
         </div>
       </div>
 
@@ -275,9 +300,49 @@ export default function ReplayPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Trace Source */}
           <div className="space-y-3">
-            <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-              1. Select or Upload Trace CSV
-            </h2>
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-neutral-900 dark:bg-neutral-100 text-xs font-semibold text-white dark:text-neutral-900 font-mono tabular-nums">
+                1
+              </span>
+              <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+                Select or Upload Trace CSV
+              </h2>
+            </div>
+            <div className="space-y-1.5">
+              <label className="block text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                Scale Mode
+              </label>
+              <select
+                value={scaleMode}
+                onChange={(e) =>
+                  setScaleMode(
+                    e.target.value as "mean" | "peak" | "percentile" | "none"
+                  )
+                }
+                className="w-full rounded-md border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 px-2.5 py-1.5 text-xs text-neutral-900 dark:text-neutral-100"
+              >
+                <option value="peak">
+                  Peak (99th pct -&gt; train 95th pct) — Recommended
+                </option>
+                <option value="mean">
+                  Mean (trace mean -&gt; train mean)
+                </option>
+                <option value="percentile">
+                  Percentile (95th pct -&gt; 70% max capacity)
+                </option>
+                <option value="none">None (raw unscaled trace)</option>
+              </select>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                In the{" "}
+                <a
+                  href="/evidence#robustness-real-trace"
+                  className="text-indigo-600 dark:text-indigo-400 hover:underline"
+                >
+                  Evidence page&apos;s table
+                </a>
+                , other mappings give different results.
+              </p>
+            </div>
             <div className="flex gap-2">
               <button
                 type="button"
@@ -364,9 +429,14 @@ export default function ReplayPage() {
 
           {/* Policy Selection */}
           <div className="space-y-3">
-            <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-              2. Select Policies
-            </h2>
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-neutral-900 dark:bg-neutral-100 text-xs font-semibold text-white dark:text-neutral-900 font-mono tabular-nums">
+                2
+              </span>
+              <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+                Select Policies
+              </h2>
+            </div>
             {metaLoading ? (
               <div className="h-10 animate-pulse rounded bg-neutral-100 dark:bg-neutral-800" />
             ) : (
@@ -379,15 +449,15 @@ export default function ReplayPage() {
                       key={policy}
                       type="button"
                       onClick={() => togglePolicy(policy)}
-                      className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                      className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
                         active
-                          ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300"
-                          : "border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                          ? "border-indigo-600 bg-indigo-600 text-white"
+                          : "border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
                       }`}
                     >
                       <span
                         className="h-2 w-2 rounded-full"
-                        style={{ backgroundColor: style.color }}
+                        style={{ backgroundColor: active ? "#ffffff" : style.color }}
                       />
                       {style.label}
                     </button>
@@ -542,37 +612,46 @@ export default function ReplayPage() {
                       {style.label}
                     </h3>
                   </div>
-                  <dl className="grid grid-cols-2 gap-2 text-xs">
+                  <dl className="grid grid-cols-2 gap-3">
                     <div>
-                      <dt className="text-neutral-500 dark:text-neutral-400">
+                      <dt className="text-[11px] font-medium uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                         Total Cost
                       </dt>
-                      <dd className="font-semibold text-neutral-900 dark:text-neutral-100">
+                      <dd className="font-mono tabular-nums text-xl font-semibold text-neutral-900 dark:text-neutral-100">
                         {formatNum(s.total_cost, 2)}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-neutral-500 dark:text-neutral-400">
+                      <dt className="text-[11px] font-medium uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                         Avg Latency
                       </dt>
-                      <dd className="font-semibold text-neutral-900 dark:text-neutral-100">
+                      <dd className="font-mono tabular-nums text-xl font-semibold text-neutral-900 dark:text-neutral-100">
                         {formatNum(s.avg_latency, 3)}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-neutral-500 dark:text-neutral-400">
+                      <dt className="text-[11px] font-medium uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                         SLA Violation
                       </dt>
-                      <dd className="font-semibold text-neutral-900 dark:text-neutral-100">
+                      <dd
+                        className={`font-mono tabular-nums text-xl font-semibold ${
+                          s.sla_violation_pct > 5
+                            ? "text-red-600 dark:text-red-400"
+                            : "text-neutral-900 dark:text-neutral-100"
+                        }`}
+                      >
                         {formatNum(s.sla_violation_pct, 2)}%
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-neutral-500 dark:text-neutral-400">
+                      <dt className="text-[11px] font-medium uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                         Scaling Actions
                       </dt>
-                      <dd className="font-semibold text-neutral-900 dark:text-neutral-100">
-                        {s.scaling_actions} ({s.scale_flips} flips)
+                      <dd className="font-mono tabular-nums text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+                        {s.scaling_actions}{" "}
+                        <span className="text-xs font-normal text-neutral-600 dark:text-neutral-400">
+                          ({s.scale_flips} flips)
+                        </span>
                       </dd>
                     </div>
                   </dl>

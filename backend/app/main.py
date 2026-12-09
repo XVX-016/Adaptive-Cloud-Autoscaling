@@ -92,6 +92,7 @@ def _run_episode(
     actions: list[int] = []
 
     total_reward_excl_scale = 0.0
+    rewards_excl_scale: list[float] = []
     scaling_actions = 0
     scale_flips = 0
     last_scale_action: int | None = None
@@ -108,7 +109,9 @@ def _run_episode(
         costs.append(float(info["cost"]))
         sla_violations.append(int(info["sla_violation"]))
         actions.append(int(action))
-        total_reward_excl_scale += float(info["reward_excl_scale"])
+        r_excl = float(info["reward_excl_scale"])
+        rewards_excl_scale.append(r_excl)
+        total_reward_excl_scale += r_excl
 
         if action != 1:
             scaling_actions += 1
@@ -116,16 +119,45 @@ def _run_episode(
                 scale_flips += 1
             last_scale_action = int(action)
 
-    n = max(1, len(costs))
-    total_cost = float(np.sum(costs))
-    summary = SummaryMetrics(
-        total_cost=total_cost,
-        avg_cost=total_cost / n,
-        avg_latency=float(np.mean(latencies)) if latencies else 0.0,
-        sla_violation_pct=100.0 * sum(sla_violations) / n,
-        scaling_actions=scaling_actions,
-        scale_flips=scale_flips,
-        reward_excl_scale=float(total_reward_excl_scale),
+    def _summarize(
+        c_slice: list[float],
+        l_slice: list[float],
+        s_slice: list[int],
+        a_slice: list[int],
+        r_slice: list[float],
+    ) -> SummaryMetrics:
+        count = max(1, len(c_slice))
+        t_cost = float(np.sum(c_slice))
+        s_actions = sum(1 for a in a_slice if a != 1)
+        flips = 0
+        prev_a: int | None = None
+        for a in a_slice:
+            if a != 1:
+                if prev_a is not None and a != prev_a:
+                    flips += 1
+                prev_a = a
+        return SummaryMetrics(
+            total_cost=t_cost,
+            avg_cost=t_cost / count,
+            avg_latency=float(np.mean(l_slice)) if l_slice else 0.0,
+            sla_violation_pct=100.0 * sum(s_slice) / count,
+            scaling_actions=s_actions,
+            scale_flips=flips,
+            reward_excl_scale=float(np.sum(r_slice)),
+        )
+
+    summary = _summarize(costs, latencies, sla_violations, actions, rewards_excl_scale)
+    warmup = 20
+    summary_excl_warmup = (
+        _summarize(
+            costs[warmup:],
+            latencies[warmup:],
+            sla_violations[warmup:],
+            actions[warmup:],
+            rewards_excl_scale[warmup:],
+        )
+        if len(costs) > warmup
+        else None
     )
     return PolicyRollout(
         load=loads,
@@ -135,6 +167,7 @@ def _run_episode(
         sla_violation=sla_violations,
         action=actions,
         summary=summary,
+        summary_excl_warmup=summary_excl_warmup,
     )
 
 
@@ -200,6 +233,7 @@ def replay(req: ReplayRequest) -> SimulationResponse:
             config=state.config,
             load_trace=req.load,
             scale_mode=req.scale_mode,
+            warm_start=True,
         )
         results[name] = _run_episode(env, state.policies[name], seed=None)
     return SimulationResponse(results=results)

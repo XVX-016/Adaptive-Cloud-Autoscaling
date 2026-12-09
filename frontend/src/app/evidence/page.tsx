@@ -7,11 +7,13 @@ import { ResultRow, CurvesData, SpikeRow, formatNum } from "@/lib/types";
 import { ResultsTables } from "@/components/evidence/results-tables";
 import { LearningCurvesChart } from "@/components/evidence/learning-curves-chart";
 import { ParetoAndActionsCharts } from "@/components/evidence/pareto-and-actions-charts";
+import { ReplayRobustnessTable, ReplayModesData } from "@/components/evidence/replay-robustness-table";
 
 export default function EvidencePage() {
   const [results, setResults] = React.useState<ResultRow[] | null>(null);
   const [curves, setCurves] = React.useState<CurvesData | null>(null);
   const [spikes, setSpikes] = React.useState<SpikeRow[] | null>(null);
+  const [replayModes, setReplayModes] = React.useState<ReplayModesData | null>(null);
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
@@ -29,12 +31,17 @@ export default function EvidencePage() {
         if (!r.ok) throw new Error("Failed to load spikes.json");
         return r.json();
       }),
+      fetch("/data/replay_modes.json").then((r) => {
+        if (!r.ok) throw new Error("Failed to load replay_modes.json");
+        return r.json();
+      }),
     ])
-      .then(([resData, curData, spkData]) => {
+      .then(([resData, curData, spkData, replayData]) => {
         if (!active) return;
         setResults(resData);
         setCurves(curData);
         setSpikes(spkData);
+        setReplayModes(replayData);
       })
       .catch((err: unknown) => {
         if (active) setError(err instanceof Error ? err.message : "Failed to load evidence data");
@@ -48,11 +55,11 @@ export default function EvidencePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+        <div className="space-y-2">
+          <h1 className="text-4xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
             Evidence
           </h1>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          <p className="text-base leading-[1.6] text-neutral-600 dark:text-neutral-400">
             Quantitative evaluation across train, unseen, ablation, and stable modes.
           </p>
         </div>
@@ -103,6 +110,8 @@ export default function EvidencePage() {
       {curves && <LearningCurvesChart curves={curves} />}
 
       {results && <ParetoAndActionsCharts rows={results} mode="train" />}
+
+      {replayModes && <ReplayRobustnessTable data={replayModes} />}
 
       {spikes && (
         <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 sm:p-6 space-y-4">

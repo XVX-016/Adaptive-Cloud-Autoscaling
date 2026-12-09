@@ -38,7 +38,7 @@ class ReplayRequest(BaseModel):
 
     load: list[float] = Field(min_length=1, max_length=5000)
     policies: list[str] = Field(min_length=1, max_length=len(VALID_POLICIES))
-    scale_mode: Literal["percentile", "none"] = "none"
+    scale_mode: Literal["mean", "peak", "percentile", "none"] = "peak"
 
     @field_validator("policies")
     @classmethod
@@ -82,6 +82,7 @@ class PolicyRollout(BaseModel):
     sla_violation: list[int]
     action: list[int]
     summary: SummaryMetrics
+    summary_excl_warmup: SummaryMetrics | None = None
 
 
 class SimulationResponse(BaseModel):

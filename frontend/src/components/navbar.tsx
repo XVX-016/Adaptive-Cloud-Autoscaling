@@ -24,10 +24,9 @@ export function Navbar() {
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2 text-sm font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
+          className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
         >
-          <span className="inline-block h-2 w-2 rounded-full bg-indigo-600 dark:bg-indigo-400" />
-          RL Autoscaler
+          ScaleIQ
         </Link>
 
         <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">

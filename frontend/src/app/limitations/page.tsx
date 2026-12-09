@@ -31,6 +31,16 @@ const LIMITATIONS = [
     detail:
       "The spike detector flags many windows across episodes, and those evaluation windows overlap.",
   },
+  {
+    title: "Out-of-range load failure",
+    detail:
+      "Agents fail when load exceeds the training range (percentile mapping).",
+  },
+  {
+    title: "Smooth real trace",
+    detail:
+      "The real trace used is smooth and doesn't test bursts.",
+  },
 ];
 
 export default function LimitationsPage() {

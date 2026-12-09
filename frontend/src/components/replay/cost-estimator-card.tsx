@@ -58,11 +58,11 @@ export function CostEstimatorCard({ results, policies }: CostEstimatorCardProps)
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
           <DollarSign className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-          <h2 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
+          <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
             Monthly Cost Estimator
           </h2>
         </div>
-        <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
+        <span className="text-xs font-medium text-neutral-600 dark:text-neutral-400">
           Illustrative estimate based on your assumptions
         </span>
       </div>
@@ -135,13 +135,13 @@ export function CostEstimatorCard({ results, policies }: CostEstimatorCardProps)
                       {style.label}
                     </span>
                   </td>
-                  <td className="py-2 pr-4 text-neutral-700 dark:text-neutral-300">
+                  <td className="py-2 pr-4 font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
                     {formatNum(row.avgVms, 2)}
                   </td>
-                  <td className="py-2 pr-4 font-medium text-neutral-900 dark:text-neutral-100">
+                  <td className="py-2 pr-4 font-mono tabular-nums font-medium text-neutral-900 dark:text-neutral-100">
                     ${formatNum(row.monthlyCost, 2)}
                   </td>
-                  <td className="py-2 text-neutral-700 dark:text-neutral-300">
+                  <td className="py-2 font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
                     {row.diffPct === null
                       ? "—"
                       : row.diffPct === 0

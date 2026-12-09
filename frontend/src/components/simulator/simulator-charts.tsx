@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useTheme } from "next-themes";
 import {
   CartesianGrid,
   Legend,
@@ -53,6 +54,11 @@ export function SimulatorCharts({
     return rows;
   }, [results, policies, currentStep, totalSteps]);
 
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+  const gridStroke = isDark ? "#262626" : "#e5e5e5";
+  const loadStroke = isDark ? "#a1a1aa" : "#52525b";
+
   const xDomain: [number, number] = [0, Math.max(0, totalSteps - 1)];
 
   return (
@@ -69,7 +75,7 @@ export function SimulatorCharts({
               syncId="simulator-sync"
               margin={{ top: 8, right: 16, left: 0, bottom: 0 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" opacity={0.5} />
+              <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} opacity={0.6} />
               <XAxis
                 dataKey="step"
                 type="number"
@@ -92,7 +98,7 @@ export function SimulatorCharts({
                 type="monotone"
                 dataKey="load"
                 name="Load"
-                stroke="#0284c7"
+                stroke={loadStroke}
                 strokeWidth={2}
                 dot={false}
                 isAnimationActive={false}
@@ -114,7 +120,7 @@ export function SimulatorCharts({
               syncId="simulator-sync"
               margin={{ top: 8, right: 16, left: 0, bottom: 0 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" opacity={0.5} />
+              <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} opacity={0.6} />
               <XAxis
                 dataKey="step"
                 type="number"
@@ -172,7 +178,7 @@ export function SimulatorCharts({
               syncId="simulator-sync"
               margin={{ top: 8, right: 16, left: 0, bottom: 0 }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" opacity={0.5} />
+              <CartesianGrid strokeDasharray="3 3" stroke={gridStroke} opacity={0.6} />
               <XAxis
                 dataKey="step"
                 type="number"

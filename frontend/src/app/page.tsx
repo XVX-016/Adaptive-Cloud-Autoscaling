@@ -17,22 +17,25 @@ function StatCard({ title, ppoValue, thresholdValue, deltaText, icon }: StatCard
   const isMissing = (v: string) => v === "n/a";
   return (
     <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 flex flex-col gap-2">
-      <div className="flex items-center justify-between text-xs font-medium text-neutral-500 dark:text-neutral-400">
+      <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
         <span>{title}</span>
         <span className="text-indigo-600 dark:text-indigo-400">{icon}</span>
       </div>
       <div
-        className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
+        className="font-mono tabular-nums text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
         title={isMissing(ppoValue) ? "Metric not available in results.json" : undefined}
       >
         {ppoValue}
       </div>
-      <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
-        <span title={isMissing(thresholdValue) ? "Metric not available in results.json" : undefined}>
+      <div className="flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400">
+        <span
+          className="font-mono tabular-nums"
+          title={isMissing(thresholdValue) ? "Metric not available in results.json" : undefined}
+        >
           Threshold: {thresholdValue}
         </span>
         <span
-          className="font-medium text-indigo-600 dark:text-indigo-400"
+          className="font-mono tabular-nums font-medium text-indigo-600 dark:text-indigo-400"
           title={isMissing(deltaText) ? "Delta unavailable" : undefined}
         >
           {deltaText}
@@ -78,13 +81,10 @@ export default function HomePage() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-10">
       <section className="grid gap-8 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center rounded-lg border border-indigo-200 dark:border-indigo-900 bg-indigo-50 dark:bg-indigo-950/50 px-3 py-1 text-xs font-medium text-indigo-700 dark:text-indigo-300">
-            Safe Multi-Objective RL
-          </div>
-          <h1 className="text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-4xl">
+          <h1 className="text-4xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
             Adaptive Cloud Autoscaling
           </h1>
-          <p className="text-base leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <p className="text-base leading-[1.6] text-neutral-600 dark:text-neutral-400">
             Training reinforcement learning agents to minimize cloud compute cost while
             satisfying latency SLA constraints and avoiding erratic scaling oscillations.
           </p>
@@ -118,11 +118,11 @@ export default function HomePage() {
       </section>
 
       <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
             PPO (stable) vs. Tuned Threshold
           </h2>
-          <span className="text-xs text-neutral-500 dark:text-neutral-400">
+          <span className="text-xs text-neutral-600 dark:text-neutral-400">
             Train workload · computed from results.json
           </span>
         </div>

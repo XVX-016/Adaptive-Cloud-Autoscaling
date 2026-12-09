@@ -230,13 +230,13 @@ function SimulatorContent() {
   const slaThreshold = meta?.env.sla_latency_threshold ?? 1.0;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 space-y-6">
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+        <div className="space-y-2">
+          <h1 className="text-4xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
             Interactive Simulator
           </h1>
-          <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+          <p className="text-base leading-[1.6] text-neutral-600 dark:text-neutral-400">
             Compare autoscaling policies on deterministic workload episodes.
           </p>
         </div>
@@ -507,29 +507,29 @@ function SimulatorContent() {
                       )}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 text-xs">
+                    <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <p className="text-neutral-500 dark:text-neutral-400">
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                           Avg Cost
                         </p>
-                        <p className="mt-0.5 text-base font-semibold font-mono text-neutral-900 dark:text-neutral-100">
+                        <p className="mt-0.5 text-xl font-semibold font-mono tabular-nums text-neutral-900 dark:text-neutral-100">
                           {formatNum(summary.avg_cost)}
                         </p>
                       </div>
                       <div>
-                        <p className="text-neutral-500 dark:text-neutral-400">
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                           Avg Latency
                         </p>
-                        <p className="mt-0.5 text-base font-semibold font-mono text-neutral-900 dark:text-neutral-100">
+                        <p className="mt-0.5 text-xl font-semibold font-mono tabular-nums text-neutral-900 dark:text-neutral-100">
                           {formatNum(summary.avg_latency, 3)}
                         </p>
                       </div>
                       <div>
-                        <p className="text-neutral-500 dark:text-neutral-400">
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                           SLA Violation %
                         </p>
                         <p
-                          className={`mt-0.5 text-base font-semibold font-mono ${
+                          className={`mt-0.5 text-xl font-semibold font-mono tabular-nums ${
                             slaHigh
                               ? "text-red-600 dark:text-red-400"
                               : "text-neutral-900 dark:text-neutral-100"
@@ -539,10 +539,10 @@ function SimulatorContent() {
                         </p>
                       </div>
                       <div>
-                        <p className="text-neutral-500 dark:text-neutral-400">
+                        <p className="text-[11px] font-medium uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                           Scaling Actions
                         </p>
-                        <p className="mt-0.5 text-base font-semibold font-mono text-neutral-900 dark:text-neutral-100">
+                        <p className="mt-0.5 text-xl font-semibold font-mono tabular-nums text-neutral-900 dark:text-neutral-100">
                           {summary.scaling_actions}
                         </p>
                       </div>

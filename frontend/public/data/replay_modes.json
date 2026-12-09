@@ -1,0 +1,655 @@
+{
+  "steps": 500,
+  "warmup_steps": 20,
+  "scale_modes": [
+    "mean",
+    "peak",
+    "percentile",
+    "none"
+  ],
+  "policies": [
+    "dqn",
+    "ppo",
+    "dqn_stable",
+    "ppo_stable",
+    "threshold",
+    "threshold_stable",
+    "static_best"
+  ],
+  "traces": {
+    "azure_functions_2019_d01": {
+      "filename": "azure_functions_2019_d01.csv",
+      "num_steps": 500,
+      "modes": {
+        "mean": {
+          "dqn": {
+            "all_steps": {
+              "avg_vms": 5.87,
+              "avg_cost": 5.872,
+              "total_cost": 2936.0,
+              "avg_latency": 10.0042,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 138,
+              "scale_flips": 66,
+              "reward_excl_scale": -1718.1
+            },
+            "excl_warmup": {
+              "avg_vms": 5.81,
+              "avg_cost": 5.8146,
+              "total_cost": 2791.0,
+              "avg_latency": 10.0044,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 135,
+              "scale_flips": 65,
+              "reward_excl_scale": -1635.6
+            }
+          },
+          "ppo": {
+            "all_steps": {
+              "avg_vms": 6.51,
+              "avg_cost": 6.51,
+              "total_cost": 3255.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 476,
+              "scale_flips": 239,
+              "reward_excl_scale": -1877.5
+            },
+            "excl_warmup": {
+              "avg_vms": 6.51,
+              "avg_cost": 6.5104,
+              "total_cost": 3125.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 456,
+              "scale_flips": 230,
+              "reward_excl_scale": -1802.5
+            }
+          },
+          "dqn_stable": {
+            "all_steps": {
+              "avg_vms": 6.79,
+              "avg_cost": 6.788,
+              "total_cost": 3394.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 20,
+              "scale_flips": 9,
+              "reward_excl_scale": -1947.0
+            },
+            "excl_warmup": {
+              "avg_vms": 6.75,
+              "avg_cost": 6.7479,
+              "total_cost": 3239.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 18,
+              "scale_flips": 8,
+              "reward_excl_scale": -1859.5
+            }
+          },
+          "ppo_stable": {
+            "all_steps": {
+              "avg_vms": 6.4,
+              "avg_cost": 6.396,
+              "total_cost": 3198.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 1,
+              "scale_flips": 0,
+              "reward_excl_scale": -1849.0
+            },
+            "excl_warmup": {
+              "avg_vms": 6.41,
+              "avg_cost": 6.4125,
+              "total_cost": 3078.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 1,
+              "scale_flips": 0,
+              "reward_excl_scale": -1779.0
+            }
+          },
+          "threshold": {
+            "all_steps": {
+              "avg_vms": 7.43,
+              "avg_cost": 7.43,
+              "total_cost": 3715.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 4,
+              "scale_flips": 1,
+              "reward_excl_scale": -2107.5
+            },
+            "excl_warmup": {
+              "avg_vms": 7.47,
+              "avg_cost": 7.4708,
+              "total_cost": 3586.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 1,
+              "scale_flips": 0,
+              "reward_excl_scale": -2033.0
+            }
+          },
+          "threshold_stable": {
+            "all_steps": {
+              "avg_vms": 7.43,
+              "avg_cost": 7.43,
+              "total_cost": 3715.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 4,
+              "scale_flips": 1,
+              "reward_excl_scale": -2107.5
+            },
+            "excl_warmup": {
+              "avg_vms": 7.47,
+              "avg_cost": 7.4708,
+              "total_cost": 3586.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 1,
+              "scale_flips": 0,
+              "reward_excl_scale": -2033.0
+            }
+          },
+          "static_best": {
+            "best_vm_count": 1,
+            "all_steps": {
+              "avg_vms": 6.0,
+              "avg_cost": 6.0,
+              "total_cost": 3000.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -1750.0
+            },
+            "excl_warmup": {
+              "avg_vms": 6.0,
+              "avg_cost": 6.0,
+              "total_cost": 2880.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -1680.0
+            }
+          }
+        },
+        "peak": {
+          "dqn": {
+            "all_steps": {
+              "avg_vms": 6.73,
+              "avg_cost": 6.726,
+              "total_cost": 3363.0,
+              "avg_latency": 16.4996,
+              "sla_violation_pct": 0.6,
+              "scaling_actions": 222,
+              "scale_flips": 98,
+              "reward_excl_scale": -2243.99
+            },
+            "excl_warmup": {
+              "avg_vms": 6.71,
+              "avg_cost": 6.7083,
+              "total_cost": 3220.0,
+              "avg_latency": 16.7704,
+              "sla_violation_pct": 0.62,
+              "scaling_actions": 219,
+              "scale_flips": 98,
+              "reward_excl_scale": -2162.49
+            }
+          },
+          "ppo": {
+            "all_steps": {
+              "avg_vms": 8.05,
+              "avg_cost": 8.046,
+              "total_cost": 4023.0,
+              "avg_latency": 10.0026,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 436,
+              "scale_flips": 218,
+              "reward_excl_scale": -2261.56
+            },
+            "excl_warmup": {
+              "avg_vms": 8.03,
+              "avg_cost": 8.0333,
+              "total_cost": 3856.0,
+              "avg_latency": 10.0027,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 416,
+              "scale_flips": 209,
+              "reward_excl_scale": -2168.06
+            }
+          },
+          "dqn_stable": {
+            "all_steps": {
+              "avg_vms": 8.19,
+              "avg_cost": 8.19,
+              "total_cost": 4095.0,
+              "avg_latency": 11.1159,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 39,
+              "scale_flips": 14,
+              "reward_excl_scale": -2325.4
+            },
+            "excl_warmup": {
+              "avg_vms": 8.09,
+              "avg_cost": 8.0938,
+              "total_cost": 3885.0,
+              "avg_latency": 11.1624,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 31,
+              "scale_flips": 10,
+              "reward_excl_scale": -2210.4
+            }
+          },
+          "ppo_stable": {
+            "all_steps": {
+              "avg_vms": 9.0,
+              "avg_cost": 9.0,
+              "total_cost": 4500.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 1,
+              "scale_flips": 0,
+              "reward_excl_scale": -2500.0
+            },
+            "excl_warmup": {
+              "avg_vms": 9.0,
+              "avg_cost": 9.0,
+              "total_cost": 4320.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -2400.0
+            }
+          },
+          "threshold": {
+            "all_steps": {
+              "avg_vms": 13.43,
+              "avg_cost": 13.428,
+              "total_cost": 6714.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 7,
+              "scale_flips": 1,
+              "reward_excl_scale": -3607.0
+            },
+            "excl_warmup": {
+              "avg_vms": 13.5,
+              "avg_cost": 13.4958,
+              "total_cost": 6478.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 2,
+              "scale_flips": 0,
+              "reward_excl_scale": -3479.0
+            }
+          },
+          "threshold_stable": {
+            "all_steps": {
+              "avg_vms": 13.43,
+              "avg_cost": 13.428,
+              "total_cost": 6714.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 7,
+              "scale_flips": 1,
+              "reward_excl_scale": -3607.0
+            },
+            "excl_warmup": {
+              "avg_vms": 13.5,
+              "avg_cost": 13.4958,
+              "total_cost": 6478.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 2,
+              "scale_flips": 0,
+              "reward_excl_scale": -3479.0
+            }
+          },
+          "static_best": {
+            "best_vm_count": 1,
+            "all_steps": {
+              "avg_vms": 10.0,
+              "avg_cost": 10.0,
+              "total_cost": 5000.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -2750.0
+            },
+            "excl_warmup": {
+              "avg_vms": 10.0,
+              "avg_cost": 10.0,
+              "total_cost": 4800.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -2640.0
+            }
+          }
+        },
+        "percentile": {
+          "dqn": {
+            "all_steps": {
+              "avg_vms": 8.84,
+              "avg_cost": 8.838,
+              "total_cost": 4419.0,
+              "avg_latency": 476.1614,
+              "sla_violation_pct": 98.4,
+              "scaling_actions": 500,
+              "scale_flips": 219,
+              "reward_excl_scale": -38713.54
+            },
+            "excl_warmup": {
+              "avg_vms": 8.74,
+              "avg_cost": 8.7354,
+              "total_cost": 4193.0,
+              "avg_latency": 485.7219,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 480,
+              "scale_flips": 215,
+              "reward_excl_scale": -37753.83
+            }
+          },
+          "ppo": {
+            "all_steps": {
+              "avg_vms": 12.18,
+              "avg_cost": 12.176,
+              "total_cost": 6088.0,
+              "avg_latency": 115.5959,
+              "sla_violation_pct": 60.2,
+              "scaling_actions": 476,
+              "scale_flips": 171,
+              "reward_excl_scale": -20983.9
+            },
+            "excl_warmup": {
+              "avg_vms": 12.12,
+              "avg_cost": 12.125,
+              "total_cost": 5820.0,
+              "avg_latency": 117.4467,
+              "sla_violation_pct": 61.25,
+              "scaling_actions": 456,
+              "scale_flips": 167,
+              "reward_excl_scale": -20428.72
+            }
+          },
+          "dqn_stable": {
+            "all_steps": {
+              "avg_vms": 10.34,
+              "avg_cost": 10.344,
+              "total_cost": 5172.0,
+              "avg_latency": 460.6789,
+              "sla_violation_pct": 92.2,
+              "scaling_actions": 33,
+              "scale_flips": 10,
+              "reward_excl_scale": -37152.97
+            },
+            "excl_warmup": {
+              "avg_vms": 10.05,
+              "avg_cost": 10.05,
+              "total_cost": 4824.0,
+              "avg_latency": 479.4572,
+              "sla_violation_pct": 96.04,
+              "scaling_actions": 13,
+              "scale_flips": 6,
+              "reward_excl_scale": -36968.97
+            }
+          },
+          "ppo_stable": {
+            "all_steps": {
+              "avg_vms": 12.07,
+              "avg_cost": 12.068,
+              "total_cost": 6034.0,
+              "avg_latency": 237.456,
+              "sla_violation_pct": 56.0,
+              "scaling_actions": 8,
+              "scale_flips": 0,
+              "reward_excl_scale": -22953.4
+            },
+            "excl_warmup": {
+              "avg_vms": 12.0,
+              "avg_cost": 12.0,
+              "total_cost": 5760.0,
+              "avg_latency": 246.6,
+              "sla_violation_pct": 58.33,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -22798.4
+            }
+          },
+          "threshold": {
+            "all_steps": {
+              "avg_vms": 19.99,
+              "avg_cost": 19.994,
+              "total_cost": 9997.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 232,
+              "scale_flips": 1,
+              "reward_excl_scale": -5248.5
+            },
+            "excl_warmup": {
+              "avg_vms": 20.0,
+              "avg_cost": 20.0,
+              "total_cost": 9600.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 222,
+              "scale_flips": 0,
+              "reward_excl_scale": -5040.0
+            }
+          },
+          "threshold_stable": {
+            "all_steps": {
+              "avg_vms": 19.99,
+              "avg_cost": 19.994,
+              "total_cost": 9997.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 232,
+              "scale_flips": 1,
+              "reward_excl_scale": -5248.5
+            },
+            "excl_warmup": {
+              "avg_vms": 20.0,
+              "avg_cost": 20.0,
+              "total_cost": 9600.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 222,
+              "scale_flips": 0,
+              "reward_excl_scale": -5040.0
+            }
+          },
+          "static_best": {
+            "best_vm_count": 1,
+            "all_steps": {
+              "avg_vms": 20.0,
+              "avg_cost": 20.0,
+              "total_cost": 10000.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -5250.0
+            },
+            "excl_warmup": {
+              "avg_vms": 20.0,
+              "avg_cost": 20.0,
+              "total_cost": 9600.0,
+              "avg_latency": 10.0,
+              "sla_violation_pct": 0.0,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -5040.0
+            }
+          }
+        },
+        "none": {
+          "dqn": {
+            "all_steps": {
+              "avg_vms": 8.58,
+              "avg_cost": 8.578,
+              "total_cost": 4289.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 500,
+              "scale_flips": 207,
+              "reward_excl_scale": -39894.5
+            },
+            "excl_warmup": {
+              "avg_vms": 8.48,
+              "avg_cost": 8.4812,
+              "total_cost": 4071.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 480,
+              "scale_flips": 204,
+              "reward_excl_scale": -38275.5
+            }
+          },
+          "ppo": {
+            "all_steps": {
+              "avg_vms": 20.0,
+              "avg_cost": 19.996,
+              "total_cost": 9998.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 500,
+              "scale_flips": 1,
+              "reward_excl_scale": -42749.0
+            },
+            "excl_warmup": {
+              "avg_vms": 20.0,
+              "avg_cost": 20.0,
+              "total_cost": 9600.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 480,
+              "scale_flips": 0,
+              "reward_excl_scale": -41040.0
+            }
+          },
+          "dqn_stable": {
+            "all_steps": {
+              "avg_vms": 12.08,
+              "avg_cost": 12.078,
+              "total_cost": 6039.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 8,
+              "scale_flips": 0,
+              "reward_excl_scale": -40769.5
+            },
+            "excl_warmup": {
+              "avg_vms": 12.0,
+              "avg_cost": 12.0,
+              "total_cost": 5760.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -39120.0
+            }
+          },
+          "ppo_stable": {
+            "all_steps": {
+              "avg_vms": 17.01,
+              "avg_cost": 17.01,
+              "total_cost": 8505.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 3,
+              "scale_flips": 0,
+              "reward_excl_scale": -42002.5
+            },
+            "excl_warmup": {
+              "avg_vms": 17.0,
+              "avg_cost": 17.0,
+              "total_cost": 8160.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -40320.0
+            }
+          },
+          "threshold": {
+            "all_steps": {
+              "avg_vms": 19.99,
+              "avg_cost": 19.994,
+              "total_cost": 9997.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 250,
+              "scale_flips": 1,
+              "reward_excl_scale": -42748.5
+            },
+            "excl_warmup": {
+              "avg_vms": 20.0,
+              "avg_cost": 20.0,
+              "total_cost": 9600.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 240,
+              "scale_flips": 0,
+              "reward_excl_scale": -41040.0
+            }
+          },
+          "threshold_stable": {
+            "all_steps": {
+              "avg_vms": 19.99,
+              "avg_cost": 19.994,
+              "total_cost": 9997.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 250,
+              "scale_flips": 1,
+              "reward_excl_scale": -42748.5
+            },
+            "excl_warmup": {
+              "avg_vms": 20.0,
+              "avg_cost": 20.0,
+              "total_cost": 9600.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 240,
+              "scale_flips": 0,
+              "reward_excl_scale": -41040.0
+            }
+          },
+          "static_best": {
+            "best_vm_count": 1,
+            "all_steps": {
+              "avg_vms": 20.0,
+              "avg_cost": 20.0,
+              "total_cost": 10000.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -42750.0
+            },
+            "excl_warmup": {
+              "avg_vms": 20.0,
+              "avg_cost": 20.0,
+              "total_cost": 9600.0,
+              "avg_latency": 510.0,
+              "sla_violation_pct": 100.0,
+              "scaling_actions": 0,
+              "scale_flips": 0,
+              "reward_excl_scale": -41040.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

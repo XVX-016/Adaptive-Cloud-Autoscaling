@@ -43,6 +43,7 @@ export interface PolicyRollout {
   sla_violation: number[];
   action: number[];
   summary: SummaryMetrics;
+  summary_excl_warmup?: SummaryMetrics | null;
 }
 
 export interface SimulationResponse {
@@ -58,7 +59,7 @@ export interface SimulateRequest {
 export interface ReplayRequest {
   load: number[];
   policies: string[];
-  scale_mode: "percentile" | "none";
+  scale_mode: "mean" | "peak" | "percentile" | "none";
 }
 
 export interface ColdStartCallbacks {
