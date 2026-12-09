@@ -35,7 +35,13 @@ const PRESET_TRACES = [
     id: "azure_functions_2019_d01",
     label: "Azure Functions 2019, day 1 (real trace)",
     path: "/traces/azure_functions_2019_d01.csv",
-    note: "Per-minute total invocations across a sample of Azure Functions apps, July 2019. Source: Azure Public Dataset, CC-BY. Shahrad et al., 'Serverless in the Wild', USENIX ATC 2020.",
+    note: "Per-minute total invocations across a sample of Azure Functions apps, July 2019, day 1. Source: Azure Public Dataset (CC-BY). Shahrad et al., 'Serverless in the Wild', USENIX ATC 2020.",
+  },
+  {
+    id: "nasa_jul95_d01",
+    label: "NASA Kennedy Space Center HTTP log, July 1995 (real trace)",
+    path: "/traces/nasa_jul95_d01.csv",
+    note: "Per-minute request counts from the NASA Kennedy Space Center web server log, July 1995. Source: Internet Traffic Archive; credit J. Dumoulin, KSC, and M. Arlitt and C. Williamson, University of Saskatchewan.",
   },
   {
     id: "synthetic_sample",
@@ -661,7 +667,16 @@ export default function ReplayPage() {
           </div>
 
           {/* Cost Estimator Card */}
-          <CostEstimatorCard results={results} policies={runPolicies} />
+          <CostEstimatorCard
+            results={results}
+            policies={runPolicies}
+            traceId={
+              sourceMode === "preset"
+                ? PRESET_TRACES.find((p) => p.path === selectedPreset)?.id
+                : undefined
+            }
+            scaleMode={scaleMode}
+          />
         </div>
       )}
     </div>

@@ -147,7 +147,7 @@ export default function HomePage() {
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {metricsConfig.map((m) => {
-              const ppo = getMetric("PPO", m.key);
+              const ppo = getMetric("PPO_stable", m.key);
               const thr = getMetric("Threshold", m.key);
               const ppoVal = ppo ? formatNum(ppo.mean, m.decimals) : "n/a";
               const thrVal = thr ? formatNum(thr.mean, m.decimals) : "n/a";

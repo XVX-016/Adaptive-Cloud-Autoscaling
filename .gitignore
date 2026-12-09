@@ -15,3 +15,4 @@ GOAL.md
 goal.d
 !backend/app/env/
 !backend/app/env/**
+backend/app/env/__pycache__/

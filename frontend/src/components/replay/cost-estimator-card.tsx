@@ -1,21 +1,75 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { DollarSign } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { DollarSign, Info } from "lucide-react";
 import { PolicyRollout } from "@/lib/api";
 import { formatNum, getPolicyStyle } from "@/lib/types";
+
+interface ReplayModesData {
+  traces?: Record<
+    string,
+    {
+      modes?: Record<
+        string,
+        {
+          static_best?: {
+            best_vm_count?: number;
+            all_steps?: {
+              avg_vms?: number;
+            };
+          };
+        }
+      >;
+    }
+  >;
+}
 
 interface CostEstimatorCardProps {
   results: Record<string, PolicyRollout>;
   policies: string[];
+  traceId?: string;
+  scaleMode?: string;
 }
 
-export function CostEstimatorCard({ results, policies }: CostEstimatorCardProps) {
+export function CostEstimatorCard({
+  results,
+  policies,
+  traceId,
+  scaleMode,
+}: CostEstimatorCardProps) {
   const [costPerVmHour, setCostPerVmHour] = useState<number>(0.096);
   const [hoursPerMonth, setHoursPerMonth] = useState<number>(730);
   const [trafficMultiplier, setTrafficMultiplier] = useState<number>(1.0);
+  const [replayModes, setReplayModes] = useState<ReplayModesData | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/data/replay_modes.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: ReplayModesData | null) => {
+        if (active && data) setReplayModes(data);
+      })
+      .catch(() => {
+        // Ignore if unavailable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const staticBestAvgVms = useMemo(() => {
+    if (!traceId || !scaleMode || !replayModes?.traces) return null;
+    const avgVms =
+      replayModes.traces[traceId]?.modes?.[scaleMode]?.static_best?.all_steps
+        ?.avg_vms;
+    return typeof avgVms === "number" ? avgVms : null;
+  }, [replayModes, traceId, scaleMode]);
 
   const estimates = useMemo(() => {
+    const mult = Math.max(0, trafficMultiplier);
+    const rate = Math.max(0, costPerVmHour);
+    const hrs = Math.max(0, hoursPerMonth);
+
     const rows = policies
       .map((p) => {
         const rollout = results[p];
@@ -23,35 +77,48 @@ export function CostEstimatorCard({ results, policies }: CostEstimatorCardProps)
         const avgVms =
           rollout.vm_count.reduce((sum, v) => sum + v, 0) /
           rollout.vm_count.length;
-        const monthlyCost =
-          avgVms *
-          Math.max(0, trafficMultiplier) *
-          Math.max(0, costPerVmHour) *
-          Math.max(0, hoursPerMonth);
+        const monthlyCost = avgVms * mult * rate * hrs;
         return {
           policy: p,
           avgVms,
           monthlyCost,
+          isStaticOracle: false,
         };
       })
       .filter((r): r is NonNullable<typeof r> => r !== null);
+
+    if (staticBestAvgVms !== null) {
+      rows.push({
+        policy: "static_best",
+        avgVms: staticBestAvgVms,
+        monthlyCost: staticBestAvgVms * mult * rate * hrs,
+        isStaticOracle: true,
+      });
+    }
 
     const thresholdRow =
       rows.find((r) => r.policy === "threshold") ??
       rows.find((r) => r.policy.toLowerCase().includes("threshold"));
     const baselineCost = thresholdRow?.monthlyCost ?? null;
+    const staticRow = rows.find((r) => r.isStaticOracle);
+    const staticCost = staticRow?.monthlyCost ?? null;
 
     return rows.map((r) => {
-      let diffPct: number | null = null;
+      let diffPctThreshold: number | null = null;
       if (baselineCost !== null && baselineCost > 0) {
-        diffPct = ((r.monthlyCost - baselineCost) / baselineCost) * 100;
+        diffPctThreshold = ((r.monthlyCost - baselineCost) / baselineCost) * 100;
+      }
+      let diffPctStatic: number | null = null;
+      if (staticCost !== null && staticCost > 0) {
+        diffPctStatic = ((r.monthlyCost - staticCost) / staticCost) * 100;
       }
       return {
         ...r,
-        diffPct,
+        diffPctThreshold,
+        diffPctStatic,
       };
     });
-  }, [results, policies, costPerVmHour, hoursPerMonth, trafficMultiplier]);
+  }, [results, policies, costPerVmHour, hoursPerMonth, trafficMultiplier, staticBestAvgVms]);
 
   return (
     <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 space-y-4">
@@ -118,7 +185,8 @@ export function CostEstimatorCard({ results, policies }: CostEstimatorCardProps)
               <th className="py-2 pr-4 font-medium">Policy</th>
               <th className="py-2 pr-4 font-medium">Avg VMs</th>
               <th className="py-2 pr-4 font-medium">Est. Monthly Cost</th>
-              <th className="py-2 font-medium">% vs Tuned Threshold</th>
+              <th className="py-2 pr-4 font-medium">% vs Tuned Threshold</th>
+              <th className="py-2 font-medium">% vs Static (oracle)</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60">
@@ -130,9 +198,23 @@ export function CostEstimatorCard({ results, policies }: CostEstimatorCardProps)
                     <span className="inline-flex items-center gap-2">
                       <span
                         className="h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: style.color }}
+                        style={{
+                          backgroundColor: row.isStaticOracle
+                            ? "#737373"
+                            : style.color,
+                        }}
                       />
-                      {style.label}
+                      {row.isStaticOracle
+                        ? "Hindsight-optimal static (oracle)"
+                        : style.label}
+                      {row.isStaticOracle && (
+                        <span
+                          title="Best fixed VM count chosen with knowledge of this exact trace; not achievable in practice."
+                          className="inline-flex items-center text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 cursor-help"
+                        >
+                          <Info className="h-3.5 w-3.5" />
+                        </span>
+                      )}
                     </span>
                   </td>
                   <td className="py-2 pr-4 font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
@@ -141,12 +223,19 @@ export function CostEstimatorCard({ results, policies }: CostEstimatorCardProps)
                   <td className="py-2 pr-4 font-mono tabular-nums font-medium text-neutral-900 dark:text-neutral-100">
                     ${formatNum(row.monthlyCost, 2)}
                   </td>
-                  <td className="py-2 font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
-                    {row.diffPct === null
+                  <td className="py-2 pr-4 font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
+                    {row.diffPctThreshold === null
                       ? "—"
-                      : row.diffPct === 0
+                      : row.diffPctThreshold === 0
                       ? "0.00% (baseline)"
-                      : `${row.diffPct > 0 ? "+" : ""}${formatNum(row.diffPct, 2)}%`}
+                      : `${row.diffPctThreshold > 0 ? "+" : ""}${formatNum(row.diffPctThreshold, 2)}%`}
+                  </td>
+                  <td className="py-2 font-mono tabular-nums text-neutral-700 dark:text-neutral-300">
+                    {row.diffPctStatic === null
+                      ? "—"
+                      : row.isStaticOracle
+                      ? "0.00% (oracle)"
+                      : `${row.diffPctStatic > 0 ? "+" : ""}${formatNum(row.diffPctStatic, 2)}%`}
                   </td>
                 </tr>
               );
@@ -154,6 +243,9 @@ export function CostEstimatorCard({ results, policies }: CostEstimatorCardProps)
           </tbody>
         </table>
       </div>
+      <p className="text-xs text-neutral-500 dark:text-neutral-400">
+        Costs use the load after scale-mapping, not the raw Azure volume. Illustrative only.
+      </p>
     </div>
   );
 }

@@ -614,5 +614,37 @@
     "mean": 117.93333333333334,
     "std": 29.432106429694926,
     "constraint_satisfied": false
+  },
+  {
+    "mode": "train",
+    "policy": "PPO_stable",
+    "metric": "reward_excl_scale",
+    "mean": -2128.93,
+    "std": 86.18,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "PPO_stable",
+    "metric": "avg_cost",
+    "mean": 7.04,
+    "std": 0.65,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "PPO_stable",
+    "metric": "sla_violation_pct",
+    "mean": 0.33,
+    "std": 0.4,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "PPO_stable",
+    "metric": "scaling_actions",
+    "mean": 39.44,
+    "std": 19.73,
+    "constraint_satisfied": true
   }
 ]
