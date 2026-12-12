@@ -4,6 +4,8 @@ from typing import Any, Callable
 import numpy as np
 import pandas as pd
 
+from src.baselines.static import StaticPolicy
+
 
 def run_episode(env: Any, policy: Any, seed: int) -> dict[str, Any]:
     """Run a single episode and return summary metrics plus per-step arrays."""
@@ -11,6 +13,12 @@ def run_episode(env: Any, policy: Any, seed: int) -> dict[str, Any]:
         policy.reset()
 
     obs, _ = env.reset(seed=seed)
+    if isinstance(policy, StaticPolicy) and hasattr(env, "active_vms"):
+        # Static oracle: a fixed-size policy must have its VMs from step 0.
+        # The env has no per-run initial-VM option, so set the count directly
+        # after reset() for StaticPolicy runs only. Pending VMs are already
+        # empty after reset().
+        env.active_vms = policy.n_vms
     done = False
 
     rewards: list[float] = []

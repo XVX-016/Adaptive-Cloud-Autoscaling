@@ -23,8 +23,12 @@ def train_dqn(
     stable: bool = False,
     mode: str = "train",
     config_path: str = "configs/config.yaml",
+    out_dir: str | Path = "results",
 ) -> Path:
-    """Train a DQN model, log evaluation curves, and save the final checkpoint."""
+    """Train a DQN model, log evaluation curves, and save the final checkpoint.
+
+    Models go to <out_dir>/models and logs to <out_dir>/logs.
+    """
     config: dict[str, Any] = load_config(config_path)
     if stable:
         config["reward"]["w_scale"] = float(config["stable"]["w_scale"])
@@ -42,8 +46,8 @@ def train_dqn(
     vec_env = make_train_env(config, seed=seed, mode=mode, safety=safety)
 
     tag = run_tag("dqn", seed, safety, stable=stable, model_suffix=model_suffix)
-    log_path = Path("results/logs") / f"{tag}.csv"
-    model_path = Path("results/models") / f"{tag}.zip"
+    log_path = Path(out_dir) / "logs" / f"{tag}.csv"
+    model_path = Path(out_dir) / "models" / f"{tag}.zip"
     os.makedirs(model_path.parent, exist_ok=True)
 
     model = DQN(
@@ -89,8 +93,12 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Enable scaling-stability penalty and _stable suffix.",
     )
+    parser.add_argument("--mode", type=str, default="train", help="Workload mode (train/unseen).")
     parser.add_argument(
-        "--mode", type=str, default="train", help="Workload mode (train/unseen)."
+        "--out-dir",
+        type=str,
+        default="results",
+        help="Output base folder: models go to <out-dir>/models, logs to <out-dir>/logs.",
     )
     return parser.parse_args()
 
@@ -104,6 +112,7 @@ def main() -> None:
         safety=not args.no_safety,
         stable=args.stable,
         mode=args.mode,
+        out_dir=args.out_dir,
     )
     print(f"Saved DQN model to {model_path}")
 

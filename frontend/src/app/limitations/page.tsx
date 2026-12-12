@@ -9,7 +9,7 @@ const LIMITATIONS = [
   {
     title: "Unseen workload SLA exceedance",
     detail:
-      "Every policy, including the tuned threshold baseline, exceeds the 5% SLA violation target on the unseen workload.",
+      "All four RL agents exceed the 5% SLA violation target on the unseen workload, from 8.30% (DQN) to 10.17% (PPO_stable). Baselines tuned on the unseen workload, such as scheduled (0.00%) and target-tracking (0.64%), stay under 5%.",
   },
   {
     title: "Stability penalty cost trade-off",
@@ -19,7 +19,12 @@ const LIMITATIONS = [
   {
     title: "Baseline tuning on the same workload family",
     detail:
-      "The threshold baseline was tuned via grid search on the same workload family used for training.",
+      "Baselines are tuned on the same workload family used for training. Their search ranges span the physical limits, so a tuned value sits on an edge only at a hard limit.",
+  },
+  {
+    title: "Comparisons against re-implemented baselines",
+    detail:
+      "Comparisons are against re-implemented baselines in a simulator; results may not transfer to real autoscalers or clusters.",
   },
   {
     title: "Smaller seed count for ablation",
@@ -34,7 +39,7 @@ const LIMITATIONS = [
   {
     title: "Out-of-range load failure",
     detail:
-      "Agents fail when load exceeds the training range (percentile mapping).",
+      "Agents fail when load exceeds the training range (percentile mapping), and in replay `percentile` mode every agent exceeds 15% SLA.",
   },
   {
     title: "Smooth real trace",

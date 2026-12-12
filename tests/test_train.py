@@ -1,5 +1,6 @@
 """Smoke test for DQN and PPO training, save/load, and evaluation."""
 
+import hashlib
 import time
 from pathlib import Path
 from typing import Any
@@ -26,21 +27,43 @@ def _mean_metrics(df: pd.DataFrame) -> dict[str, float]:
     }
 
 
-def test_smoke_train() -> None:
-    """Run 5000-step smoke training for DQN and PPO, verify save/load, and compare."""
+def _sha256_map(models_dir: Path) -> dict[str, str]:
+    """Return a name -> SHA-256 map for every model file in a folder."""
+    hashes: dict[str, str] = {}
+    for path in sorted(models_dir.glob("*.zip")):
+        hashes[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashes
+
+
+def test_smoke_train(tmp_path: Path) -> None:
+    """Run 5000-step smoke training for DQN and PPO and compare with the baseline."""
     config: dict[str, Any] = load_config("configs/config.yaml")
     eval_seeds = [int(s) for s in config["train"]["eval_seeds"]]
     smoke_steps = 5000
+    # Smoke models must never land in results/models: write into pytest's tmp_path.
+    smoke_dir = tmp_path / "smoke"
+    models_before = _sha256_map(Path("results/models"))
 
     t0 = time.perf_counter()
-    dqn_path = train_dqn(seed=0, timesteps=smoke_steps, safety=True, mode="train")
+    dqn_path = train_dqn(
+        seed=0, timesteps=smoke_steps, safety=True, mode="train", out_dir=smoke_dir
+    )
     dqn_elapsed = time.perf_counter() - t0
     dqn_sps = smoke_steps / dqn_elapsed
 
     t1 = time.perf_counter()
-    ppo_path = train_ppo(seed=0, timesteps=smoke_steps, safety=True, mode="train")
+    ppo_path = train_ppo(
+        seed=0, timesteps=smoke_steps, safety=True, mode="train", out_dir=smoke_dir
+    )
     ppo_elapsed = time.perf_counter() - t1
     ppo_sps = smoke_steps / ppo_elapsed
+
+    models_after = _sha256_map(Path("results/models"))
+    assert models_after == models_before, (
+        "Smoke training changed results/models: "
+        f"{sorted(set(models_after) ^ set(models_before))} "
+        f"{sorted(k for k in models_before if models_after.get(k) != models_before[k])}"
+    )
 
     assert Path(dqn_path).exists(), f"Missing DQN model at {dqn_path}"
     assert Path(ppo_path).exists(), f"Missing PPO model at {ppo_path}"

@@ -10,5 +10,6 @@
     64,
     3
   ],
-  "num_layers": 3
+  "num_layers": 3,
+  "num_timesteps": 100352
 }

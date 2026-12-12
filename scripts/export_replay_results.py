@@ -11,11 +11,18 @@ from typing import Any
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "backend"))
 
 from app.env.autoscale_env import AutoscaleEnv  # noqa: E402
+from app.env.replay_env import ReplayAutoscaleEnv  # noqa: E402
 from app.main import _run_episode, load_resources, state  # noqa: E402
 from app.schemas import VALID_POLICIES  # noqa: E402
+from src.eval.model_guard import (  # noqa: E402
+    MIN_TIMESTEPS,
+    assert_full_models,
+    load_timesteps,
+)
 
 TRACES_DIR = ROOT / "frontend" / "public" / "traces"
 OUT_PATH = ROOT / "frontend" / "public" / "data" / "replay_modes.json"
@@ -70,14 +77,18 @@ def eval_fixed_vm(
     config: dict[str, Any], load_trace: list[float], scale_mode: str, vm_count: int
 ) -> dict[str, Any]:
     """Evaluate a fixed VM count (1..20) by holding vm_count constant."""
-    env = AutoscaleEnv(
+    env = ReplayAutoscaleEnv(
         config=config,
         load_trace=load_trace,
         scale_mode=scale_mode,
         warm_start=True,
     )
     env.reset(seed=None)
-    env.vm_count = vm_count
+    # Static oracle from t=0: a fixed-size policy must have its VMs running at
+    # the first step. The env has no initial-VM option, so set the active count
+    # directly after reset() for StaticPolicy runs only. Pending VMs are empty
+    # after reset(), and holding action 1 keeps the count constant.
+    env.active_vms = vm_count
 
     vm_counts: list[int] = []
     costs: list[float] = []
@@ -140,8 +151,30 @@ def find_static_best(
     )
 
 
+def check_exported_models() -> None:
+    """Print each exported model's timesteps and reject smoke models."""
+    print("Exported models used by the replay:")
+    for meta_path in sorted((ROOT / "backend" / "models").glob("*.json")):
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        stem = str(meta["seed_model"])
+        model_path = ROOT / "results" / "models" / f"{stem}.zip"
+        steps = (
+            int(meta["num_timesteps"])
+            if "num_timesteps" in meta
+            else load_timesteps(model_path)
+        )
+        print(f"  {meta_path.stem} <- {stem}: {steps} timesteps")
+        if steps < MIN_TIMESTEPS:
+            raise ValueError(
+                f"{meta_path.name} was exported from a smoke model "
+                f"({stem} = {steps} timesteps). Re-run training and the export."
+            )
+        assert_full_models([model_path])
+
+
 def main() -> None:
     """Run replay evaluation across all non-synthetic traces and save JSON."""
+    check_exported_models()
     load_resources()
     trace_files = sorted(
         p for p in TRACES_DIR.glob("*.csv") if p.name != "synthetic_sample.csv"
@@ -163,7 +196,7 @@ def main() -> None:
         for mode in SCALE_MODES:
             policy_results: dict[str, Any] = {}
             for name in VALID_POLICIES:
-                env = AutoscaleEnv(
+                env = ReplayAutoscaleEnv(
                     config=state.config,
                     load_trace=load_trace,
                     scale_mode=mode,

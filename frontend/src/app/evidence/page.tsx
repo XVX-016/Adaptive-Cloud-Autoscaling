@@ -8,12 +8,17 @@ import { ResultsTables } from "@/components/evidence/results-tables";
 import { LearningCurvesChart } from "@/components/evidence/learning-curves-chart";
 import { ParetoAndActionsCharts } from "@/components/evidence/pareto-and-actions-charts";
 import { ReplayRobustnessTable, ReplayModesData } from "@/components/evidence/replay-robustness-table";
+import {
+  BaselineComparisonTables,
+  BaselineComparisonRow,
+} from "@/components/evidence/baseline-comparison-tables";
 
 export default function EvidencePage() {
   const [results, setResults] = React.useState<ResultRow[] | null>(null);
   const [curves, setCurves] = React.useState<CurvesData | null>(null);
   const [spikes, setSpikes] = React.useState<SpikeRow[] | null>(null);
   const [replayModes, setReplayModes] = React.useState<ReplayModesData | null>(null);
+  const [comparison, setComparison] = React.useState<BaselineComparisonRow[] | null>(null);
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
@@ -35,13 +40,18 @@ export default function EvidencePage() {
         if (!r.ok) throw new Error("Failed to load replay_modes.json");
         return r.json();
       }),
+      fetch("/data/baseline_comparison.json").then((r) => {
+        if (!r.ok) throw new Error("Failed to load baseline_comparison.json");
+        return r.json();
+      }),
     ])
-      .then(([resData, curData, spkData, replayData]) => {
+      .then(([resData, curData, spkData, replayData, compData]) => {
         if (!active) return;
         setResults(resData);
         setCurves(curData);
         setSpikes(spkData);
         setReplayModes(replayData);
+        setComparison(compData);
       })
       .catch((err: unknown) => {
         if (active) setError(err instanceof Error ? err.message : "Failed to load evidence data");
@@ -106,6 +116,8 @@ export default function EvidencePage() {
       )}
 
       {results && <ResultsTables rows={results} />}
+
+      {comparison && <BaselineComparisonTables rows={comparison} />}
 
       {curves && <LearningCurvesChart curves={curves} />}
 

@@ -8,6 +8,7 @@ from stable_baselines3 import DQN, PPO
 
 from src.baselines.load_tuned import load_tuned_baseline
 from src.env.autoscale_env import AutoscaleEnv, load_config
+from src.eval.model_guard import assert_full_models, print_inventory
 from src.eval.rollout import evaluate_policy
 
 METRICS = [
@@ -29,6 +30,7 @@ def _eval_rl_group(
     mode: str,
 ) -> tuple[dict[str, float], dict[str, float], list[dict[str, Any]]]:
     """Evaluate a group of RL model seeds; return across-seed mean, std, and per-seed rows."""
+    assert_full_models(model_paths)
     per_model_means: list[dict[str, Any]] = []
     for path in model_paths:
         model = algo_cls.load(path, device="cpu")
@@ -119,6 +121,16 @@ def run_full_eval(config_path: str = "configs/config.yaml") -> pd.DataFrame:
             [models_dir / f"ppo_seed{s}_nosafety.zip" for s in train_seeds],
         ),
     ]
+
+    suffix = str(config.get("stable", {}).get("model_suffix", "_stable"))
+    base_paths = [p for _name, _cls, paths in groups for p in paths if p.exists()]
+    stable_paths = [
+        models_dir / f"{stem}_seed{s}{suffix}.zip"
+        for stem in ("dqn", "ppo")
+        for s in train_seeds
+        if (models_dir / f"{stem}_seed{s}{suffix}.zip").exists()
+    ]
+    print_inventory(base_paths + stable_paths)
 
     for mode in ["train", "unseen"]:
         b_mean, b_std = _eval_baseline(config, env_factory, eval_seeds, mode)

@@ -10,6 +10,10 @@ env/
 Thumbs.db
 results/models/
 results/logs/
+# Generated tuning artefacts (results/logs is ignored above)
+results/logs/baselines_tuned/
+results/logs/profiles/
+.freebuff/
 .agent/
 GOAL.md
 goal.d

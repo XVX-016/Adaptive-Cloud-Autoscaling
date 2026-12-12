@@ -30,9 +30,10 @@ def tune_threshold_baseline(
     if stable:
         config["reward"]["w_scale"] = float(config["stable"]["w_scale"])
     seeds = [0, 1, 2, 3, 4]
-    up_grid = [0.55, 0.65, 0.75, 0.85]
-    down_grid = [0.15, 0.25, 0.35, 0.45]
-    cooldown_grid = [1, 2, 3, 5, 8, 10]
+    ranges = config["baselines"]["threshold"]["search_ranges"]
+    up_grid = [float(v) for v in ranges["up_thr"]]
+    down_grid = [float(v) for v in ranges["down_thr"]]
+    cooldown_grid = [int(v) for v in ranges["cooldown"]]
 
     def env_factory(mode: str) -> AutoscaleEnv:
         return AutoscaleEnv(config=config, mode=mode)

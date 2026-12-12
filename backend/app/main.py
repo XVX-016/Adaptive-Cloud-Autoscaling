@@ -10,6 +10,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .env.autoscale_env import AutoscaleEnv, load_config
+from .env.replay_env import ReplayAutoscaleEnv
 from .policies import NumpyPolicy, ThresholdPolicy
 from .schemas import (
     VALID_POLICIES,
@@ -229,7 +230,7 @@ def replay(req: ReplayRequest) -> SimulationResponse:
     load_resources()
     results: dict[str, PolicyRollout] = {}
     for name in req.policies:
-        env = AutoscaleEnv(
+        env = ReplayAutoscaleEnv(
             config=state.config,
             load_trace=req.load,
             scale_mode=req.scale_mode,

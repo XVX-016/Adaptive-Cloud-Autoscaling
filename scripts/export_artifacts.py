@@ -3,6 +3,7 @@
 import csv
 import json
 import shutil
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -11,6 +12,10 @@ import torch.nn as nn
 from stable_baselines3 import DQN, PPO
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from src.eval.model_guard import assert_full_models, print_inventory  # noqa: E402
+
 MODELS_DIR = ROOT / "results" / "models"
 LOGS_DIR = ROOT / "results" / "logs"
 PLOTS_DIR = ROOT / "results" / "plots"
@@ -26,11 +31,10 @@ FRONTEND_PLOTS = ROOT / "frontend" / "public" / "plots"
 
 def _activation_name(module: nn.Module) -> str:
     """Infer activation function name from a sequential module."""
+    mapping = {nn.Tanh: "tanh", nn.ReLU: "relu"}
     for layer in module.modules():
-        if isinstance(layer, nn.Tanh):
-            return "tanh"
-        if isinstance(layer, nn.ReLU):
-            return "relu"
+        if type(layer) in mapping:
+            return mapping[type(layer)]
     return "relu"
 
 
@@ -41,13 +45,11 @@ def _pick_best_seed(algo: str) -> tuple[str, float]:
         best_stem, best_rew = "", float("-inf")
         with per_seed.open("r", encoding="utf-8") as f:
             for row in csv.DictReader(f):
-                if row["mode"] == "train" and row["model"].startswith(f"{algo}_seed"):
-                    if "nosafety" in row["model"]:
-                        continue
+                is_main = row["model"].startswith(f"{algo}_seed") and "nosafety" not in row["model"]
+                if row["mode"] == "train" and is_main:
                     rew = float(row["total_reward"])
                     if rew > best_rew:
-                        best_rew = rew
-                        best_stem = row["model"]
+                        best_rew, best_stem = rew, row["model"]
         return best_stem, best_rew
 
     base = algo.replace("_stable", "")
@@ -59,11 +61,8 @@ def _pick_best_seed(algo: str) -> tuple[str, float]:
             continue
         with csv_path.open("r", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
-        if rows:
-            rew = float(rows[-1]["mean_reward"])
-            if rew > best_rew:
-                best_rew = rew
-                best_stem = stem
+        if rows and float(rows[-1]["mean_reward"]) > best_rew:
+            best_rew, best_stem = float(rows[-1]["mean_reward"]), stem
     return best_stem, best_rew
 
 
@@ -73,6 +72,7 @@ def export_models() -> None:
     for algo in ("dqn", "ppo", "dqn_stable", "ppo_stable"):
         stem, best_rew = _pick_best_seed(algo)
         model_path = MODELS_DIR / f"{stem}.zip"
+        assert_full_models([model_path])
         is_ppo = algo.startswith("ppo")
         model = PPO.load(model_path, device="cpu") if is_ppo else DQN.load(model_path, device="cpu")
 
@@ -104,6 +104,7 @@ def export_models() -> None:
             "activation": activation,
             "layer_sizes": layer_sizes,
             "num_layers": len(linears),
+            "num_timesteps": int(model.num_timesteps),
         }
         with (BACKEND_MODELS / f"{algo}.json").open("w", encoding="utf-8") as f:
             json.dump(meta, f, indent=2)
@@ -123,24 +124,38 @@ def copy_configs_and_env() -> None:
         (BACKEND_ENV / py_file.name).write_text(text, encoding="utf-8")
 
 
-def _csv_to_json(csv_path: Path, json_path: Path) -> None:
-    """Convert a CSV file to a list-of-dicts JSON file."""
+def _read_csv_rows(csv_path: Path) -> list[dict[str, Any]]:
+    """Read a CSV file and parse scalar values into a list of dicts."""
     with csv_path.open("r", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     parsed: list[dict[str, Any]] = []
     for row in rows:
         item: dict[str, Any] = {}
         for k, v in row.items():
-            if v in ("True", "False"):
-                item[k] = v == "True"
-            else:
-                try:
-                    item[k] = float(v) if "." in v or "e" in v.lower() else int(v)
-                except ValueError:
-                    item[k] = v
+            try:
+                item[k] = v == "True" if v in ("True", "False") else (
+                    float(v) if "." in v or "e" in v.lower() else int(v)
+                )
+            except ValueError:
+                item[k] = v
         parsed.append(item)
+    return parsed
+
+
+def _csv_to_json(csv_path: Path, json_path: Path) -> None:
+    """Write a CSV file as a list-of-dicts JSON file."""
     with json_path.open("w", encoding="utf-8") as f:
-        json.dump(parsed, f, indent=2)
+        json.dump(_read_csv_rows(csv_path), f, indent=2)
+
+
+def export_results_json() -> None:
+    """Export final results plus script-generated PPO_stable rows from the CSV."""
+    rows = _read_csv_rows(LOGS_DIR / "final_results.csv")
+    stable_path = LOGS_DIR / "stable_results.csv"
+    if stable_path.exists():
+        rows += [r for r in _read_csv_rows(stable_path) if r["policy"] == "PPO_stable"]
+    with (FRONTEND_DATA / "results.json").open("w", encoding="utf-8") as f:
+        json.dump(rows, f, indent=2)
 
 
 def export_frontend_assets() -> None:
@@ -148,8 +163,11 @@ def export_frontend_assets() -> None:
     FRONTEND_DATA.mkdir(parents=True, exist_ok=True)
     FRONTEND_PLOTS.mkdir(parents=True, exist_ok=True)
 
-    _csv_to_json(LOGS_DIR / "final_results.csv", FRONTEND_DATA / "results.json")
+    export_results_json()
     _csv_to_json(LOGS_DIR / "spike_metrics.csv", FRONTEND_DATA / "spikes.json")
+    _csv_to_json(
+        LOGS_DIR / "baseline_comparison.csv", FRONTEND_DATA / "baseline_comparison.json"
+    )
 
     curves: dict[str, list[dict[str, float]]] = {}
     patterns = {
@@ -166,12 +184,8 @@ def export_frontend_assets() -> None:
                     step = int(float(row["timestep"]))
                     by_step.setdefault(step, []).append(float(row["mean_reward"]))
         curves[algo] = [
-            {
-                "timestep": step,
-                "mean": float(np.mean(vals)),
-                "std": float(np.std(vals)),
-            }
-            for step, vals in sorted(by_step.items())
+            {"timestep": s, "mean": float(np.mean(v)), "std": float(np.std(v))}
+            for s, v in sorted(by_step.items())
         ]
     with (FRONTEND_DATA / "curves.json").open("w", encoding="utf-8") as f:
         json.dump(curves, f, indent=2)
@@ -182,6 +196,7 @@ def export_frontend_assets() -> None:
 
 def main() -> None:
     """Run all export steps."""
+    print_inventory(sorted(MODELS_DIR.glob("*.zip")))
     export_models()
     copy_configs_and_env()
     export_frontend_assets()
