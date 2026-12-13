@@ -10,7 +10,6 @@ VALID_POLICIES = (
     "dqn_stable",
     "ppo_stable",
     "threshold",
-    "threshold_stable",
 )
 
 

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ResultRow, formatNum } from "@/lib/types";
+import { ResultRow, formatNum, policyLabel } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 interface ResultsTablesProps {
@@ -99,7 +99,7 @@ export function ResultsTables({ rows }: ResultsTablesProps) {
                     )}
                   >
                     <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100 whitespace-nowrap">
-                      {policy}
+                      {policyLabel(policy)}
                     </td>
                     {metrics.map((m) => {
                       const cell = pRows.find((r) => r.metric === m);

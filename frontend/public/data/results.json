@@ -3,37 +3,93 @@
     "mode": "train",
     "policy": "Threshold",
     "metric": "total_reward",
-    "mean": -2949.915,
-    "std": 245.04936676106735,
-    "constraint_satisfied": true
+    "mean": -6324.894999999999,
+    "std": 948.004630974976,
+    "constraint_satisfied": false
   },
   {
     "mode": "train",
     "policy": "Threshold",
     "metric": "reward_excl_scale",
-    "mean": -2949.915,
-    "std": 245.04936676106735,
-    "constraint_satisfied": true
+    "mean": -6324.894999999999,
+    "std": 948.004630974976,
+    "constraint_satisfied": false
   },
   {
     "mode": "train",
     "policy": "Threshold",
     "metric": "avg_cost",
-    "mean": 7.452799999999999,
-    "std": 0.33583948546887715,
-    "constraint_satisfied": true
+    "mean": 5.764,
+    "std": 0.3121743102819321,
+    "constraint_satisfied": false
   },
   {
     "mode": "train",
     "policy": "Threshold",
     "metric": "avg_latency",
-    "mean": 15.868599999999997,
-    "std": 1.926542249731368,
-    "constraint_satisfied": true
+    "mean": 50.955799999999996,
+    "std": 11.977374693980314,
+    "constraint_satisfied": false
   },
   {
     "mode": "train",
     "policy": "Threshold",
+    "metric": "sla_violation_pct",
+    "mean": 14.440000000000001,
+    "std": 2.8039971469315015,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "train",
+    "policy": "Threshold",
+    "metric": "scaling_actions",
+    "mean": 76.6,
+    "std": 2.9393876913398134,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "train",
+    "policy": "Threshold",
+    "metric": "scale_flips",
+    "mean": 16.8,
+    "std": 4.019950248448357,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "train",
+    "policy": "Threshold (tuned)",
+    "metric": "total_reward",
+    "mean": -2910.14,
+    "std": 228.6519716731084,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "Threshold (tuned)",
+    "metric": "reward_excl_scale",
+    "mean": -2910.14,
+    "std": 228.6519716731084,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "Threshold (tuned)",
+    "metric": "avg_cost",
+    "mean": 7.2804,
+    "std": 0.27860624544327783,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "Threshold (tuned)",
+    "metric": "avg_latency",
+    "mean": 16.0016,
+    "std": 2.0258912705276164,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "Threshold (tuned)",
     "metric": "sla_violation_pct",
     "mean": 2.7600000000000002,
     "std": 0.6374950980203692,
@@ -41,19 +97,131 @@
   },
   {
     "mode": "train",
-    "policy": "Threshold",
+    "policy": "Threshold (tuned)",
     "metric": "scaling_actions",
-    "mean": 30.8,
-    "std": 4.664761515876241,
+    "mean": 29.0,
+    "std": 3.5777087639996634,
     "constraint_satisfied": true
   },
   {
     "mode": "train",
-    "policy": "Threshold",
+    "policy": "Threshold (tuned)",
     "metric": "scale_flips",
     "mean": 7.8,
     "std": 1.16619037896906,
     "constraint_satisfied": true
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold",
+    "metric": "total_reward",
+    "mean": -8465.665,
+    "std": 587.2674125983834,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold",
+    "metric": "reward_excl_scale",
+    "mean": -8465.665,
+    "std": 587.2674125983834,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold",
+    "metric": "avg_cost",
+    "mean": 7.994399999999999,
+    "std": 0.7811062923827975,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold",
+    "metric": "avg_latency",
+    "mean": 74.68260000000001,
+    "std": 10.525309831069105,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold",
+    "metric": "sla_violation_pct",
+    "mean": 18.4,
+    "std": 1.4587666023048378,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold",
+    "metric": "scaling_actions",
+    "mean": 93.0,
+    "std": 4.0,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold",
+    "metric": "scale_flips",
+    "mean": 21.0,
+    "std": 3.3466401061363023,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold (tuned)",
+    "metric": "total_reward",
+    "mean": -6532.33,
+    "std": 340.4079065621128,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold (tuned)",
+    "metric": "reward_excl_scale",
+    "mean": -6532.33,
+    "std": 340.4079065621128,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold (tuned)",
+    "metric": "avg_cost",
+    "mean": 8.356399999999999,
+    "std": 0.7456298277295511,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold (tuned)",
+    "metric": "avg_latency",
+    "mean": 50.5292,
+    "std": 4.1125522683608535,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold (tuned)",
+    "metric": "sla_violation_pct",
+    "mean": 12.72,
+    "std": 1.1496086290559937,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold (tuned)",
+    "metric": "scaling_actions",
+    "mean": 96.6,
+    "std": 5.4626001134990645,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "Threshold (tuned)",
+    "metric": "scale_flips",
+    "mean": 14.2,
+    "std": 0.7483314773547882,
+    "constraint_satisfied": false
   },
   {
     "mode": "train",
@@ -281,118 +449,6 @@
   },
   {
     "mode": "unseen",
-    "policy": "Threshold",
-    "metric": "total_reward",
-    "mean": -6485.8949999999995,
-    "std": 325.0744531641942,
-    "constraint_satisfied": false
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold",
-    "metric": "reward_excl_scale",
-    "mean": -6485.8949999999995,
-    "std": 325.0744531641942,
-    "constraint_satisfied": false
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold",
-    "metric": "avg_cost",
-    "mean": 8.5504,
-    "std": 0.7799378436773025,
-    "constraint_satisfied": false
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold",
-    "metric": "avg_latency",
-    "mean": 49.9318,
-    "std": 3.636977668339471,
-    "constraint_satisfied": false
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold",
-    "metric": "sla_violation_pct",
-    "mean": 12.4,
-    "std": 1.109954954040929,
-    "constraint_satisfied": false
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold",
-    "metric": "scaling_actions",
-    "mean": 99.0,
-    "std": 5.0990195135927845,
-    "constraint_satisfied": false
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold",
-    "metric": "scale_flips",
-    "mean": 14.2,
-    "std": 0.7483314773547882,
-    "constraint_satisfied": false
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold (tuned on unseen)",
-    "metric": "total_reward",
-    "mean": -5199.325,
-    "std": 279.3328086709474,
-    "constraint_satisfied": true
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold (tuned on unseen)",
-    "metric": "reward_excl_scale",
-    "mean": -5199.325,
-    "std": 279.3328086709474,
-    "constraint_satisfied": true
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold (tuned on unseen)",
-    "metric": "avg_cost",
-    "mean": 16.8456,
-    "std": 0.3260512843096924,
-    "constraint_satisfied": true
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold (tuned on unseen)",
-    "metric": "avg_latency",
-    "mean": 15.917000000000002,
-    "std": 3.5376236091478126,
-    "constraint_satisfied": true
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold (tuned on unseen)",
-    "metric": "sla_violation_pct",
-    "mean": 2.36,
-    "std": 0.527636238330917,
-    "constraint_satisfied": true
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold (tuned on unseen)",
-    "metric": "scaling_actions",
-    "mean": 237.4,
-    "std": 3.2619012860600183,
-    "constraint_satisfied": true
-  },
-  {
-    "mode": "unseen",
-    "policy": "Threshold (tuned on unseen)",
-    "metric": "scale_flips",
-    "mean": 23.4,
-    "std": 2.8705400188814645,
-    "constraint_satisfied": true
-  },
-  {
-    "mode": "unseen",
     "policy": "DQN",
     "metric": "total_reward",
     "mean": -4794.321,
@@ -617,6 +673,62 @@
   },
   {
     "mode": "train",
+    "policy": "DQN_stable",
+    "metric": "total_reward",
+    "mean": -2903.688,
+    "std": 783.1944593560402,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "DQN_stable",
+    "metric": "reward_excl_scale",
+    "mean": -2581.208,
+    "std": 724.1141998649109,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "DQN_stable",
+    "metric": "avg_cost",
+    "mean": 7.3258399999999995,
+    "std": 1.8597150336543502,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "DQN_stable",
+    "metric": "avg_latency",
+    "mean": 13.989920000000001,
+    "std": 6.4809656818717984,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "DQN_stable",
+    "metric": "sla_violation_pct",
+    "mean": 1.6,
+    "std": 3.2,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "DQN_stable",
+    "metric": "scaling_actions",
+    "mean": 161.23999999999998,
+    "std": 153.42429533812435,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
+    "policy": "DQN_stable",
+    "metric": "scale_flips",
+    "mean": 63.56,
+    "std": 74.11519682224423,
+    "constraint_satisfied": true
+  },
+  {
+    "mode": "train",
     "policy": "PPO_stable",
     "metric": "total_reward",
     "mean": -2207.8120000000004,
@@ -670,6 +782,62 @@
     "mean": 12.76,
     "std": 6.422958819734095,
     "constraint_satisfied": true
+  },
+  {
+    "mode": "unseen",
+    "policy": "DQN_stable",
+    "metric": "total_reward",
+    "mean": -5902.075,
+    "std": 2338.4080705236197,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "DQN_stable",
+    "metric": "reward_excl_scale",
+    "mean": -5456.955,
+    "std": 2407.169490229136,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "DQN_stable",
+    "metric": "avg_cost",
+    "mean": 8.061200000000001,
+    "std": 1.6857127442123707,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "DQN_stable",
+    "metric": "avg_latency",
+    "mean": 38.066199999999995,
+    "std": 24.687838129411006,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "DQN_stable",
+    "metric": "sla_violation_pct",
+    "mean": 9.959999999999999,
+    "std": 8.603887493453177,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "DQN_stable",
+    "metric": "scaling_actions",
+    "mean": 222.56,
+    "std": 138.93045166557258,
+    "constraint_satisfied": false
+  },
+  {
+    "mode": "unseen",
+    "policy": "DQN_stable",
+    "metric": "scale_flips",
+    "mean": 68.99999999999999,
+    "std": 67.02859091462389,
+    "constraint_satisfied": false
   },
   {
     "mode": "unseen",

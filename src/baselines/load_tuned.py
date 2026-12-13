@@ -17,7 +17,7 @@ def load_tuned_baseline(
     if not json_path.exists():
         raise FileNotFoundError(
             f"Tuned baseline file not found at '{json_path}'. "
-            "Run src/baselines/tune_baseline.py first to generate it."
+            "Run python -m src.baselines.tune_all first to generate it."
         )
 
     with open(json_path, "r", encoding="utf-8") as f:

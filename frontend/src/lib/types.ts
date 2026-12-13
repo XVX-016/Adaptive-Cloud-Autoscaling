@@ -34,7 +34,6 @@ export interface PolicyStyle {
 export const POLICY_STYLES: Record<string, PolicyStyle> = {
   Threshold: { color: "#71717a", dashed: false, label: "Threshold" },
   threshold: { color: "#71717a", dashed: false, label: "Threshold" },
-  threshold_stable: { color: "#71717a", dashed: true, label: "Threshold (stable)" },
   DQN: { color: "#d97706", dashed: false, label: "DQN" },
   dqn: { color: "#d97706", dashed: false, label: "DQN" },
   DQN_stable: { color: "#d97706", dashed: true, label: "DQN (stable)" },
@@ -56,6 +55,20 @@ export function getPolicyStyle(policy: string): PolicyStyle {
     return { color: "#d97706", dashed, label: policy };
   }
   return { color: "#71717a", dashed, label: policy };
+}
+
+export const POLICY_LABELS: Record<string, string> = {
+  Threshold: "Threshold",
+  DQN: "DQN",
+  PPO: "PPO",
+  "DQN (no safety)": "DQN (no safety)",
+  "PPO (no safety)": "PPO (no safety)",
+  DQN_stable: "DQN (stable)",
+  PPO_stable: "PPO (stable)",
+};
+
+export function policyLabel(policy: string): string {
+  return POLICY_LABELS[policy] ?? policy;
 }
 
 export function formatNum(value: number, decimals = 2): string {

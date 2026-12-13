@@ -8,17 +8,50 @@ import {
   BarChart,
   Bar,
   Cell,
+  LabelList,
+  Legend,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   ReferenceLine,
 } from "recharts";
-import { ResultRow, getPolicyStyle, formatNum } from "@/lib/types";
+import { ResultRow, getPolicyStyle, formatNum, policyLabel } from "@/lib/types";
 
 interface ParetoAndActionsChartsProps {
   rows: ResultRow[];
   mode?: string;
+}
+
+interface ScatterPoint {
+  policy: string;
+  label: string;
+  cost: number;
+  sla: number;
+  color: string;
+}
+
+interface ScatterTooltipProps {
+  active?: boolean;
+  payload?: ReadonlyArray<{ payload?: ScatterPoint }>;
+}
+
+function ScatterTooltip({ active, payload }: ScatterTooltipProps) {
+  const point = payload?.[0]?.payload;
+  if (!active || !point) return null;
+  return (
+    <div className="rounded-md border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-2 text-xs shadow-sm">
+      <div className="font-medium text-neutral-900 dark:text-neutral-100">
+        {point.label}
+      </div>
+      <div className="font-mono tabular-nums text-neutral-600 dark:text-neutral-400">
+        Avg cost: {formatNum(point.cost, 2)}
+      </div>
+      <div className="font-mono tabular-nums text-neutral-600 dark:text-neutral-400">
+        SLA: {formatNum(point.sla, 2)}%
+      </div>
+    </div>
+  );
 }
 
 export function ParetoAndActionsCharts({ rows, mode = "train" }: ParetoAndActionsChartsProps) {
@@ -32,7 +65,7 @@ export function ParetoAndActionsCharts({ rows, mode = "train" }: ParetoAndAction
     [modeRows]
   );
 
-  const scatterData = React.useMemo(() => {
+  const scatterData = React.useMemo<ScatterPoint[]>(() => {
     return policies
       .map((policy) => {
         const cost = modeRows.find((r) => r.policy === policy && r.metric === "avg_cost");
@@ -40,12 +73,13 @@ export function ParetoAndActionsCharts({ rows, mode = "train" }: ParetoAndAction
         if (!cost || !sla) return null;
         return {
           policy,
+          label: policyLabel(policy),
           cost: cost.mean,
           sla: sla.mean,
           color: getPolicyStyle(policy).color,
         };
       })
-      .filter((x): x is NonNullable<typeof x> => x !== null);
+      .filter((x): x is ScatterPoint => x !== null);
   }, [policies, modeRows]);
 
   const actionsData = React.useMemo(() => {
@@ -57,6 +91,7 @@ export function ParetoAndActionsCharts({ rows, mode = "train" }: ParetoAndAction
         if (!actions) return null;
         return {
           policy,
+          label: policyLabel(policy),
           actions: actions.mean,
           color: getPolicyStyle(policy).color,
         };
@@ -68,6 +103,8 @@ export function ParetoAndActionsCharts({ rows, mode = "train" }: ParetoAndAction
     return null;
   }
 
+  const actionsHeight = Math.max(260, actionsData.length * 28);
+
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 sm:p-6 space-y-3">
@@ -76,12 +113,12 @@ export function ParetoAndActionsCharts({ rows, mode = "train" }: ParetoAndAction
             Cost vs. SLA Violation ({mode})
           </h3>
           <p className="text-xs text-neutral-500 dark:text-neutral-400">
-            Lower-left is better; dashed line marks 5% SLA target
+            Lower-left is better; dashed line marks the 5% SLA target
           </p>
         </div>
-        <div className="h-64 w-full">
+        <div className="h-80 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <ScatterChart margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
+            <ScatterChart margin={{ top: 16, right: 24, left: 0, bottom: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#52525b" opacity={0.2} />
               <XAxis
                 type="number"
@@ -97,15 +134,23 @@ export function ParetoAndActionsCharts({ rows, mode = "train" }: ParetoAndAction
                 width={44}
               />
               <ReferenceLine y={5} stroke="#ef4444" strokeDasharray="4 4" />
-              <Tooltip
-                cursor={{ strokeDasharray: "3 3" }}
-                formatter={(value, name) => [formatNum(Number(value), 2), String(name)]}
-              />
-              <Scatter data={scatterData} name="Policies">
-                {scatterData.map((entry) => (
-                  <Cell key={entry.policy} fill={entry.color} />
-                ))}
-              </Scatter>
+              <Tooltip content={(props) => <ScatterTooltip {...(props as ScatterTooltipProps)} />} />
+              <Legend wrapperStyle={{ fontSize: 11 }} />
+              {scatterData.map((point) => (
+                <Scatter
+                  key={point.policy}
+                  name={point.label}
+                  data={[point]}
+                  fill={point.color}
+                >
+                  <LabelList
+                    dataKey="label"
+                    position="top"
+                    fontSize={9}
+                    fill="#71717a"
+                  />
+                </Scatter>
+              ))}
             </ScatterChart>
           </ResponsiveContainer>
         </div>
@@ -120,14 +165,26 @@ export function ParetoAndActionsCharts({ rows, mode = "train" }: ParetoAndAction
             Mean scaling actions per episode
           </p>
         </div>
-        <div className="h-64 w-full">
+        <div className="w-full" style={{ height: actionsHeight }}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={actionsData} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
+            <BarChart
+              data={actionsData}
+              layout="vertical"
+              margin={{ top: 8, right: 24, left: 8, bottom: 8 }}
+            >
               <CartesianGrid strokeDasharray="3 3" stroke="#52525b" opacity={0.2} />
-              <XAxis dataKey="policy" tick={{ fontSize: 11 }} />
-              <YAxis tick={{ fontSize: 11 }} width={44} />
-              <Tooltip formatter={(value) => [formatNum(Number(value), 1), "Scaling Actions"]} />
-              <Bar dataKey="actions" radius={[4, 4, 0, 0]}>
+              <XAxis type="number" tick={{ fontSize: 11 }} />
+              <YAxis
+                type="category"
+                dataKey="label"
+                width={150}
+                interval={0}
+                tick={{ fontSize: 10 }}
+              />
+              <Tooltip
+                formatter={(value) => [formatNum(Number(value), 1), "Scaling Actions"]}
+              />
+              <Bar dataKey="actions" radius={[0, 4, 4, 0]}>
                 {actionsData.map((entry) => (
                   <Cell key={entry.policy} fill={entry.color} />
                 ))}

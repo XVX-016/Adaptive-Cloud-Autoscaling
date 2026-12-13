@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Download, Terminal, FileText, ClipboardList } from "lucide-react";
-import { ResultRow, CurvesData, SpikeRow, formatNum } from "@/lib/types";
+import { ResultRow, CurvesData } from "@/lib/types";
 import { ResultsTables } from "@/components/evidence/results-tables";
 import { LearningCurvesChart } from "@/components/evidence/learning-curves-chart";
 import { ParetoAndActionsCharts } from "@/components/evidence/pareto-and-actions-charts";
@@ -12,13 +12,67 @@ import {
   BaselineComparisonTables,
   BaselineComparisonRow,
 } from "@/components/evidence/baseline-comparison-tables";
+import {
+  RobustGeneralisation,
+  RobustRow,
+} from "@/components/evidence/robust-generalisation";
+
+interface RubricRow {
+  criterion: string;
+  view: { label: string; href?: string }[];
+  repoPath: string;
+}
+
+const RUBRIC_ROWS: RubricRow[] = [
+  {
+    criterion: "Problem Definition",
+    view: [{ label: "Home (/)", href: "/" }],
+    repoPath: "src/env/autoscale_env.py",
+  },
+  {
+    criterion: "Novelty",
+    view: [
+      { label: "Evidence (/evidence)", href: "/evidence" },
+      { label: "Safety ablation" },
+      { label: "Stability penalty" },
+      { label: "Baseline comparison" },
+    ],
+    repoPath: "configs/config.yaml",
+  },
+  {
+    criterion: "Method",
+    view: [
+      { label: "README Methods" },
+      { label: "src/agents/" },
+    ],
+    repoPath: "src/agents/",
+  },
+  {
+    criterion: "Experiments",
+    view: [{ label: "Evidence (/evidence)", href: "/evidence" }],
+    repoPath: "src/eval/",
+  },
+  {
+    criterion: "Reproducibility",
+    view: [{ label: "README Reproduce" }],
+    repoPath: "tests/",
+  },
+  {
+    criterion: "Limitations",
+    view: [
+      { label: "Limitations (/limitations)", href: "/limitations" },
+      { label: "README Limitations" },
+    ],
+    repoPath: "README.md",
+  },
+];
 
 export default function EvidencePage() {
   const [results, setResults] = React.useState<ResultRow[] | null>(null);
   const [curves, setCurves] = React.useState<CurvesData | null>(null);
-  const [spikes, setSpikes] = React.useState<SpikeRow[] | null>(null);
   const [replayModes, setReplayModes] = React.useState<ReplayModesData | null>(null);
   const [comparison, setComparison] = React.useState<BaselineComparisonRow[] | null>(null);
+  const [robust, setRobust] = React.useState<RobustRow[] | null>(null);
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
@@ -32,10 +86,6 @@ export default function EvidencePage() {
         if (!r.ok) throw new Error("Failed to load curves.json");
         return r.json();
       }),
-      fetch("/data/spikes.json").then((r) => {
-        if (!r.ok) throw new Error("Failed to load spikes.json");
-        return r.json();
-      }),
       fetch("/data/replay_modes.json").then((r) => {
         if (!r.ok) throw new Error("Failed to load replay_modes.json");
         return r.json();
@@ -44,14 +94,18 @@ export default function EvidencePage() {
         if (!r.ok) throw new Error("Failed to load baseline_comparison.json");
         return r.json();
       }),
+      fetch("/data/robust.json").then((r) => {
+        if (!r.ok) throw new Error("Failed to load robust.json");
+        return r.json();
+      }),
     ])
-      .then(([resData, curData, spkData, replayData, compData]) => {
+      .then(([resData, curData, replayData, compData, robustData]) => {
         if (!active) return;
         setResults(resData);
         setCurves(curData);
-        setSpikes(spkData);
         setReplayModes(replayData);
         setComparison(compData);
+        setRobust(robustData);
       })
       .catch((err: unknown) => {
         if (active) setError(err instanceof Error ? err.message : "Failed to load evidence data");
@@ -91,14 +145,6 @@ export default function EvidencePage() {
             <Download className="h-3.5 w-3.5" />
             curves.json
           </a>
-          <a
-            href="/data/spikes.json"
-            download="spikes.json"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-3 py-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-          >
-            <Download className="h-3.5 w-3.5" />
-            spikes.json
-          </a>
         </div>
       </div>
 
@@ -108,7 +154,7 @@ export default function EvidencePage() {
         </div>
       )}
 
-      {!error && (results === null || curves === null || spikes === null) && (
+      {!error && (results === null || curves === null) && (
         <div className="space-y-4">
           <div className="h-64 animate-pulse rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900" />
           <div className="h-64 animate-pulse rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900" />
@@ -119,64 +165,13 @@ export default function EvidencePage() {
 
       {comparison && <BaselineComparisonTables rows={comparison} />}
 
+      {robust && <RobustGeneralisation rows={robust} />}
+
       {curves && <LearningCurvesChart curves={curves} />}
 
       {results && <ParetoAndActionsCharts rows={results} mode="train" />}
 
       {replayModes && <ReplayRobustnessTable data={replayModes} />}
-
-      {spikes && (
-        <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 sm:p-6 space-y-4">
-          <div>
-            <h3 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
-              Spike Adaptation Metrics
-            </h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
-              Note: detected spike windows overlap across episodes.
-            </p>
-          </div>
-          {spikes.length === 0 ? (
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">
-              No spike metrics available.
-            </p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead>
-                  <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400">
-                    <th className="py-2 pr-4 font-medium">Mode</th>
-                    <th className="py-2 px-3 font-medium">Policy</th>
-                    <th className="py-2 px-3 font-medium">Spike Windows</th>
-                    <th className="py-2 px-3 font-medium">Peak Latency (mean ± std)</th>
-                    <th className="py-2 pl-3 font-medium">SLA Steps (mean ± std)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60">
-                  {spikes.map((s) => (
-                    <tr key={`${s.mode}-${s.policy}`}>
-                      <td className="py-2.5 pr-4 capitalize text-neutral-700 dark:text-neutral-300">
-                        {s.mode}
-                      </td>
-                      <td className="py-2.5 px-3 font-medium text-neutral-900 dark:text-neutral-100">
-                        {s.policy}
-                      </td>
-                      <td className="py-2.5 px-3 tabular-nums text-neutral-700 dark:text-neutral-300">
-                        {s.n_spikes}
-                      </td>
-                      <td className="py-2.5 px-3 tabular-nums text-neutral-700 dark:text-neutral-300">
-                        {formatNum(s.peak_latency_mean, 2)} ± {formatNum(s.peak_latency_std, 2)}
-                      </td>
-                      <td className="py-2.5 pl-3 tabular-nums text-neutral-700 dark:text-neutral-300">
-                        {formatNum(s.sla_steps_mean, 2)} ± {formatNum(s.sla_steps_std, 2)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-      )}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 sm:p-6 space-y-3">
@@ -198,9 +193,20 @@ export default function EvidencePage() {
             <h3>Reproduce</h3>
           </div>
           <pre className="overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 p-3 text-xs text-neutral-800 dark:text-neutral-200">
-{`python scripts/train.py --config configs/config.yaml
-python scripts/evaluate.py --config configs/config.yaml
-python scripts/export_web_data.py`}
+{`# Train every agent (DQN, PPO, stable variants)
+python -m src.agents.train_all
+
+# Evaluate and write results tables
+python -m src.eval.run_all_eval
+
+# Export models and dashboard data
+python scripts/export_artifacts.py
+
+# Tests (root + backend)
+python -m pytest tests backend/tests
+
+# Frontend build
+cd frontend && npm install && npm run build`}
           </pre>
         </div>
       </div>
@@ -224,76 +230,35 @@ python scripts/export_web_data.py`}
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs sm:text-sm">
-              <tr>
-                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Problem Definition</td>
-                <td className="py-2.5 pr-4">
-                  <Link href="/" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                    Overview (/)
-                  </Link>
-                </td>
-                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
-                  src/env/autoscale_env.py
-                </td>
-              </tr>
-              <tr>
-                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Novelty</td>
-                <td className="py-2.5 pr-4">
-                  <Link href="/simulator" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                    Simulator (/simulator)
-                  </Link>
-                </td>
-                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
-                  configs/config.yaml
-                </td>
-              </tr>
-              <tr>
-                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Method</td>
-                <td className="py-2.5 pr-4">
-                  <Link href="/simulator" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                    Simulator (/simulator)
-                  </Link>
-                </td>
-                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
-                  src/agents/
-                </td>
-              </tr>
-              <tr>
-                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Experiments</td>
-                <td className="py-2.5 pr-4">
-                  <Link href="/evidence" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                    Evidence (/evidence)
-                  </Link>
-                </td>
-                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
-                  scripts/evaluate.py
-                </td>
-              </tr>
-              <tr>
-                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Reproducibility</td>
-                <td className="py-2.5 pr-4">
-                  <Link href="/evidence" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                    Evidence (/evidence)
-                  </Link>
-                </td>
-                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
-                  scripts/train.py
-                </td>
-              </tr>
-              <tr>
-                <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">Limitations</td>
-                <td className="py-2.5 pr-4">
-                  <Link href="/limitations" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                    Limitations (/limitations)
-                  </Link>
-                  {" · "}
-                  <Link href="/replay" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-                    Replay (/replay)
-                  </Link>
-                </td>
-                <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
-                  backend/app/main.py
-                </td>
-              </tr>
+              {RUBRIC_ROWS.map((row) => (
+                <tr key={row.criterion}>
+                  <td className="py-2.5 pr-4 font-medium text-neutral-900 dark:text-neutral-100">
+                    {row.criterion}
+                  </td>
+                  <td className="py-2.5 pr-4 space-x-1">
+                    {row.view.map((item, idx) => (
+                      <React.Fragment key={item.label}>
+                        {idx > 0 && <span className="text-neutral-400">·</span>}
+                        {item.href ? (
+                          <Link
+                            href={item.href}
+                            className="text-indigo-600 dark:text-indigo-400 hover:underline"
+                          >
+                            {item.label}
+                          </Link>
+                        ) : (
+                          <span className="text-neutral-600 dark:text-neutral-400">
+                            {item.label}
+                          </span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </td>
+                  <td className="py-2.5 font-mono text-xs text-neutral-600 dark:text-neutral-400">
+                    {row.repoPath}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

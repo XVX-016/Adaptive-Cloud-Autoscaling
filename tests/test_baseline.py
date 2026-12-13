@@ -67,7 +67,7 @@ def test_baseline_comparison() -> None:
     )
 
     best_path = Path("results/logs/best_baseline.json")
-    assert best_path.exists(), "Run src/baselines/tune_baseline.py first."
+    assert best_path.exists(), "Run python -m src.baselines.tune_all first."
     with open(best_path, "r", encoding="utf-8") as f:
         best_cfg = json.load(f)
 

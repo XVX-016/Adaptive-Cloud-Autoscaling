@@ -180,6 +180,18 @@ export function BaselineComparisonTables({
       )}
 
       <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+        Best-baseline vs best-RL claims use two metrics. On avg cost, PPO is cheaper
+        than predictive tuned on train (6.27 ± 0.32 against 6.93 ± 0.22), and
+        PPO_stable is not cheaper beyond noise (7.04 ± 0.65 against 6.93 ± 0.22). On
+        reward (excl. scale), PPO and predictive tuned are not distinguishable (gap
+        42.05 against a std of 123.78), and predictive tuned is better than PPO_stable
+        by more than the stds (gap 122.65 against 86.18). Predictive tuned is a
+        time-of-day lookup table (EWMA weight 0, maximum headroom). Baselines tuned on
+        the unseen workload itself saw that workload during tuning; the fair transfer
+        comparison is the "tuned on train" rows.
+      </p>
+
+      <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
         HPA-style, target-tracking-style, step-scaling and predictive policies are
         re-implementations of documented behaviour in our simulator. They are not AWS
         or Kubernetes software, and the simulator is not a real cluster. One step is

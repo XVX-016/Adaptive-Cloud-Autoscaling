@@ -114,8 +114,7 @@ def copy_configs_and_env() -> None:
     """Copy configs, baseline JSONs, and self-contained env into backend/."""
     BACKEND_CONFIG.mkdir(parents=True, exist_ok=True)
     shutil.copy2(CONFIGS_DIR / "config.yaml", BACKEND_CONFIG / "config.yaml")
-    for name in ("best_baseline.json", "best_baseline_stable.json"):
-        shutil.copy2(LOGS_DIR / name, BACKEND_CONFIG / name)
+    shutil.copy2(LOGS_DIR / "best_baseline.json", BACKEND_CONFIG / "best_baseline.json")
 
     BACKEND_ENV.mkdir(parents=True, exist_ok=True)
     for py_file in SRC_ENV_DIR.glob("*.py"):
@@ -148,12 +147,53 @@ def _csv_to_json(csv_path: Path, json_path: Path) -> None:
         json.dump(_read_csv_rows(csv_path), f, indent=2)
 
 
+RESULT_METRICS = (
+    "total_reward",
+    "reward_excl_scale",
+    "avg_cost",
+    "avg_latency",
+    "sla_violation_pct",
+    "scaling_actions",
+    "scale_flips",
+)
+
+
+def _threshold_rows() -> list[dict[str, Any]]:
+    """Build the single canonical Threshold row set from the comparison CSV."""
+    comp_path = LOGS_DIR / "baseline_comparison.csv"
+    rows: list[dict[str, Any]] = []
+    if not comp_path.exists():
+        return rows
+    labels = {"defaults": "Threshold", "tuned": "Threshold (tuned)"}
+    for row in _read_csv_rows(comp_path):
+        if row["policy"] != "Threshold" or row["reward"] != "default":
+            continue
+        if row["mode"] not in ("train", "unseen") or row["variant"] not in labels:
+            continue
+        satisfied = bool(row["constraint_satisfied"])
+        for metric in RESULT_METRICS:
+            rows.append(
+                {
+                    "mode": row["mode"],
+                    "policy": labels[row["variant"]],
+                    "metric": metric,
+                    "mean": float(row[f"{metric}_mean"]),
+                    "std": float(row[f"{metric}_std"]),
+                    "constraint_satisfied": satisfied,
+                }
+            )
+    return rows
+
+
 def export_results_json() -> None:
-    """Export final results plus script-generated PPO_stable rows from the CSV."""
-    rows = _read_csv_rows(LOGS_DIR / "final_results.csv")
+    """Export one canonical Threshold definition plus stable RL rows."""
+    dropped = {"Threshold", "Threshold (tuned)", "Threshold (tuned on unseen)"}
+    rows = [r for r in _read_csv_rows(LOGS_DIR / "final_results.csv") if r["policy"] not in dropped]
     stable_path = LOGS_DIR / "stable_results.csv"
     if stable_path.exists():
-        rows += [r for r in _read_csv_rows(stable_path) if r["policy"] == "PPO_stable"]
+        stable_policies = {"DQN_stable", "PPO_stable"}
+        rows += [r for r in _read_csv_rows(stable_path) if r["policy"] in stable_policies]
+    rows = _threshold_rows() + rows
     with (FRONTEND_DATA / "results.json").open("w", encoding="utf-8") as f:
         json.dump(rows, f, indent=2)
 
@@ -168,6 +208,7 @@ def export_frontend_assets() -> None:
     _csv_to_json(
         LOGS_DIR / "baseline_comparison.csv", FRONTEND_DATA / "baseline_comparison.json"
     )
+    _csv_to_json(LOGS_DIR / "robust_comparison_v2.csv", FRONTEND_DATA / "robust.json")
 
     curves: dict[str, list[dict[str, float]]] = {}
     patterns = {

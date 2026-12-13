@@ -123,11 +123,8 @@ def run_episode(
     obs, _ = env.reset(seed=eval_seed)
 
     if policy == "Threshold (tuned)":
-        json_path = (
-            "results/logs/best_baseline_unseen.json"
-            if mode == "unseen" and Path("results/logs/best_baseline_unseen.json").exists()
-            else "results/logs/best_baseline.json"
-        )
+        # One canonical tuned threshold for every mode (no peeking).
+        json_path = "results/logs/best_baseline.json"
         best = load_json_cached(json_path) or config["baseline"]
         agent: Any = ThresholdAutoscaler(
             up_thr=float(best["scale_up_threshold"]),

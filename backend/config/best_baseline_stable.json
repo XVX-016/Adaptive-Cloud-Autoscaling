@@ -1,9 +1,0 @@
-{
-  "scale_up_threshold": 0.9,
-  "scale_down_threshold": 0.1,
-  "cooldown_steps": 1,
-  "mean_reward": -3084.94,
-  "mean_sla_violation_pct": 2.52,
-  "mean_cost": 7.865600000000001,
-  "mean_latency": 17.077599999999997
-}

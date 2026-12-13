@@ -49,7 +49,6 @@ def load_resources() -> None:
         "dqn_stable": NumpyPolicy(MODELS_DIR / "dqn_stable.npz"),
         "ppo_stable": NumpyPolicy(MODELS_DIR / "ppo_stable.npz"),
         "threshold": ThresholdPolicy(CONFIG_DIR / "best_baseline.json"),
-        "threshold_stable": ThresholdPolicy(CONFIG_DIR / "best_baseline_stable.json"),
     }
     state.loaded = True
 

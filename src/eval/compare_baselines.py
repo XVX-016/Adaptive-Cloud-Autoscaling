@@ -16,7 +16,6 @@ from src.eval.compare_report import (
     REWARDS,
     conclusion,
     reward_config,
-    sanity_check,
     table_md,
 )
 from src.eval.full_eval import METRICS, _eval_rl_group
@@ -137,6 +136,19 @@ def _table_rows(
                 build_baseline(name, config=config, profile=profile),
             )
         )
+        if name == "threshold":
+            # One definition only: the canonical train/default tuned threshold,
+            # also used for the unseen and stable tables (no peeking).
+            rows.append(
+                _baseline_row(
+                    config, mode, reward, label, "tuned",
+                    build_baseline(
+                        name, params=_tuned_params(name, "train", "default"),
+                        config=config, profile=profile,
+                    ),
+                )
+            )
+            continue
         rows.append(
             _baseline_row(
                 config, mode, reward, label, f"tuned: {mode}",
@@ -191,7 +203,6 @@ def main() -> None:
                 subset, f"{mode.capitalize()} workload, {reward} reward"
             ) + "\n"
     (LOG_DIR / "baseline_comparison.md").write_text(md, encoding="utf-8")
-    sanity_check(config)
     print(f"\nSaved {LOG_DIR / 'baseline_comparison.csv'} and .md")
 
 

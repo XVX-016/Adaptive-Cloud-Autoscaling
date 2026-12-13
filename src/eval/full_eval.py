@@ -154,39 +154,6 @@ def run_full_eval(config_path: str = "configs/config.yaml") -> pd.DataFrame:
             )
         summary_rows.append(row)
 
-        if mode == "unseen":
-            unseen_base_path = Path("results/logs/best_baseline_unseen.json")
-            if not unseen_base_path.exists():
-                raise FileNotFoundError(
-                    f"Missing '{unseen_base_path}'. Run: python -m src.baselines.tune_baseline --mode unseen"
-                )
-            u_mean, u_std = _eval_baseline(
-                config,
-                env_factory,
-                eval_seeds,
-                mode,
-                baseline_path=unseen_base_path,
-            )
-            u_row: dict[str, Any] = {
-                "mode": mode,
-                "policy": "Threshold (tuned on unseen)",
-                "constraint_satisfied": u_mean["sla_violation_pct"] < 5.0,
-            }
-            for m in METRICS:
-                u_row[f"{m}_mean"] = u_mean[m]
-                u_row[f"{m}_std"] = u_std[m]
-                long_rows.append(
-                    {
-                        "mode": mode,
-                        "policy": "Threshold (tuned on unseen)",
-                        "metric": m,
-                        "mean": u_mean[m],
-                        "std": u_std[m],
-                        "constraint_satisfied": u_mean["sla_violation_pct"] < 5.0,
-                    }
-                )
-            summary_rows.append(u_row)
-
         for name, algo_cls, paths in groups:
             existing = [p for p in paths if p.exists()]
             if not existing:
@@ -264,7 +231,6 @@ def _run_stable_section(
 
     summary_rows: list[dict[str, Any]] = []
     long_rows: list[dict[str, Any]] = []
-    base_path = Path("results/logs/best_baseline_stable.json")
 
     stable_groups: list[tuple[str, Any, list[Path]]] = [
         ("DQN_stable", DQN, [models_dir / f"dqn_seed{s}{suffix}.zip" for s in train_seeds]),
@@ -272,31 +238,6 @@ def _run_stable_section(
     ]
 
     for mode in ["train", "unseen"]:
-        if base_path.exists():
-            b_mean, b_std = _eval_baseline(
-                stable_cfg, env_factory, eval_seeds, mode, baseline_path=base_path
-            )
-            satisfied = b_mean["sla_violation_pct"] < 5.0
-            row: dict[str, Any] = {
-                "mode": mode,
-                "policy": "Threshold (stable)",
-                "constraint_satisfied": satisfied,
-            }
-            for m in METRICS:
-                row[f"{m}_mean"] = b_mean[m]
-                row[f"{m}_std"] = b_std[m]
-                long_rows.append(
-                    {
-                        "mode": mode,
-                        "policy": "Threshold (stable)",
-                        "metric": m,
-                        "mean": b_mean[m],
-                        "std": b_std[m],
-                        "constraint_satisfied": satisfied,
-                    }
-                )
-            summary_rows.append(row)
-
         for name, algo_cls, paths in stable_groups:
             existing = [p for p in paths if p.exists()]
             if not existing:

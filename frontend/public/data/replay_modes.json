@@ -13,7 +13,6 @@
     "dqn_stable",
     "ppo_stable",
     "threshold",
-    "threshold_stable",
     "static_best"
   ],
   "traces": {
@@ -111,28 +110,6 @@
             }
           },
           "threshold": {
-            "all_steps": {
-              "avg_vms": 5.0,
-              "avg_cost": 5.0,
-              "total_cost": 2500.0,
-              "avg_latency": 10.0,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 1,
-              "scale_flips": 0,
-              "reward_excl_scale": -1500.0
-            },
-            "excl_warmup": {
-              "avg_vms": 5.0,
-              "avg_cost": 5.0,
-              "total_cost": 2400.0,
-              "avg_latency": 10.0,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 0,
-              "scale_flips": 0,
-              "reward_excl_scale": -1440.0
-            }
-          },
-          "threshold_stable": {
             "all_steps": {
               "avg_vms": 5.0,
               "avg_cost": 5.0,
@@ -289,28 +266,6 @@
               "reward_excl_scale": -2400.0
             }
           },
-          "threshold_stable": {
-            "all_steps": {
-              "avg_vms": 9.0,
-              "avg_cost": 9.0,
-              "total_cost": 4500.0,
-              "avg_latency": 10.0,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 1,
-              "scale_flips": 0,
-              "reward_excl_scale": -2500.0
-            },
-            "excl_warmup": {
-              "avg_vms": 9.0,
-              "avg_cost": 9.0,
-              "total_cost": 4320.0,
-              "avg_latency": 10.0,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 0,
-              "scale_flips": 0,
-              "reward_excl_scale": -2400.0
-            }
-          },
           "static_best": {
             "best_vm_count": 7,
             "all_steps": {
@@ -425,28 +380,6 @@
             }
           },
           "threshold": {
-            "all_steps": {
-              "avg_vms": 19.0,
-              "avg_cost": 19.0,
-              "total_cost": 9500.0,
-              "avg_latency": 10.0,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 1,
-              "scale_flips": 0,
-              "reward_excl_scale": -5000.0
-            },
-            "excl_warmup": {
-              "avg_vms": 19.0,
-              "avg_cost": 19.0,
-              "total_cost": 9120.0,
-              "avg_latency": 10.0,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 0,
-              "scale_flips": 0,
-              "reward_excl_scale": -4800.0
-            }
-          },
-          "threshold_stable": {
             "all_steps": {
               "avg_vms": 19.0,
               "avg_cost": 19.0,
@@ -603,28 +536,6 @@
               "reward_excl_scale": -41040.0
             }
           },
-          "threshold_stable": {
-            "all_steps": {
-              "avg_vms": 19.99,
-              "avg_cost": 19.994,
-              "total_cost": 9997.0,
-              "avg_latency": 510.0,
-              "sla_violation_pct": 100.0,
-              "scaling_actions": 250,
-              "scale_flips": 1,
-              "reward_excl_scale": -42748.5
-            },
-            "excl_warmup": {
-              "avg_vms": 20.0,
-              "avg_cost": 20.0,
-              "total_cost": 9600.0,
-              "avg_latency": 510.0,
-              "sla_violation_pct": 100.0,
-              "scaling_actions": 240,
-              "scale_flips": 0,
-              "reward_excl_scale": -41040.0
-            }
-          },
           "static_best": {
             "best_vm_count": 1,
             "all_steps": {
@@ -746,46 +657,24 @@
           },
           "threshold": {
             "all_steps": {
-              "avg_vms": 7.71,
-              "avg_cost": 7.714,
-              "total_cost": 3857.0,
+              "avg_vms": 7.36,
+              "avg_cost": 7.356,
+              "total_cost": 3678.0,
               "avg_latency": 10.4486,
               "sla_violation_pct": 0.0,
-              "scaling_actions": 16,
+              "scaling_actions": 14,
               "scale_flips": 6,
-              "reward_excl_scale": -2189.71
+              "reward_excl_scale": -2100.21
             },
             "excl_warmup": {
-              "avg_vms": 7.74,
-              "avg_cost": 7.7417,
-              "total_cost": 3716.0,
+              "avg_vms": 7.37,
+              "avg_cost": 7.3688,
+              "total_cost": 3537.0,
               "avg_latency": 10.1159,
               "sla_violation_pct": 0.0,
-              "scaling_actions": 11,
+              "scaling_actions": 9,
               "scale_flips": 3,
-              "reward_excl_scale": -2100.78
-            }
-          },
-          "threshold_stable": {
-            "all_steps": {
-              "avg_vms": 7.71,
-              "avg_cost": 7.714,
-              "total_cost": 3857.0,
-              "avg_latency": 10.4486,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 16,
-              "scale_flips": 6,
-              "reward_excl_scale": -2189.71
-            },
-            "excl_warmup": {
-              "avg_vms": 7.74,
-              "avg_cost": 7.7417,
-              "total_cost": 3716.0,
-              "avg_latency": 10.1159,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 11,
-              "scale_flips": 3,
-              "reward_excl_scale": -2100.78
+              "reward_excl_scale": -2011.28
             }
           },
           "static_best": {
@@ -903,46 +792,24 @@
           },
           "threshold": {
             "all_steps": {
-              "avg_vms": 7.73,
-              "avg_cost": 7.726,
-              "total_cost": 3863.0,
-              "avg_latency": 10.5133,
+              "avg_vms": 7.36,
+              "avg_cost": 7.356,
+              "total_cost": 3678.0,
+              "avg_latency": 10.5135,
               "sla_violation_pct": 0.0,
-              "scaling_actions": 16,
+              "scaling_actions": 14,
               "scale_flips": 6,
-              "reward_excl_scale": -2194.33
+              "reward_excl_scale": -2101.84
             },
             "excl_warmup": {
-              "avg_vms": 7.75,
-              "avg_cost": 7.7542,
-              "total_cost": 3722.0,
-              "avg_latency": 10.13,
+              "avg_vms": 7.37,
+              "avg_cost": 7.3688,
+              "total_cost": 3537.0,
+              "avg_latency": 10.1302,
               "sla_violation_pct": 0.0,
-              "scaling_actions": 11,
+              "scaling_actions": 9,
               "scale_flips": 3,
-              "reward_excl_scale": -2104.12
-            }
-          },
-          "threshold_stable": {
-            "all_steps": {
-              "avg_vms": 7.73,
-              "avg_cost": 7.726,
-              "total_cost": 3863.0,
-              "avg_latency": 10.5133,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 16,
-              "scale_flips": 6,
-              "reward_excl_scale": -2194.33
-            },
-            "excl_warmup": {
-              "avg_vms": 7.75,
-              "avg_cost": 7.7542,
-              "total_cost": 3722.0,
-              "avg_latency": 10.13,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 11,
-              "scale_flips": 3,
-              "reward_excl_scale": -2104.12
+              "reward_excl_scale": -2011.63
             }
           },
           "static_best": {
@@ -1060,46 +927,24 @@
           },
           "threshold": {
             "all_steps": {
-              "avg_vms": 17.86,
-              "avg_cost": 17.862,
-              "total_cost": 8931.0,
-              "avg_latency": 10.828,
-              "sla_violation_pct": 0.2,
-              "scaling_actions": 18,
+              "avg_vms": 16.89,
+              "avg_cost": 16.888,
+              "total_cost": 8444.0,
+              "avg_latency": 11.2452,
+              "sla_violation_pct": 0.4,
+              "scaling_actions": 17,
               "scale_flips": 6,
-              "reward_excl_scale": -4786.2
+              "reward_excl_scale": -4603.13
             },
             "excl_warmup": {
-              "avg_vms": 17.98,
-              "avg_cost": 17.9833,
-              "total_cost": 8632.0,
-              "avg_latency": 10.1031,
-              "sla_violation_pct": 0.0,
+              "avg_vms": 16.98,
+              "avg_cost": 16.9833,
+              "total_cost": 8152.0,
+              "avg_latency": 10.4335,
+              "sla_violation_pct": 0.21,
               "scaling_actions": 11,
               "scale_flips": 3,
-              "reward_excl_scale": -4558.47
-            }
-          },
-          "threshold_stable": {
-            "all_steps": {
-              "avg_vms": 17.86,
-              "avg_cost": 17.862,
-              "total_cost": 8931.0,
-              "avg_latency": 10.828,
-              "sla_violation_pct": 0.2,
-              "scaling_actions": 18,
-              "scale_flips": 6,
-              "reward_excl_scale": -4786.2
-            },
-            "excl_warmup": {
-              "avg_vms": 17.98,
-              "avg_cost": 17.9833,
-              "total_cost": 8632.0,
-              "avg_latency": 10.1031,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 11,
-              "scale_flips": 3,
-              "reward_excl_scale": -4558.47
+              "reward_excl_scale": -4376.4
             }
           },
           "static_best": {
@@ -1216,28 +1061,6 @@
             }
           },
           "threshold": {
-            "all_steps": {
-              "avg_vms": 1.8,
-              "avg_cost": 1.804,
-              "total_cost": 902.0,
-              "avg_latency": 10.188,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 9,
-              "scale_flips": 6,
-              "reward_excl_scale": -705.7
-            },
-            "excl_warmup": {
-              "avg_vms": 1.81,
-              "avg_cost": 1.8083,
-              "total_cost": 868.0,
-              "avg_latency": 10.0198,
-              "sla_violation_pct": 0.0,
-              "scaling_actions": 5,
-              "scale_flips": 3,
-              "reward_excl_scale": -674.48
-            }
-          },
-          "threshold_stable": {
             "all_steps": {
               "avg_vms": 1.8,
               "avg_cost": 1.804,

@@ -9,12 +9,17 @@ const LIMITATIONS = [
   {
     title: "Unseen workload SLA exceedance",
     detail:
-      "All four RL agents exceed the 5% SLA violation target on the unseen workload, from 8.30% (DQN) to 10.17% (PPO_stable). Baselines tuned on the unseen workload, such as scheduled (0.00%) and target-tracking (0.64%), stay under 5%.",
+      "All four RL agents exceed the 5% SLA violation target on the unseen workload, from 8.30% (DQN) to 10.17% (PPO_stable), and the tuned threshold fails at 12.72%. Baselines tuned on the unseen workload, such as scheduled (0.00%) and target-tracking (1.80%), stay under 5%. Among baselines tuned only on the train workload, target-tracking is the only one under 5% (1.80%). Baselines tuned on the unseen workload itself saw that workload during tuning; the fair transfer comparison is the 'tuned on train' rows.",
   },
   {
     title: "Stability penalty cost trade-off",
     detail:
       "Adding the stability penalty reduces scaling oscillations but raises average compute cost compared to unpenalized PPO.",
+  },
+  {
+    title: "Unseen success is interpolation",
+    detail:
+      "The unseen workload lies inside the randomised training ranges, so randomised PPO holds the SLA there (PPO_rand_plus 2.49% and PPO_rand_no_time 1.82%, 5 of 5 seeds under 5%). The two shifted configs lie outside every range and are not solved: every PPO variant is above 5% SLA on every seed (10.08-22.46% on shift_a, 20.02-37.02% on shift_b). This is not evidence for unseen workload shapes in general.",
   },
   {
     title: "Baseline tuning on the same workload family",

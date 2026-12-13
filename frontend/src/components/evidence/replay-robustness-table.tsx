@@ -35,7 +35,6 @@ const POLICY_LABELS: Record<string, string> = {
   dqn_stable: "DQN (stable)",
   ppo_stable: "PPO (stable)",
   threshold: "Threshold",
-  threshold_stable: "Threshold (stable)",
   static_best: "Static Best",
 };
 
@@ -46,10 +45,23 @@ const MODE_LABELS: Record<string, string> = {
   none: "none",
 };
 
+const TRACE_LABELS: Record<string, string> = {
+  azure_functions_2019_d01: "Azure Functions 2019 (d01)",
+  nasa_jul95_d01: "NASA HTTP July 1995 (d01)",
+};
+
 export function ReplayRobustnessTable({ data }: { data: ReplayModesData }) {
   const [exclWarmup, setExclWarmup] = React.useState(false);
-  const traceKey = Object.keys(data.traces)[0];
-  const trace = traceKey ? data.traces[traceKey] : null;
+  const traceKeys = React.useMemo(() => Object.keys(data.traces), [data.traces]);
+  const [traceKey, setTraceKey] = React.useState<string>(traceKeys[0] ?? "");
+  const trace = data.traces[traceKey];
+
+  // The "none" scale mode has no valid VM mapping on the heavy traces, so the
+  // column is dropped instead of showing 100% SLA for every policy.
+  const displayModes = React.useMemo(
+    () => data.scale_modes.filter((mode) => mode !== "none"),
+    [data.scale_modes]
+  );
 
   if (!trace) return null;
 
@@ -58,14 +70,30 @@ export function ReplayRobustnessTable({ data }: { data: ReplayModesData }) {
       id="robustness-real-trace"
       className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 sm:p-6 space-y-4"
     >
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-2">
           <h3 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
             Robustness on a real trace
           </h3>
           <p className="text-xs text-neutral-500 dark:text-neutral-400">
             {trace.filename} ({trace.num_steps} steps) across scale modes. SLA &ge; 5% highlighted in red.
           </p>
+          {traceKeys.length > 1 && (
+            <label className="inline-flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400">
+              Trace
+              <select
+                value={traceKey}
+                onChange={(e) => setTraceKey(e.target.value)}
+                className="rounded-md border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-2 py-1 text-xs text-neutral-900 dark:text-neutral-100"
+              >
+                {traceKeys.map((key) => (
+                  <option key={key} value={key}>
+                    {TRACE_LABELS[key] ?? key}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
         </div>
 
         <label className="inline-flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400 cursor-pointer">
@@ -86,7 +114,7 @@ export function ReplayRobustnessTable({ data }: { data: ReplayModesData }) {
               <th className="py-2 pr-4 font-medium" rowSpan={2}>
                 Policy
               </th>
-              {data.scale_modes.map((mode) => (
+              {displayModes.map((mode) => (
                 <th
                   key={mode}
                   colSpan={3}
@@ -97,7 +125,7 @@ export function ReplayRobustnessTable({ data }: { data: ReplayModesData }) {
               ))}
             </tr>
             <tr className="border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400">
-              {data.scale_modes.map((mode) => (
+              {displayModes.map((mode) => (
                 <React.Fragment key={mode}>
                   <th className="py-1.5 px-2 text-right font-normal border-l border-neutral-200 dark:border-neutral-800">
                     Avg VMs
@@ -114,7 +142,7 @@ export function ReplayRobustnessTable({ data }: { data: ReplayModesData }) {
                 <td className="py-2 pr-4 font-medium text-neutral-900 dark:text-neutral-100 whitespace-nowrap">
                   {POLICY_LABELS[policy] ?? policy}
                 </td>
-                {data.scale_modes.map((mode) => {
+                {displayModes.map((mode) => {
                   const entry = trace.modes[mode]?.[policy];
                   const m = exclWarmup ? entry?.excl_warmup : entry?.all_steps;
                   if (!m) {
@@ -154,7 +182,9 @@ export function ReplayRobustnessTable({ data }: { data: ReplayModesData }) {
       </div>
 
       <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
-        The Azure trace is the sum of many functions, so it is nearly flat and does not test burst handling; the percentile mapping puts load above the training range (training max 438).
+        The &quot;none&quot; scale mode column is omitted: on the Azure trace the load exceeds max
+        capacity for every policy, so no VM mapping is valid. The Azure trace is the sum of many
+        functions, so it is nearly flat and does not test burst handling.
       </p>
     </section>
   );
