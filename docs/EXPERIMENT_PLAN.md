@@ -78,6 +78,22 @@ day, but randomised episodes use different cycle periods, so one bin mixes
 cycles of different periods. Their tuned values on this distribution are a
 compromise over periods, not a fit to one period.
 
+## Amendment 2 (2026-12-13)
+
+Mechanism: a rule wrapped around a policy's action: force scale-up when
+utilization (or queue) is above a guard, and block scale-down while
+utilization is above a lower guard.
+Tuning: guards tuned only on the randomized_train distribution (stage 1 seeds
+0-9, stage 2 seeds 10-29, reward_excl_scale with SLA < 5%). Never tuned on
+shift_a, shift_b, or evaluation seeds.
+Success: for at least 4 of 5 PPO seeds, mean SLA under 5% on both shift
+configs, and cost below the best fixed VM count on that config (10.91 for
+shift_a, 13.85 for shift_b).
+Key control: the same guards around an always-no-op policy. A shield that
+forces scale-up and blocks scale-down is nearly a threshold policy, so if the
+"guard only" row does as well as shielded PPO, the agent contributes nothing
+and the result must say so.
+
 ## Results 1 (2026-12-13)
 
 Source: `results/logs/robust_comparison_v2.md`. Each PPO row uses 5 model
@@ -162,3 +178,54 @@ not explained by more training steps.
 - **No claim outside this simulator.** There are two held-out configs and
   five evaluation seeds, and all baselines are re-implementations inside our
   own simulator.
+## Amendment 3 (2026-12-13)
+
+Guards are additionally tuned on a stress mixture: 8 corner
+configurations of randomized_train (period, amplitude and
+spike_prob each at their range minimum or maximum, other
+parameters at range midpoints), cycled over the workload seeds.
+Corners are inside the training ranges; shift_a, shift_b and
+evaluation seeds are never used. Selection rule: same as
+before, with the SLA constraint evaluated on the stress
+episodes.
+
+## Amendment 4 (2026-12-14)
+
+Guard sampling ranges are set to `up_guard [0.5, 0.95]`, `down_guard [0.2, 0.8]`, `queue_guard [0.1, 0.9]`, with `down_guard <= up_guard`. Reason: the first tuning run selected `up_guard ~0.11`, which forces scale-up at almost any utilisation, a degenerate shield; the earlier range `[0.1, 0.9]` was chosen by the implementer and never pre-registered. No held-out or evaluation-seed result was used for this change.
+
+## Results 2 (2026-12-15)
+
+Evaluation of the tuned safety shield (`results/logs/shield_comparison.csv`, seeds 100-104, `ObsVariantWrapper` path-equivalence verified to `< 1e-12` against `results/logs/robust_comparison_v2.csv`):
+
+### Amendment 2 Criterion Check (FAIL on cost)
+Fixed-VM cost bars: `shift_a` = 10.91 (`fixed_vm_N11`), `shift_b` = 13.85 (`fixed_vm_N14`). All shielded variants satisfy SLA < 5% (5/5 seeds) on both `shift_a` and `shift_b`, but **FAIL** on cost:
+- `PPO_rand_base_randomized`: **FAIL** | `shift_a` SLA = 0.67% (5/5), cost = 13.69 (< 10.91) | `shift_b` SLA = 2.03% (5/5), cost = 17.23 (< 13.85)
+- `PPO_rand_no_time_randomized`: **FAIL** | `shift_a` SLA = 0.66% (5/5), cost = 13.88 (< 10.91) | `shift_b` SLA = 2.04% (5/5), cost = 17.32 (< 13.85)
+- `PPO_rand_plus_randomized`: **FAIL** | `shift_a` SLA = 0.72% (5/5), cost = 13.60 (< 10.91) | `shift_b` SLA = 2.14% (5/5), cost = 17.14 (< 13.85)
+- `PPO_rand_plus_stress`: **FAIL** | `shift_a` SLA = 0.72% (5/5), cost = 13.65 (< 10.91) | `shift_b` SLA = 2.14% (5/5), cost = 17.15 (< 13.85)
+
+### Guard-Only Control
+`guard_only` (no-op base policy + `rand_base` randomized guards):
+- `train`: SLA = 1.24% (1/5), avg_VMs = 8.87, override_frac = 0.0156 (forced_up = 0.0156, blocked_down = 0.0000)
+- `unseen`: SLA = 1.24% (1/5), avg_VMs = 11.03, override_frac = 0.0200 (forced_up = 0.0200, blocked_down = 0.0000)
+- `shift_a`: SLA = 2.56% (1/5), avg_VMs = 12.86, override_frac = 0.0228 (forced_up = 0.0228, blocked_down = 0.0000)
+- `shift_b`: SLA = 4.24% (1/5), avg_VMs = 14.73, override_frac = 0.0276 (forced_up = 0.0276, blocked_down = 0.0000)
+
+### Override Split & Mechanism Finding
+The shield **mostly blocks scale-down** rather than forcing scale-up:
+- On `shift_a`, `override_frac` is 0.9435-0.9482 across all shielded variants, of which `blocked_down_frac` is 0.9406-0.9444 and `forced_up_frac` is only 0.0030-0.0043.
+- On `shift_b`, `override_frac` is 0.9059-0.9102, of which `blocked_down_frac` is 0.9041-0.9080 and `forced_up_frac` is 0.0011-0.0023.
+- Even on `train` and `unseen`, `blocked_down_frac` accounts for >98% of all overrides (0.1947-0.6052 on `train`; 0.8318-0.8763 on `unseen`).
+
+### Edge Flags
+- `up_guard_near_edge: true` on all variants (`rand_base`, `rand_no_time`, `rand_plus` in both `randomized` and `stress` tuning), with `up_guard = 0.9466` (or `0.9199` for `rand_plus` stress) near the 0.95 upper bound. `down_guard_near_edge: false`, `queue_guard_near_edge: false`.
+
+### Exploratory Grid (Post-hoc, for understanding only)
+Post-hoc grid on `shift_a` and `shift_b` (`up_guard` in `[0.5, 0.6, 0.7, 0.8, 0.9]`, `down_guard = up_guard - 0.15`, `queue_guard = 0.5`):
+- `shift_a`: SLA drops from 10.08-13.16% (bare) to 0.40-0.68% (5/5 seeds) across all grid points, but `avg_VMs` is 13.80-19.21 (all above the 10.91 fixed-VM bar).
+- `shift_b`: SLA drops from 20.02-28.13% (bare) to 0.44-2.14% (5/5 seeds) across all grid points, but `avg_VMs` is 17.29-19.11 (all above the 13.85 fixed-VM bar).
+
+### Not Supported
+- The safety shield does **not** beat fixed-VM provisioning (`fixed_vm_N11` on `shift_a`, `fixed_vm_N14` on `shift_b`) on cost.
+- The safety shield does **not** improve over tuned baselines on cost+SLA combined.
+- The safety shield does **not** achieve generalisation under workload shift without over-provisioning.

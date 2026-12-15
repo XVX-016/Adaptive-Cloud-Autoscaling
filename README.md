@@ -82,6 +82,10 @@ The environment (`src/env/autoscaler_env.py`, configured via `configs/config.yam
 | DQN_stable | -5902.07 +/- 2338.41 | -5456.95 +/- 2407.17 | 8.06 +/- 1.69 | 38.07 +/- 24.69 | 9.96 +/- 8.60 | 222.56 +/- 138.93 | 69.00 +/- 67.03 | False |
 | PPO_stable | -5487.28 +/- 1519.95 | -5285.36 +/- 1526.98 | 7.65 +/- 0.52 | 33.22 +/- 12.02 | 10.17 +/- 5.37 | 100.96 +/- 34.04 | 22.72 +/- 6.92 | False |
 
+### Safety shield (negative result)
+
+Applying the tuned safety shield (`results/logs/shield_comparison.csv`, seeds 100-104) reduces SLA violations under workload shift (`shift_a`: 0.66%-0.72%, 5/5 seeds; `shift_b`: 2.03%-2.14%, 5/5 seeds), but fails the Amendment 2 cost criterion against the best fixed VM count (`shift_a` cost 13.60-13.88 vs `fixed_vm_N11` 10.91; `shift_b` cost 17.14-17.32 vs `fixed_vm_N14` 13.85). Over 90% of steps on `shift_a` and `shift_b` are scale-down blocks (`blocked_down_frac` 0.904-0.944 vs `forced_up_frac` 0.001-0.004), so the shield holds VMs high rather than beating baselines or fixed-VM provisioning.
+
 ### Replay Robustness (`azure_functions_2019_d01`, `frontend/public/data/replay_modes.json`, `all_steps`)
 
 | Scale Mode | Policy | Avg VMs | SLA Violation (%) | Scaling Actions |

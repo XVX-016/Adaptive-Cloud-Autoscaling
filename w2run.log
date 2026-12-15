@@ -1,0 +1,736 @@
+=== SHIELD TUNING for family=rand_no_time ===
+  n_candidates=100, max_minutes=240.0
+Stage 1: Random search N=100 on workload seeds 0-9 for family=rand_no_time
+  Skipping already-evaluated candidate 0: idx0_0.7192_0.3633_0.7869
+  Skipping already-evaluated candidate 1: idx1_0.6579_0.1565_0.8805
+  Skipping already-evaluated candidate 2: idx2_0.7089_0.5716_0.2025
+  Skipping already-evaluated candidate 3: idx3_0.4603_0.3225_0.8414
+  Skipping already-evaluated candidate 4: idx4_0.6151_0.5937_0.4547
+  Skipping already-evaluated candidate 5: idx5_0.2818_0.4328_0.1511
+  Skipping already-evaluated candidate 6: idx6_0.7621_0.4790_0.7065
+  Skipping already-evaluated candidate 7: idx7_0.3836_0.6824_0.8145
+  Skipping already-evaluated candidate 8: idx8_0.7227_0.2168_0.4734
+  Skipping already-evaluated candidate 9: idx9_0.1350_0.1926_0.6464
+  Skipping already-evaluated candidate 10: idx10_0.6958_0.6805_0.3607
+  Skipping already-evaluated candidate 11: idx11_0.3964_0.3817_0.2516
+  Skipping already-evaluated candidate 12: idx12_0.2039_0.3854_0.2815
+  Skipping already-evaluated candidate 13: idx13_0.6359_0.3623_0.7661
+  Skipping already-evaluated candidate 14: idx14_0.6602_0.2874_0.7658
+  Skipping already-evaluated candidate 15: idx15_0.7438_0.3325_0.3307
+  Skipping already-evaluated candidate 16: idx16_0.6460_0.1839_0.2599
+  Skipping already-evaluated candidate 17: idx17_0.1059_0.5722_0.6319
+  Skipping already-evaluated candidate 18: idx18_0.6641_0.5684_0.4671
+  Skipping already-evaluated candidate 19: idx19_0.5550_0.1839_0.1916
+  Skipping already-evaluated candidate 20: idx20_0.6347_0.3827_0.5522
+  Skipping already-evaluated candidate 21: idx21_0.7120_0.4808_0.5429
+  Skipping already-evaluated candidate 22: idx22_0.5474_0.2824_0.1247
+  Skipping already-evaluated candidate 23: idx23_0.4494_0.2288_0.4268
+  Skipping already-evaluated candidate 24: idx24_0.7827_0.2404_0.1466
+  Skipping already-evaluated candidate 25: idx25_0.3251_0.2762_0.6295
+  Skipping already-evaluated candidate 26: idx26_0.5456_0.5703_0.6315
+  Skipping already-evaluated candidate 27: idx27_0.4251_0.5884_0.2336
+  Skipping already-evaluated candidate 28: idx28_0.1182_0.1540_0.6779
+  Skipping already-evaluated candidate 29: idx29_0.4695_0.1968_0.5008
+  Skipping already-evaluated candidate 30: idx30_0.2218_0.5178_0.4569
+  Skipping already-evaluated candidate 31: idx31_0.4048_0.2809_0.6042
+  Skipping already-evaluated candidate 32: idx32_0.3895_0.1526_0.1944
+  Skipping already-evaluated candidate 33: idx33_0.8695_0.6451_0.6598
+  Skipping already-evaluated candidate 34: idx34_0.3127_0.6815_0.7230
+  Skipping already-evaluated candidate 35: idx35_0.6735_0.3696_0.3178
+  Skipping already-evaluated candidate 36: idx36_0.1771_0.6416_0.4646
+  Skipping already-evaluated candidate 37: idx37_0.2619_0.2836_0.5634
+  Skipping already-evaluated candidate 38: idx38_0.2414_0.6140_0.7068
+  Skipping already-evaluated candidate 39: idx39_0.6756_0.3593_0.6018
+  Skipping already-evaluated candidate 40: idx40_0.5673_0.4899_0.1676
+  Skipping already-evaluated candidate 41: idx41_0.4326_0.1250_0.4952
+  Skipping already-evaluated candidate 42: idx42_0.3639_0.1867_0.1827
+  Skipping already-evaluated candidate 43: idx43_0.5701_0.2024_0.8401
+  Skipping already-evaluated candidate 44: idx44_0.5648_0.3081_0.5727
+  Skipping already-evaluated candidate 45: idx45_0.1182_0.6751_0.4858
+  Skipping already-evaluated candidate 46: idx46_0.7262_0.1496_0.4893
+  Skipping already-evaluated candidate 47: idx47_0.4926_0.6627_0.5574
+  Skipping already-evaluated candidate 48: idx48_0.4788_0.2602_0.3653
+  Skipping already-evaluated candidate 49: idx49_0.5165_0.3633_0.1173
+  Skipping already-evaluated candidate 50: idx50_0.7610_0.6377_0.2122
+  Skipping already-evaluated candidate 51: idx51_0.5432_0.1651_0.6378
+  Skipping already-evaluated candidate 52: idx52_0.3250_0.4957_0.6816
+  Skipping already-evaluated candidate 53: idx53_0.7149_0.1646_0.8328
+  Skipping already-evaluated candidate 54: idx54_0.2842_0.1224_0.5439
+  Skipping already-evaluated candidate 55: idx55_0.3967_0.5979_0.7466
+  Skipping already-evaluated candidate 56: idx56_0.3537_0.6717_0.3327
+  Skipping already-evaluated candidate 57: idx57_0.5120_0.2536_0.8488
+  Skipping already-evaluated candidate 58: idx58_0.2317_0.1269_0.4481
+  Skipping already-evaluated candidate 59: idx59_0.8939_0.6350_0.6989
+  Skipping already-evaluated candidate 60: idx60_0.8126_0.6361_0.5151
+  Skipping already-evaluated candidate 61: idx61_0.3527_0.5632_0.6293
+  Skipping already-evaluated candidate 62: idx62_0.3989_0.1567_0.6974
+  Skipping already-evaluated candidate 63: idx63_0.3100_0.6621_0.2928
+  Skipping already-evaluated candidate 64: idx64_0.1982_0.5987_0.2226
+  Skipping already-evaluated candidate 65: idx65_0.2434_0.4596_0.7996
+  Skipping already-evaluated candidate 66: idx66_0.2571_0.2862_0.7219
+  Skipping already-evaluated candidate 67: idx67_0.8775_0.4004_0.2151
+  Skipping already-evaluated candidate 68: idx68_0.1111_0.2378_0.2055
+  Skipping already-evaluated candidate 69: idx69_0.6421_0.1731_0.5051
+  Skipping already-evaluated candidate 70: idx70_0.6554_0.4487_0.2598
+  Skipping already-evaluated candidate 71: idx71_0.7433_0.5292_0.6912
+  Skipping already-evaluated candidate 72: idx72_0.2048_0.1743_0.8421
+  Skipping already-evaluated candidate 73: idx73_0.4181_0.2806_0.4909
+  Skipping already-evaluated candidate 74: idx74_0.6303_0.6734_0.3292
+  Skipping already-evaluated candidate 75: idx75_0.8398_0.1149_0.5442
+  Skipping already-evaluated candidate 76: idx76_0.6072_0.1635_0.2123
+  Skipping already-evaluated candidate 77: idx77_0.4353_0.6797_0.5768
+  Skipping already-evaluated candidate 78: idx78_0.8464_0.5826_0.4739
+  Skipping already-evaluated candidate 79: idx79_0.7278_0.1107_0.1873
+  Skipping already-evaluated candidate 80: idx80_0.7635_0.5781_0.2861
+  Skipping already-evaluated candidate 81: idx81_0.5246_0.4636_0.7942
+  Skipping already-evaluated candidate 82: idx82_0.5825_0.3475_0.3993
+  Skipping already-evaluated candidate 83: idx83_0.4407_0.4912_0.7940
+  Skipping already-evaluated candidate 84: idx84_0.4631_0.2487_0.2893
+  Skipping already-evaluated candidate 85: idx85_0.6968_0.5899_0.1842
+  Skipping already-evaluated candidate 86: idx86_0.1532_0.4567_0.2169
+  Skipping already-evaluated candidate 87: idx87_0.7597_0.2862_0.2151
+  Skipping already-evaluated candidate 88: idx88_0.8368_0.1993_0.3278
+  Skipping already-evaluated candidate 89: idx89_0.2229_0.1693_0.1169
+  Skipping already-evaluated candidate 90: idx90_0.1443_0.2048_0.1427
+  Skipping already-evaluated candidate 91: idx91_0.5729_0.5084_0.4149
+  Skipping already-evaluated candidate 92: idx92_0.3544_0.4027_0.8000
+  Skipping already-evaluated candidate 93: idx93_0.7809_0.1261_0.2452
+  Skipping already-evaluated candidate 94: idx94_0.2894_0.2496_0.5570
+  Skipping already-evaluated candidate 95: idx95_0.4330_0.1296_0.3989
+  Skipping already-evaluated candidate 96: idx96_0.5190_0.1610_0.7668
+  Skipping already-evaluated candidate 97: idx97_0.1416_0.6549_0.1793
+  Skipping already-evaluated candidate 98: idx98_0.7749_0.6416_0.8837
+  Skipping already-evaluated candidate 99: idx99_0.7416_0.5677_0.6140
+Stage 1 complete: 100 candidates evaluated
+  Stage2 candidate 0: score=-3518.0352, mean_sla=0.31%, mean_reward=-3518.0352
+  Stage2 candidate 1: score=-3518.0352, mean_sla=0.31%, mean_reward=-3518.0352
+  Stage2 candidate 2: score=-3518.0318, mean_sla=0.31%, mean_reward=-3518.0318
+  Stage2 candidate 3: score=-3518.0318, mean_sla=0.31%, mean_reward=-3518.0318
+  Stage2 candidate 4: score=-3517.9218, mean_sla=0.31%, mean_reward=-3517.9218
+  Measured seconds per episode (stage 2): 24.2s
+  Stage 2 episode count: 100 candidates x 5 model seeds x 20 workload seeds = 500
+
+Final guards saved to results\logs\shield_tuned.json
+Best guards: up_guard=0.1059, down_guard=0.5722, queue_guard=0.6319
+Stage 1: measured 0.3s/episode x 5000 episodes = 23.8min estimated
+Episode counts: stage 1 = 100 candidates x 5 model seeds x 10 workload seeds = 5000
+              stage 2 = 100 candidates x 5 model seeds x 20 workload seeds = 10000
+=== SHIELD TUNING for family=rand_plus ===
+  n_candidates=100, max_minutes=240.0
+Stage 1: Random search N=100 on workload seeds 0-9 for family=rand_plus
+  Skipping already-evaluated candidate 0: idx0_0.7192_0.3633_0.7869
+  Skipping already-evaluated candidate 1: idx1_0.6579_0.1565_0.8805
+  Skipping already-evaluated candidate 2: idx2_0.7089_0.5716_0.2025
+  Skipping already-evaluated candidate 3: idx3_0.4603_0.3225_0.8414
+  Skipping already-evaluated candidate 4: idx4_0.6151_0.5937_0.4547
+  Skipping already-evaluated candidate 5: idx5_0.2818_0.4328_0.1511
+  Skipping already-evaluated candidate 6: idx6_0.7621_0.4790_0.7065
+  Skipping already-evaluated candidate 7: idx7_0.3836_0.6824_0.8145
+  Skipping already-evaluated candidate 8: idx8_0.7227_0.2168_0.4734
+  Skipping already-evaluated candidate 9: idx9_0.1350_0.1926_0.6464
+  Candidate 10: up=0.6958, down=0.6805, queue=0.3607
+    mean_reward=-2114.3617, mean_sla=0.09%, score=-2114.3617
+    episodes=50, duration=13.6s
+  Candidate 11: up=0.3964, down=0.3817, queue=0.2516
+    mean_reward=-3160.3500, mean_sla=0.05%, score=-3160.3500
+    episodes=50, duration=11.7s
+  Candidate 12: up=0.2039, down=0.3854, queue=0.2815
+    mean_reward=-3426.1167, mean_sla=0.05%, score=-3426.1167
+    episodes=50, duration=11.6s
+  Candidate 13: up=0.6359, down=0.3623, queue=0.7661
+    mean_reward=-2236.4233, mean_sla=0.05%, score=-2236.4233
+    episodes=50, duration=11.6s
+  Candidate 14: up=0.6602, down=0.2874, queue=0.7658
+    mean_reward=-2176.0777, mean_sla=0.05%, score=-2176.0777
+    episodes=50, duration=11.6s
+  Candidate 15: up=0.7438, down=0.3325, queue=0.3307
+    mean_reward=-2027.5300, mean_sla=0.20%, score=-2027.5300
+    episodes=50, duration=12.0s
+  Candidate 16: up=0.646, down=0.1839, queue=0.2599
+    mean_reward=-2222.2100, mean_sla=0.05%, score=-2222.2100
+    episodes=50, duration=11.8s
+  Candidate 17: up=0.1059, down=0.5722, queue=0.6319
+    mean_reward=-3426.5033, mean_sla=0.05%, score=-3426.5033
+    episodes=50, duration=11.5s
+  Candidate 18: up=0.6641, down=0.5684, queue=0.4671
+    mean_reward=-2166.8777, mean_sla=0.05%, score=-2166.8777
+    episodes=50, duration=11.5s
+  Candidate 19: up=0.555, down=0.1839, queue=0.1916
+    mean_reward=-2482.9600, mean_sla=0.05%, score=-2482.9600
+    episodes=50, duration=11.2s
+  Candidate 20: up=0.6347, down=0.3827, queue=0.5522
+    mean_reward=-2239.8900, mean_sla=0.05%, score=-2239.8900
+    episodes=50, duration=11.1s
+  Candidate 21: up=0.712, down=0.4808, queue=0.5429
+    mean_reward=-2059.8617, mean_sla=0.09%, score=-2059.8617
+    episodes=50, duration=11.1s
+  Candidate 22: up=0.5474, down=0.2824, queue=0.1247
+    mean_reward=-2520.4567, mean_sla=0.05%, score=-2520.4567
+    episodes=50, duration=11.2s
+  Candidate 23: up=0.4494, down=0.2288, queue=0.4268
+    mean_reward=-2937.6233, mean_sla=0.05%, score=-2937.6233
+    episodes=50, duration=11.1s
+  Candidate 24: up=0.7827, down=0.2404, queue=0.1466
+    mean_reward=-1972.8790, mean_sla=0.25%, score=-1972.8790
+    episodes=50, duration=11.1s
+  Candidate 25: up=0.3251, down=0.2762, queue=0.6295
+    mean_reward=-3296.6767, mean_sla=0.05%, score=-3296.6767
+    episodes=50, duration=11.2s
+  Candidate 26: up=0.5456, down=0.5703, queue=0.6315
+    mean_reward=-2521.5233, mean_sla=0.05%, score=-2521.5233
+    episodes=50, duration=11.3s
+  Candidate 27: up=0.4251, down=0.5884, queue=0.2336
+    mean_reward=-3058.6500, mean_sla=0.05%, score=-3058.6500
+    episodes=50, duration=11.4s
+  Candidate 28: up=0.1182, down=0.154, queue=0.6779
+    mean_reward=-3426.5033, mean_sla=0.05%, score=-3426.5033
+    episodes=50, duration=11.4s
+  Candidate 29: up=0.4695, down=0.1968, queue=0.5008
+    mean_reward=-2833.3700, mean_sla=0.05%, score=-2833.3700
+    episodes=50, duration=11.3s
+  Candidate 30: up=0.2218, down=0.5178, queue=0.4569
+    mean_reward=-3415.4100, mean_sla=0.05%, score=-3415.4100
+    episodes=50, duration=11.2s
+  Candidate 31: up=0.4048, down=0.2809, queue=0.6042
+    mean_reward=-3132.1567, mean_sla=0.05%, score=-3132.1567
+    episodes=50, duration=11.3s
+  Candidate 32: up=0.3895, down=0.1526, queue=0.1944
+    mean_reward=-3174.3167, mean_sla=0.05%, score=-3174.3167
+    episodes=50, duration=11.3s
+  Candidate 33: up=0.8695, down=0.6451, queue=0.6598
+    mean_reward=-1924.6423, mean_sla=0.27%, score=-1924.6423
+    episodes=50, duration=11.3s
+  Candidate 34: up=0.3127, down=0.6815, queue=0.723
+    mean_reward=-3308.0300, mean_sla=0.05%, score=-3308.0300
+    episodes=50, duration=11.3s
+  Candidate 35: up=0.6735, down=0.3696, queue=0.3178
+    mean_reward=-2141.6510, mean_sla=0.05%, score=-2141.6510
+    episodes=50, duration=11.0s
+  Candidate 36: up=0.1771, down=0.6416, queue=0.4646
+    mean_reward=-3426.4700, mean_sla=0.05%, score=-3426.4700
+    episodes=50, duration=11.0s
+  Candidate 37: up=0.2619, down=0.2836, queue=0.5634
+    mean_reward=-3385.6033, mean_sla=0.05%, score=-3385.6033
+    episodes=50, duration=11.0s
+  Candidate 38: up=0.2414, down=0.614, queue=0.7068
+    mean_reward=-3400.6100, mean_sla=0.05%, score=-3400.6100
+    episodes=50, duration=10.8s
+  Candidate 39: up=0.6756, down=0.3593, queue=0.6018
+    mean_reward=-2141.6510, mean_sla=0.05%, score=-2141.6510
+    episodes=50, duration=10.9s
+  Candidate 40: up=0.5673, down=0.4899, queue=0.1676
+    mean_reward=-2449.5850, mean_sla=0.05%, score=-2449.5850
+    episodes=50, duration=11.0s
+  Candidate 41: up=0.4326, down=0.125, queue=0.4952
+    mean_reward=-3027.8233, mean_sla=0.05%, score=-3027.8233
+    episodes=50, duration=11.1s
+  Candidate 42: up=0.3639, down=0.1867, queue=0.1827
+    mean_reward=-3229.4567, mean_sla=0.05%, score=-3229.4567
+    episodes=50, duration=10.9s
+  Candidate 43: up=0.5701, down=0.2024, queue=0.8401
+    mean_reward=-2427.6833, mean_sla=0.05%, score=-2427.6833
+    episodes=50, duration=11.1s
+  Candidate 44: up=0.5648, down=0.3081, queue=0.5727
+    mean_reward=-2457.9800, mean_sla=0.05%, score=-2457.9800
+    episodes=50, duration=10.9s
+  Candidate 45: up=0.1182, down=0.6751, queue=0.4858
+    mean_reward=-3426.5033, mean_sla=0.05%, score=-3426.5033
+    episodes=50, duration=11.0s
+  Candidate 46: up=0.7262, down=0.1496, queue=0.4893
+    mean_reward=-2064.2033, mean_sla=0.13%, score=-2064.2033
+    episodes=50, duration=11.1s
+  Candidate 47: up=0.4926, down=0.6627, queue=0.5574
+    mean_reward=-2726.3300, mean_sla=0.05%, score=-2726.3300
+    episodes=50, duration=11.2s
+  Candidate 48: up=0.4788, down=0.2602, queue=0.3653
+    mean_reward=-2796.8167, mean_sla=0.05%, score=-2796.8167
+    episodes=50, duration=11.3s
+  Candidate 49: up=0.5165, down=0.3633, queue=0.1173
+    mean_reward=-2621.0833, mean_sla=0.05%, score=-2621.0833
+    episodes=50, duration=11.4s
+  Candidate 50: up=0.761, down=0.6377, queue=0.2122
+    mean_reward=-2017.7323, mean_sla=0.25%, score=-2017.7323
+    episodes=50, duration=11.3s
+  Candidate 51: up=0.5432, down=0.1651, queue=0.6378
+    mean_reward=-2526.7233, mean_sla=0.05%, score=-2526.7233
+    episodes=50, duration=11.3s
+  Candidate 52: up=0.325, down=0.4957, queue=0.6816
+    mean_reward=-3296.6767, mean_sla=0.05%, score=-3296.6767
+    episodes=50, duration=11.2s
+  Candidate 53: up=0.7149, down=0.1646, queue=0.8328
+    mean_reward=-2059.8283, mean_sla=0.09%, score=-2059.8283
+    episodes=50, duration=11.4s
+  Candidate 54: up=0.2842, down=0.1224, queue=0.5439
+    mean_reward=-3365.9167, mean_sla=0.05%, score=-3365.9167
+    episodes=50, duration=11.4s
+  Candidate 55: up=0.3967, down=0.5979, queue=0.7466
+    mean_reward=-3160.2700, mean_sla=0.05%, score=-3160.2700
+    episodes=50, duration=11.4s
+  Candidate 56: up=0.3537, down=0.6717, queue=0.3327
+    mean_reward=-3246.6900, mean_sla=0.05%, score=-3246.6900
+    episodes=50, duration=11.3s
+  Candidate 57: up=0.512, down=0.2536, queue=0.8488
+    mean_reward=-2646.2500, mean_sla=0.05%, score=-2646.2500
+    episodes=50, duration=11.4s
+  Candidate 58: up=0.2317, down=0.1269, queue=0.4481
+    mean_reward=-3410.5167, mean_sla=0.05%, score=-3410.5167
+    episodes=50, duration=11.4s
+  Candidate 59: up=0.8939, down=0.635, queue=0.6989
+    mean_reward=-1916.6557, mean_sla=0.27%, score=-1916.6557
+    episodes=50, duration=11.4s
+  Candidate 60: up=0.8126, down=0.6361, queue=0.5151
+    mean_reward=-1948.9483, mean_sla=0.26%, score=-1948.9483
+    episodes=50, duration=11.5s
+  Candidate 61: up=0.3527, down=0.5632, queue=0.6293
+    mean_reward=-3246.6900, mean_sla=0.05%, score=-3246.6900
+    episodes=50, duration=11.5s
+  Candidate 62: up=0.3989, down=0.1567, queue=0.6974
+    mean_reward=-3153.3100, mean_sla=0.05%, score=-3153.3100
+    episodes=50, duration=11.4s
+  Candidate 63: up=0.31, down=0.6621, queue=0.2928
+    mean_reward=-3329.3967, mean_sla=0.05%, score=-3329.3967
+    episodes=50, duration=11.4s
+  Candidate 64: up=0.1982, down=0.5987, queue=0.2226
+    mean_reward=-3426.3567, mean_sla=0.05%, score=-3426.3567
+    episodes=50, duration=10.6s
+  Candidate 65: up=0.2434, down=0.4596, queue=0.7996
+    mean_reward=-3400.6100, mean_sla=0.05%, score=-3400.6100
+    episodes=50, duration=11.7s
+  Candidate 66: up=0.2571, down=0.2862, queue=0.7219
+    mean_reward=-3394.0967, mean_sla=0.05%, score=-3394.0967
+    episodes=50, duration=11.8s
+  Candidate 67: up=0.8775, down=0.4004, queue=0.2151
+    mean_reward=-1919.7223, mean_sla=0.27%, score=-1919.7223
+    episodes=50, duration=11.8s
+  Candidate 68: up=0.1111, down=0.2378, queue=0.2055
+    mean_reward=-3426.5033, mean_sla=0.05%, score=-3426.5033
+    episodes=50, duration=11.3s
+  Candidate 69: up=0.6421, down=0.1731, queue=0.5051
+    mean_reward=-2230.9033, mean_sla=0.05%, score=-2230.9033
+    episodes=50, duration=11.3s
+  Candidate 70: up=0.6554, down=0.4487, queue=0.2598
+    mean_reward=-2177.6110, mean_sla=0.05%, score=-2177.6110
+    episodes=50, duration=11.5s
+  Candidate 71: up=0.7433, down=0.5292, queue=0.6912
+    mean_reward=-2027.5300, mean_sla=0.20%, score=-2027.5300
+    episodes=50, duration=11.4s
+  Candidate 72: up=0.2048, down=0.1743, queue=0.8421
+    mean_reward=-3426.1167, mean_sla=0.05%, score=-3426.1167
+    episodes=50, duration=11.8s
+  Candidate 73: up=0.4181, down=0.2806, queue=0.4909
+    mean_reward=-3101.1300, mean_sla=0.05%, score=-3101.1300
+    episodes=50, duration=11.6s
+  Candidate 74: up=0.6303, down=0.6734, queue=0.3292
+    mean_reward=-2259.1323, mean_sla=0.05%, score=-2259.1323
+    episodes=50, duration=11.6s
+  Candidate 75: up=0.8398, down=0.1149, queue=0.5442
+    mean_reward=-1925.7550, mean_sla=0.26%, score=-1925.7550
+    episodes=50, duration=11.5s
+  Candidate 76: up=0.6072, down=0.1635, queue=0.2123
+    mean_reward=-2321.7107, mean_sla=0.05%, score=-2321.7107
+    episodes=50, duration=11.5s
+  Candidate 77: up=0.4353, down=0.6797, queue=0.5768
+    mean_reward=-3005.3900, mean_sla=0.05%, score=-3005.3900
+    episodes=50, duration=11.2s
+  Candidate 78: up=0.8464, down=0.5826, queue=0.4739
+    mean_reward=-1919.3550, mean_sla=0.26%, score=-1919.3550
+    episodes=50, duration=11.0s
+  Candidate 79: up=0.7278, down=0.1107, queue=0.1873
+    mean_reward=-2060.5767, mean_sla=0.13%, score=-2060.5767
+    episodes=50, duration=11.0s
+  Candidate 80: up=0.7635, down=0.5781, queue=0.2861
+    mean_reward=-2017.7323, mean_sla=0.25%, score=-2017.7323
+    episodes=50, duration=10.8s
+  Candidate 81: up=0.5246, down=0.4636, queue=0.7942
+    mean_reward=-2601.7833, mean_sla=0.05%, score=-2601.7833
+    episodes=50, duration=10.6s
+  Candidate 82: up=0.5825, down=0.3475, queue=0.3993
+    mean_reward=-2394.1317, mean_sla=0.05%, score=-2394.1317
+    episodes=50, duration=10.5s
+  Candidate 83: up=0.4407, down=0.4912, queue=0.794
+    mean_reward=-2977.5833, mean_sla=0.05%, score=-2977.5833
+    episodes=50, duration=11.1s
+  Candidate 84: up=0.4631, down=0.2487, queue=0.2893
+    mean_reward=-2861.0567, mean_sla=0.05%, score=-2861.0567
+    episodes=50, duration=10.9s
+  Candidate 85: up=0.6968, down=0.5899, queue=0.1842
+    mean_reward=-2105.6417, mean_sla=0.09%, score=-2105.6417
+    episodes=50, duration=10.8s
+  Candidate 86: up=0.1532, down=0.4567, queue=0.2169
+    mean_reward=-3426.5033, mean_sla=0.05%, score=-3426.5033
+    episodes=50, duration=10.6s
+  Candidate 87: up=0.7597, down=0.2862, queue=0.2151
+    mean_reward=-2025.4123, mean_sla=0.25%, score=-2025.4123
+    episodes=50, duration=10.6s
+  Candidate 88: up=0.8368, down=0.1993, queue=0.3278
+    mean_reward=-1925.7550, mean_sla=0.26%, score=-1925.7550
+    episodes=50, duration=10.6s
+  Candidate 89: up=0.2229, down=0.1693, queue=0.1169
+    mean_reward=-3415.3833, mean_sla=0.05%, score=-3415.3833
+    episodes=50, duration=11.0s
+  Candidate 90: up=0.1443, down=0.2048, queue=0.1427
+    mean_reward=-3426.5033, mean_sla=0.05%, score=-3426.5033
+    episodes=50, duration=10.9s
+  Candidate 91: up=0.5729, down=0.5084, queue=0.4149
+    mean_reward=-2411.6833, mean_sla=0.05%, score=-2411.6833
+    episodes=50, duration=10.8s
+  Candidate 92: up=0.3544, down=0.4027, queue=0.8
+    mean_reward=-3245.0900, mean_sla=0.05%, score=-3245.0900
+    episodes=50, duration=10.9s
+  Candidate 93: up=0.7809, down=0.1261, queue=0.2452
+    mean_reward=-1972.8790, mean_sla=0.25%, score=-1972.8790
+    episodes=50, duration=10.7s
+  Candidate 94: up=0.2894, down=0.2496, queue=0.557
+    mean_reward=-3356.5633, mean_sla=0.05%, score=-3356.5633
+    episodes=50, duration=10.7s
+  Candidate 95: up=0.433, down=0.1296, queue=0.3989
+    mean_reward=-3022.5233, mean_sla=0.05%, score=-3022.5233
+    episodes=50, duration=10.7s
+  Candidate 96: up=0.519, down=0.161, queue=0.7668
+    mean_reward=-2616.0833, mean_sla=0.05%, score=-2616.0833
+    episodes=50, duration=10.7s
+  Candidate 97: up=0.1416, down=0.6549, queue=0.1793
+    mean_reward=-3426.5033, mean_sla=0.05%, score=-3426.5033
+    episodes=50, duration=10.9s
+  Candidate 98: up=0.7749, down=0.6416, queue=0.8837
+    mean_reward=-1987.1657, mean_sla=0.25%, score=-1987.1657
+    episodes=50, duration=11.0s
+  Candidate 99: up=0.7416, down=0.5677, queue=0.614
+    mean_reward=-2030.6967, mean_sla=0.20%, score=-2030.6967
+    episodes=50, duration=10.8s
+Stage 1 complete: 100 candidates evaluated
+  Measured seconds per episode (stage 1): 11.2s
+  Stage 1 episode count: 100 candidates x 5 model seeds x 10 workload seeds = 5000
+  Stage2 candidate 0: score=-3446.9147, mean_sla=0.12%, mean_reward=-3446.9147
+  Stage2 candidate 1: score=-3446.9147, mean_sla=0.12%, mean_reward=-3446.9147
+  Stage2 candidate 2: score=-3446.9147, mean_sla=0.12%, mean_reward=-3446.9147
+  Stage2 candidate 3: score=-3446.9147, mean_sla=0.12%, mean_reward=-3446.9147
+  Stage2 candidate 4: score=-3446.9147, mean_sla=0.12%, mean_reward=-3446.9147
+  Measured seconds per episode (stage 2): 21.5s
+  Stage 2 episode count: 100 candidates x 5 model seeds x 20 workload seeds = 500
+
+Final guards saved to results\logs\shield_tuned.json
+Best guards: up_guard=0.135, down_guard=0.1926, queue_guard=0.6464
+Stage 1: measured 0.3s/episode x 5000 episodes = 22.5min estimated
+Episode counts: stage 1 = 100 candidates x 5 model seeds x 10 workload seeds = 5000
+              stage 2 = 100 candidates x 5 model seeds x 20 workload seeds = 10000
+=== SHIELD TUNING for family=rand_no_time ===
+  n_candidates=100, max_minutes=240.0
+Stage 1: Random search N=100 on workload seeds 0-9 for family=rand_no_time
+  Candidate 0: up=0.7192, down=0.3633, queue=0.7869
+    mean_reward=-2072.0840, mean_sla=0.05%, score=-2072.0840
+    episodes=50, duration=14.3s
+  Candidate 1: up=0.6579, down=0.1565, queue=0.8805
+    mean_reward=-2207.8107, mean_sla=0.05%, score=-2207.8107
+    episodes=50, duration=10.5s
+  Candidate 2: up=0.7089, down=0.5716, queue=0.2025
+    mean_reward=-2093.3840, mean_sla=0.05%, score=-2093.3840
+    episodes=50, duration=10.2s
+  Candidate 3: up=0.4603, down=0.3225, queue=0.8414
+    mean_reward=-2873.7290, mean_sla=0.05%, score=-2873.7290
+    episodes=50, duration=10.5s
+  Candidate 4: up=0.6151, down=0.5937, queue=0.4547
+    mean_reward=-2317.6503, mean_sla=0.05%, score=-2317.6503
+    episodes=50, duration=10.1s
+  Candidate 5: up=0.2818, down=0.4328, queue=0.1511
+    mean_reward=-3371.9757, mean_sla=0.05%, score=-3371.9757
+    episodes=50, duration=10.0s
+  Candidate 6: up=0.7621, down=0.479, queue=0.7065
+    mean_reward=-1978.0440, mean_sla=0.05%, score=-1978.0440
+    episodes=50, duration=10.2s
+  Candidate 7: up=0.3836, down=0.6824, queue=0.8145
+    mean_reward=-3194.7023, mean_sla=0.05%, score=-3194.7023
+    episodes=50, duration=9.9s
+  Candidate 8: up=0.7227, down=0.2168, queue=0.4734
+    mean_reward=-2068.4507, mean_sla=0.05%, score=-2068.4507
+    episodes=50, duration=10.0s
+  Candidate 9: up=0.135, down=0.1926, queue=0.6464
+    mean_reward=-3434.1223, mean_sla=0.05%, score=-3434.1223
+    episodes=50, duration=10.3s
+  Candidate 10: up=0.6958, down=0.6805, queue=0.3607
+    mean_reward=-2135.1440, mean_sla=0.05%, score=-2135.1440
+    episodes=50, duration=10.3s
+  Candidate 11: up=0.3964, down=0.3817, queue=0.2516
+    mean_reward=-3166.7490, mean_sla=0.05%, score=-3166.7490
+    episodes=50, duration=10.2s
+  Candidate 12: up=0.2039, down=0.3854, queue=0.2815
+    mean_reward=-3433.6957, mean_sla=0.05%, score=-3433.6957
+    episodes=50, duration=10.2s
+  Candidate 13: up=0.6359, down=0.3623, queue=0.7661
+    mean_reward=-2258.6620, mean_sla=0.05%, score=-2258.6620
+    episodes=50, duration=10.0s
+  Candidate 14: up=0.6602, down=0.2874, queue=0.7658
+    mean_reward=-2204.7440, mean_sla=0.05%, score=-2204.7440
+    episodes=50, duration=10.2s
+  Candidate 15: up=0.7438, down=0.3325, queue=0.3307
+    mean_reward=-2004.3640, mean_sla=0.05%, score=-2004.3640
+    episodes=50, duration=10.0s
+  Candidate 16: up=0.646, down=0.1839, queue=0.2599
+    mean_reward=-2244.6820, mean_sla=0.05%, score=-2244.6820
+    episodes=50, duration=10.0s
+  Candidate 17: up=0.1059, down=0.5722, queue=0.6319
+    mean_reward=-3434.1223, mean_sla=0.05%, score=-3434.1223
+    episodes=50, duration=10.1s
+  Candidate 18: up=0.6641, down=0.5684, queue=0.4671
+    mean_reward=-2192.2773, mean_sla=0.05%, score=-2192.2773
+    episodes=50, duration=10.8s
+  Candidate 19: up=0.555, down=0.1839, queue=0.1916
+    mean_reward=-2499.8137, mean_sla=0.05%, score=-2499.8137
+    episodes=50, duration=10.7s
+  Candidate 20: up=0.6347, down=0.3827, queue=0.5522
+    mean_reward=-2262.1287, mean_sla=0.05%, score=-2262.1287
+    episodes=50, duration=10.6s
+  Candidate 21: up=0.712, down=0.4808, queue=0.5429
+    mean_reward=-2072.2840, mean_sla=0.05%, score=-2072.2840
+    episodes=50, duration=11.0s
+  Candidate 22: up=0.5474, down=0.2824, queue=0.1247
+    mean_reward=-2537.1837, mean_sla=0.05%, score=-2537.1837
+    episodes=50, duration=10.9s
+  Candidate 23: up=0.4494, down=0.2288, queue=0.4268
+    mean_reward=-2946.3690, mean_sla=0.05%, score=-2946.3690
+    episodes=50, duration=10.5s
+  Candidate 24: up=0.7827, down=0.2404, queue=0.1466
+    mean_reward=-1934.7307, mean_sla=0.05%, score=-1934.7307
+    episodes=50, duration=10.5s
+  Candidate 25: up=0.3251, down=0.2762, queue=0.6295
+    mean_reward=-3299.7223, mean_sla=0.05%, score=-3299.7223
+    episodes=50, duration=10.6s
+  Candidate 26: up=0.5456, down=0.5703, queue=0.6315
+    mean_reward=-2538.1837, mean_sla=0.05%, score=-2538.1837
+    episodes=50, duration=10.3s
+  Candidate 27: up=0.4251, down=0.5884, queue=0.2336
+    mean_reward=-3066.4157, mean_sla=0.05%, score=-3066.4157
+    episodes=50, duration=10.3s
+  Candidate 28: up=0.1182, down=0.154, queue=0.6779
+    mean_reward=-3434.1223, mean_sla=0.05%, score=-3434.1223
+    episodes=50, duration=10.3s
+  Candidate 29: up=0.4695, down=0.1968, queue=0.5008
+    mean_reward=-2842.0623, mean_sla=0.05%, score=-2842.0623
+    episodes=50, duration=10.3s
+  Candidate 30: up=0.2218, down=0.5178, queue=0.4569
+    mean_reward=-3424.8290, mean_sla=0.05%, score=-3424.8290
+    episodes=50, duration=10.1s
+  Candidate 31: up=0.4048, down=0.2809, queue=0.6042
+    mean_reward=-3138.5090, mean_sla=0.05%, score=-3138.5090
+    episodes=50, duration=10.3s
+  Candidate 32: up=0.3895, down=0.1526, queue=0.1944
+    mean_reward=-3180.6823, mean_sla=0.05%, score=-3180.6823
+    episodes=50, duration=10.4s
+  Candidate 33: up=0.8695, down=0.6451, queue=0.6598
+    mean_reward=-1806.0827, mean_sla=0.05%, score=-1806.0827
+    episodes=50, duration=10.3s
+  Candidate 34: up=0.3127, down=0.6815, queue=0.723
+    mean_reward=-3316.3023, mean_sla=0.05%, score=-3316.3023
+    episodes=50, duration=10.2s
+  Candidate 35: up=0.6735, down=0.3696, queue=0.3178
+    mean_reward=-2169.8107, mean_sla=0.05%, score=-2169.8107
+    episodes=50, duration=10.1s
+  Candidate 36: up=0.1771, down=0.6416, queue=0.4646
+    mean_reward=-3434.1223, mean_sla=0.05%, score=-3434.1223
+    episodes=50, duration=10.3s
+  Candidate 37: up=0.2619, down=0.2836, queue=0.5634
+    mean_reward=-3392.6290, mean_sla=0.05%, score=-3392.6290
+    episodes=50, duration=10.3s
+  Candidate 38: up=0.2414, down=0.614, queue=0.7068
+    mean_reward=-3410.9690, mean_sla=0.05%, score=-3410.9690
+    episodes=50, duration=10.7s
+  Candidate 39: up=0.6756, down=0.3593, queue=0.6018
+    mean_reward=-2169.7307, mean_sla=0.05%, score=-2169.7307
+    episodes=50, duration=10.4s
+  Candidate 40: up=0.5673, down=0.4899, queue=0.1676
+    mean_reward=-2460.5523, mean_sla=0.05%, score=-2460.5523
+    episodes=50, duration=10.2s
+  Candidate 41: up=0.4326, down=0.125, queue=0.4952
+    mean_reward=-3035.6757, mean_sla=0.05%, score=-3035.6757
+    episodes=50, duration=9.9s
+  Candidate 42: up=0.3639, down=0.1867, queue=0.1827
+    mean_reward=-3231.7090, mean_sla=0.05%, score=-3231.7090
+    episodes=50, duration=10.3s
+  Candidate 43: up=0.5701, down=0.2024, queue=0.8401
+    mean_reward=-2436.7507, mean_sla=0.05%, score=-2436.7507
+    episodes=50, duration=10.4s
+  Candidate 44: up=0.5648, down=0.3081, queue=0.5727
+    mean_reward=-2466.2003, mean_sla=0.05%, score=-2466.2003
+    episodes=50, duration=10.1s
+  Candidate 45: up=0.1182, down=0.6751, queue=0.4858
+    mean_reward=-3434.1223, mean_sla=0.05%, score=-3434.1223
+    episodes=50, duration=10.1s
+  Candidate 46: up=0.7262, down=0.1496, queue=0.4893
+    mean_reward=-2065.2840, mean_sla=0.05%, score=-2065.2840
+    episodes=50, duration=9.7s
+  Candidate 47: up=0.4926, down=0.6627, queue=0.5574
+    mean_reward=-2736.1090, mean_sla=0.05%, score=-2736.1090
+    episodes=50, duration=9.9s
+  Candidate 48: up=0.4788, down=0.2602, queue=0.3653
+    mean_reward=-2809.2623, mean_sla=0.05%, score=-2809.2623
+    episodes=50, duration=10.1s
+  Candidate 49: up=0.5165, down=0.3633, queue=0.1173
+    mean_reward=-2633.4637, mean_sla=0.05%, score=-2633.4637
+    episodes=50, duration=9.9s
+  Candidate 50: up=0.761, down=0.6377, queue=0.2122
+    mean_reward=-1978.0707, mean_sla=0.05%, score=-1978.0707
+    episodes=50, duration=10.2s
+  Candidate 51: up=0.5432, down=0.1651, queue=0.6378
+    mean_reward=-2541.7503, mean_sla=0.05%, score=-2541.7503
+    episodes=50, duration=10.1s
+  Candidate 52: up=0.325, down=0.4957, queue=0.6816
+    mean_reward=-3299.7223, mean_sla=0.05%, score=-3299.7223
+    episodes=50, duration=10.3s
+  Candidate 53: up=0.7149, down=0.1646, queue=0.8328
+    mean_reward=-2072.0840, mean_sla=0.05%, score=-2072.0840
+    episodes=50, duration=10.4s
+  Candidate 54: up=0.2842, down=0.1224, queue=0.5439
+    mean_reward=-3371.9090, mean_sla=0.05%, score=-3371.9090
+    episodes=50, duration=10.4s
+  Candidate 55: up=0.3967, down=0.5979, queue=0.7466
+    mean_reward=-3166.6490, mean_sla=0.05%, score=-3166.6490
+    episodes=50, duration=10.6s
+  Candidate 56: up=0.3537, down=0.6717, queue=0.3327
+    mean_reward=-3249.1557, mean_sla=0.05%, score=-3249.1557
+    episodes=50, duration=10.2s
+  Candidate 57: up=0.512, down=0.2536, queue=0.8488
+    mean_reward=-2658.2770, mean_sla=0.05%, score=-2658.2770
+    episodes=50, duration=10.1s
+  Candidate 58: up=0.2317, down=0.1269, queue=0.4481
+    mean_reward=-3420.2157, mean_sla=0.05%, score=-3420.2157
+    episodes=50, duration=10.1s
+  Candidate 59: up=0.8939, down=0.635, queue=0.6989
+    mean_reward=-1789.8093, mean_sla=0.05%, score=-1789.8093
+    episodes=50, duration=10.4s
+  Candidate 60: up=0.8126, down=0.6361, queue=0.5151
+    mean_reward=-1893.3627, mean_sla=0.05%, score=-1893.3627
+    episodes=50, duration=10.2s
+  Candidate 61: up=0.3527, down=0.5632, queue=0.6293
+    mean_reward=-3249.1823, mean_sla=0.05%, score=-3249.1823
+    episodes=50, duration=10.2s
+  Candidate 62: up=0.3989, down=0.1567, queue=0.6974
+    mean_reward=-3159.7223, mean_sla=0.05%, score=-3159.7223
+    episodes=50, duration=10.2s
+  Candidate 63: up=0.31, down=0.6621, queue=0.2928
+    mean_reward=-3334.7290, mean_sla=0.05%, score=-3334.7290
+    episodes=50, duration=10.1s
+  Candidate 64: up=0.1982, down=0.5987, queue=0.2226
+    mean_reward=-3433.9757, mean_sla=0.05%, score=-3433.9757
+    episodes=50, duration=10.0s
+  Candidate 65: up=0.2434, down=0.4596, queue=0.7996
+    mean_reward=-3408.5290, mean_sla=0.05%, score=-3408.5290
+    episodes=50, duration=10.3s
+  Candidate 66: up=0.2571, down=0.2862, queue=0.7219
+    mean_reward=-3401.7223, mean_sla=0.05%, score=-3401.7223
+    episodes=50, duration=10.1s
+  Candidate 67: up=0.8775, down=0.4004, queue=0.2151
+    mean_reward=-1806.0827, mean_sla=0.05%, score=-1806.0827
+    episodes=50, duration=10.5s
+  Candidate 68: up=0.1111, down=0.2378, queue=0.2055
+    mean_reward=-3434.1223, mean_sla=0.05%, score=-3434.1223
+    episodes=50, duration=10.2s
+  Candidate 69: up=0.6421, down=0.1731, queue=0.5051
+    mean_reward=-2253.3487, mean_sla=0.05%, score=-2253.3487
+    episodes=50, duration=10.1s
+  Candidate 70: up=0.6554, down=0.4487, queue=0.2598
+    mean_reward=-2207.8107, mean_sla=0.05%, score=-2207.8107
+    episodes=50, duration=10.2s
+  Candidate 71: up=0.7433, down=0.5292, queue=0.6912
+    mean_reward=-2004.3640, mean_sla=0.05%, score=-2004.3640
+    episodes=50, duration=10.2s
+  Candidate 72: up=0.2048, down=0.1743, queue=0.8421
+    mean_reward=-3433.6957, mean_sla=0.05%, score=-3433.6957
+    episodes=50, duration=10.3s
+  Candidate 73: up=0.4181, down=0.2806, queue=0.4909
+    mean_reward=-3108.9690, mean_sla=0.05%, score=-3108.9690
+    episodes=50, duration=10.5s
+  Candidate 74: up=0.6303, down=0.6734, queue=0.3292
+    mean_reward=-2278.6883, mean_sla=0.05%, score=-2278.6883
+    episodes=50, duration=10.0s
+  Candidate 75: up=0.8398, down=0.1149, queue=0.5442
+    mean_reward=-1832.9627, mean_sla=0.05%, score=-1832.9627
+    episodes=50, duration=10.1s
+  Candidate 76: up=0.6072, down=0.1635, queue=0.2123
+    mean_reward=-2342.3170, mean_sla=0.05%, score=-2342.3170
+    episodes=50, duration=10.3s
+  Candidate 77: up=0.4353, down=0.6797, queue=0.5768
+    mean_reward=-3017.5557, mean_sla=0.05%, score=-3017.5557
+    episodes=50, duration=10.3s
+  Candidate 78: up=0.8464, down=0.5826, queue=0.4739
+    mean_reward=-1827.3293, mean_sla=0.05%, score=-1827.3293
+    episodes=50, duration=10.3s
+  Candidate 79: up=0.7278, down=0.1107, queue=0.1873
+    mean_reward=-2056.0573, mean_sla=0.05%, score=-2056.0573
+    episodes=50, duration=9.9s
+  Candidate 80: up=0.7635, down=0.5781, queue=0.2861
+    mean_reward=-1978.0440, mean_sla=0.05%, score=-1978.0440
+    episodes=50, duration=10.0s
+  Candidate 81: up=0.5246, down=0.4636, queue=0.7942
+    mean_reward=-2612.4237, mean_sla=0.05%, score=-2612.4237
+    episodes=50, duration=9.8s
+  Candidate 82: up=0.5825, down=0.3475, queue=0.3993
+    mean_reward=-2407.1247, mean_sla=0.05%, score=-2407.1247
+    episodes=50, duration=10.1s
+  Candidate 83: up=0.4407, down=0.4912, queue=0.794
+    mean_reward=-2985.9557, mean_sla=0.05%, score=-2985.9557
+    episodes=50, duration=10.1s
+  Candidate 84: up=0.4631, down=0.2487, queue=0.2893
+    mean_reward=-2869.3157, mean_sla=0.05%, score=-2869.3157
+    episodes=50, duration=10.0s
+  Candidate 85: up=0.6968, down=0.5899, queue=0.1842
+    mean_reward=-2124.9773, mean_sla=0.05%, score=-2124.9773
+    episodes=50, duration=10.4s
+  Candidate 86: up=0.1532, down=0.4567, queue=0.2169
+    mean_reward=-3434.1223, mean_sla=0.05%, score=-3434.1223
+    episodes=50, duration=10.4s
+  Candidate 87: up=0.7597, down=0.2862, queue=0.2151
+    mean_reward=-1986.7373, mean_sla=0.05%, score=-1986.7373
+    episodes=50, duration=10.0s
+  Candidate 88: up=0.8368, down=0.1993, queue=0.3278
+    mean_reward=-1848.8293, mean_sla=0.05%, score=-1848.8293
+    episodes=50, duration=10.1s
+  Candidate 89: up=0.2229, down=0.1693, queue=0.1169
+    mean_reward=-3424.8290, mean_sla=0.05%, score=-3424.8290
+    episodes=50, duration=9.9s
+  Candidate 90: up=0.1443, down=0.2048, queue=0.1427
+    mean_reward=-3434.1223, mean_sla=0.05%, score=-3434.1223
+    episodes=50, duration=9.7s
+  Candidate 91: up=0.5729, down=0.5084, queue=0.4149
+    mean_reward=-2420.8040, mean_sla=0.05%, score=-2420.8040
+    episodes=50, duration=9.9s
+  Candidate 92: up=0.3544, down=0.4027, queue=0.8
+    mean_reward=-3247.5557, mean_sla=0.05%, score=-3247.5557
+    episodes=50, duration=9.8s
+  Candidate 93: up=0.7809, down=0.1261, queue=0.2452
+    mean_reward=-1934.7307, mean_sla=0.05%, score=-1934.7307
+    episodes=50, duration=9.7s
+  Candidate 94: up=0.2894, down=0.2496, queue=0.557
+    mean_reward=-3367.5090, mean_sla=0.05%, score=-3367.5090
+    episodes=50, duration=9.6s
+  Candidate 95: up=0.433, down=0.1296, queue=0.3989
+    mean_reward=-3030.3757, mean_sla=0.05%, score=-3030.3757
+    episodes=50, duration=9.8s
+  Candidate 96: up=0.519, down=0.161, queue=0.7668
+    mean_reward=-2628.4637, mean_sla=0.05%, score=-2628.4637
+    episodes=50, duration=9.6s
+  Candidate 97: up=0.1416, down=0.6549, queue=0.1793
+    mean_reward=-3434.1223, mean_sla=0.05%, score=-3434.1223
+    episodes=50, duration=10.0s
+  Candidate 98: up=0.7749, down=0.6416, queue=0.8837
+    mean_reward=-1947.5573, mean_sla=0.05%, score=-1947.5573
+    episodes=50, duration=10.1s
+  Candidate 99: up=0.7416, down=0.5677, queue=0.614
+    mean_reward=-2011.0573, mean_sla=0.05%, score=-2011.0573
+    episodes=50, duration=10.0s
+Stage 1 complete: 100 candidates evaluated
+  Measured seconds per episode (stage 1): 10.2s
+  Stage 1 episode count: 100 candidates x 5 model seeds x 10 workload seeds = 5000
+  Stage2 candidate 0: score=-3454.4040, mean_sla=0.12%, mean_reward=-3454.4040
+  Stage2 candidate 1: score=-3454.4040, mean_sla=0.12%, mean_reward=-3454.4040
+  Stage2 candidate 2: score=-3454.4040, mean_sla=0.12%, mean_reward=-3454.4040
+  Stage2 candidate 3: score=-3454.4040, mean_sla=0.12%, mean_reward=-3454.4040
+  Stage2 candidate 4: score=-3454.4040, mean_sla=0.12%, mean_reward=-3454.4040
+  Measured seconds per episode (stage 2): 7208.6s
+  Stage 2 episode count: 100 candidates x 5 model seeds x 20 workload seeds = 500
+
+Final guards saved to results\logs\shield_tuned.json
+Best guards: up_guard=0.135, down_guard=0.1926, queue_guard=0.6464
+Stage 1: measured 0.2s/episode x 5000 episodes = 19.5min estimated
+Episode counts: stage 1 = 100 candidates x 5 model seeds x 10 workload seeds = 5000
+              stage 2 = 100 candidates x 5 model seeds x 20 workload seeds = 10000
+WINDOW2_DONE

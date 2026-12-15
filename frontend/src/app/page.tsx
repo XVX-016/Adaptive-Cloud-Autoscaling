@@ -32,7 +32,7 @@ function StatCard({ title, ppoValue, thresholdValue, deltaText, icon }: StatCard
           className="font-mono tabular-nums"
           title={isMissing(thresholdValue) ? "Metric not available in results.json" : undefined}
         >
-          Threshold: {thresholdValue}
+                      Tuned Threshold: {thresholdValue}
         </span>
         <span
           className="font-mono tabular-nums font-medium text-indigo-600 dark:text-indigo-400"
@@ -148,7 +148,7 @@ export default function HomePage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {metricsConfig.map((m) => {
               const ppo = getMetric("PPO_stable", m.key);
-              const thr = getMetric("Threshold", m.key);
+              const thr = getMetric("Threshold (tuned)", m.key);
               const ppoVal = ppo ? formatNum(ppo.mean, m.decimals) : "n/a";
               const thrVal = thr ? formatNum(thr.mean, m.decimals) : "n/a";
               const diff =
