@@ -1,0 +1,1501 @@
+policy,policy_label,step,load,vm_count,latency
+Threshold,Threshold,0,132.0,1,51.0
+Threshold,Threshold,1,128.0,1,90.0
+Threshold,Threshold,2,136.0,1,133.0
+Threshold,Threshold,3,127.0,2,146.5
+Threshold,Threshold,4,143.0,2,168.0
+Threshold,Threshold,5,145.0,3,165.5
+Threshold,Threshold,6,146.0,3,163.5
+Threshold,Threshold,7,166.0,4,146.5
+Threshold,Threshold,8,154.0,4,123.5
+Threshold,Threshold,9,141.0,5,69.0
+Threshold,Threshold,10,143.0,5,15.5
+Threshold,Threshold,11,165.0,6,10.0
+Threshold,Threshold,12,181.0,6,10.0
+Threshold,Threshold,13,211.0,6,10.0
+Threshold,Threshold,14,185.0,6,10.0
+Threshold,Threshold,15,187.0,6,10.0
+Threshold,Threshold,16,196.0,6,10.0
+Threshold,Threshold,17,170.0,6,10.0
+Threshold,Threshold,18,191.0,6,10.0
+Threshold,Threshold,19,182.0,6,10.0
+Threshold,Threshold,20,205.0,6,10.0
+Threshold,Threshold,21,204.0,6,10.0
+Threshold,Threshold,22,191.0,6,10.0
+Threshold,Threshold,23,185.0,6,10.0
+Threshold,Threshold,24,212.0,6,10.0
+Threshold,Threshold,25,205.0,6,10.0
+Threshold,Threshold,26,185.0,6,10.0
+Threshold,Threshold,27,194.0,6,10.0
+Threshold,Threshold,28,216.0,6,10.0
+Threshold,Threshold,29,234.0,6,10.0
+Threshold,Threshold,30,168.0,6,10.0
+Threshold,Threshold,31,385.0,6,52.5
+Threshold,Threshold,32,412.0,6,108.5
+Threshold,Threshold,33,412.0,7,139.5
+Threshold,Threshold,34,394.0,7,161.5
+Threshold,Threshold,35,403.0,8,163.0
+Threshold,Threshold,36,386.0,8,156.0
+Threshold,Threshold,37,386.0,9,124.0
+Threshold,Threshold,38,367.0,9,82.5
+Threshold,Threshold,39,164.0,10,10.0
+Threshold,Threshold,40,163.0,10,10.0
+Threshold,Threshold,41,165.0,10,10.0
+Threshold,Threshold,42,154.0,10,10.0
+Threshold,Threshold,43,148.0,10,10.0
+Threshold,Threshold,44,146.0,10,10.0
+Threshold,Threshold,45,132.0,10,10.0
+Threshold,Threshold,46,139.0,10,10.0
+Threshold,Threshold,47,149.0,10,10.0
+Threshold,Threshold,48,126.0,10,10.0
+Threshold,Threshold,49,138.0,10,10.0
+Threshold,Threshold,50,127.0,10,10.0
+Threshold,Threshold,51,123.0,10,10.0
+Threshold,Threshold,52,123.0,10,10.0
+Threshold,Threshold,53,98.0,10,10.0
+Threshold,Threshold,54,96.0,10,10.0
+Threshold,Threshold,55,105.0,10,10.0
+Threshold,Threshold,56,91.0,10,10.0
+Threshold,Threshold,57,92.0,10,10.0
+Threshold,Threshold,58,88.0,10,10.0
+Threshold,Threshold,59,80.0,10,10.0
+Threshold,Threshold,60,79.0,10,10.0
+Threshold,Threshold,61,64.0,10,10.0
+Threshold,Threshold,62,64.0,10,10.0
+Threshold,Threshold,63,68.0,10,10.0
+Threshold,Threshold,64,51.0,10,10.0
+Threshold,Threshold,65,47.0,10,10.0
+Threshold,Threshold,66,53.0,9,10.0
+Threshold,Threshold,67,38.0,9,10.0
+Threshold,Threshold,68,54.0,8,10.0
+Threshold,Threshold,69,42.0,8,10.0
+Threshold,Threshold,70,42.0,8,10.0
+Threshold,Threshold,71,41.0,8,10.0
+Threshold,Threshold,72,31.0,8,10.0
+Threshold,Threshold,73,34.0,7,10.0
+Threshold,Threshold,74,46.0,7,10.0
+Threshold,Threshold,75,39.0,7,10.0
+Threshold,Threshold,76,43.0,7,10.0
+Threshold,Threshold,77,45.0,7,10.0
+Threshold,Threshold,78,36.0,7,10.0
+Threshold,Threshold,79,49.0,7,10.0
+Threshold,Threshold,80,44.0,7,10.0
+Threshold,Threshold,81,45.0,7,10.0
+Threshold,Threshold,82,46.0,7,10.0
+Threshold,Threshold,83,57.0,7,10.0
+Threshold,Threshold,84,63.0,7,10.0
+Threshold,Threshold,85,54.0,7,10.0
+Threshold,Threshold,86,54.0,7,10.0
+Threshold,Threshold,87,72.0,7,10.0
+Threshold,Threshold,88,73.0,7,10.0
+Threshold,Threshold,89,76.0,7,10.0
+Threshold,Threshold,90,67.0,7,10.0
+Threshold,Threshold,91,79.0,7,10.0
+Threshold,Threshold,92,80.0,7,10.0
+Threshold,Threshold,93,90.0,7,10.0
+Threshold,Threshold,94,89.0,7,10.0
+Threshold,Threshold,95,96.0,7,10.0
+Threshold,Threshold,96,96.0,7,10.0
+Threshold,Threshold,97,94.0,7,10.0
+Threshold,Threshold,98,125.0,7,10.0
+Threshold,Threshold,99,102.0,7,10.0
+Threshold,Threshold,100,132.0,7,10.0
+Threshold,Threshold,101,128.0,7,10.0
+Threshold,Threshold,102,140.0,7,10.0
+Threshold,Threshold,103,142.0,7,10.0
+Threshold,Threshold,104,149.0,7,10.0
+Threshold,Threshold,105,142.0,7,10.0
+Threshold,Threshold,106,140.0,7,10.0
+Threshold,Threshold,107,155.0,7,10.0
+Threshold,Threshold,108,162.0,7,10.0
+Threshold,Threshold,109,148.0,7,10.0
+Threshold,Threshold,110,180.0,7,10.0
+Threshold,Threshold,111,161.0,7,10.0
+Threshold,Threshold,112,151.0,7,10.0
+Threshold,Threshold,113,152.0,7,10.0
+Threshold,Threshold,114,203.0,7,10.0
+Threshold,Threshold,115,178.0,7,10.0
+Threshold,Threshold,116,177.0,7,10.0
+Threshold,Threshold,117,182.0,7,10.0
+Threshold,Threshold,118,199.0,7,10.0
+Threshold,Threshold,119,209.0,7,10.0
+Threshold,Threshold,120,184.0,7,10.0
+Threshold,Threshold,121,213.0,7,10.0
+Threshold,Threshold,122,198.0,7,10.0
+Threshold,Threshold,123,198.0,7,10.0
+Threshold,Threshold,124,188.0,7,10.0
+Threshold,Threshold,125,180.0,7,10.0
+Threshold,Threshold,126,204.0,7,10.0
+Threshold,Threshold,127,219.0,7,10.0
+Threshold,Threshold,128,197.0,7,10.0
+Threshold,Threshold,129,224.0,7,10.0
+Threshold,Threshold,130,200.0,7,10.0
+Threshold,Threshold,131,195.0,7,10.0
+Threshold,Threshold,132,192.0,7,10.0
+Threshold,Threshold,133,164.0,7,10.0
+Threshold,Threshold,134,179.0,7,10.0
+Threshold,Threshold,135,181.0,7,10.0
+Threshold,Threshold,136,179.0,7,10.0
+Threshold,Threshold,137,212.0,7,10.0
+Threshold,Threshold,138,174.0,7,10.0
+Threshold,Threshold,139,174.0,7,10.0
+Threshold,Threshold,140,177.0,7,10.0
+Threshold,Threshold,141,151.0,7,10.0
+Threshold,Threshold,142,165.0,7,10.0
+Threshold,Threshold,143,142.0,7,10.0
+Threshold,Threshold,144,164.0,7,10.0
+Threshold,Threshold,145,143.0,7,10.0
+Threshold,Threshold,146,163.0,7,10.0
+Threshold,Threshold,147,149.0,7,10.0
+Threshold,Threshold,148,138.0,7,10.0
+Threshold,Threshold,149,133.0,7,10.0
+Threshold,Threshold,150,118.0,7,10.0
+Threshold,Threshold,151,112.0,7,10.0
+Threshold,Threshold,152,120.0,7,10.0
+Threshold,Threshold,153,100.0,7,10.0
+Threshold,Threshold,154,99.0,7,10.0
+Threshold,Threshold,155,83.0,7,10.0
+Threshold,Threshold,156,93.0,7,10.0
+Threshold,Threshold,157,90.0,7,10.0
+Threshold,Threshold,158,69.0,7,10.0
+Threshold,Threshold,159,73.0,7,10.0
+Threshold,Threshold,160,90.0,7,10.0
+Threshold,Threshold,161,62.0,7,10.0
+Threshold,Threshold,162,56.0,7,10.0
+Threshold,Threshold,163,45.0,7,10.0
+Threshold,Threshold,164,48.0,7,10.0
+Threshold,Threshold,165,57.0,7,10.0
+Threshold,Threshold,166,52.0,7,10.0
+Threshold,Threshold,167,57.0,7,10.0
+Threshold,Threshold,168,49.0,7,10.0
+Threshold,Threshold,169,50.0,7,10.0
+Threshold,Threshold,170,47.0,7,10.0
+Threshold,Threshold,171,39.0,7,10.0
+Threshold,Threshold,172,43.0,7,10.0
+Threshold,Threshold,173,52.0,7,10.0
+Threshold,Threshold,174,41.0,7,10.0
+Threshold,Threshold,175,42.0,7,10.0
+Threshold,Threshold,176,47.0,7,10.0
+Threshold,Threshold,177,37.0,7,10.0
+Threshold,Threshold,178,38.0,7,10.0
+Threshold,Threshold,179,42.0,7,10.0
+Threshold,Threshold,180,235.0,7,10.0
+Threshold,Threshold,181,240.0,7,10.0
+Threshold,Threshold,182,236.0,7,10.0
+Threshold,Threshold,183,239.0,7,10.0
+Threshold,Threshold,184,247.0,7,10.0
+Threshold,Threshold,185,252.0,7,10.0
+Threshold,Threshold,186,268.0,7,10.0
+Threshold,Threshold,187,253.0,7,10.0
+Threshold,Threshold,188,70.0,7,10.0
+Threshold,Threshold,189,87.0,7,10.0
+Threshold,Threshold,190,68.0,7,10.0
+Threshold,Threshold,191,84.0,7,10.0
+Threshold,Threshold,192,75.0,7,10.0
+Threshold,Threshold,193,90.0,7,10.0
+Threshold,Threshold,194,101.0,7,10.0
+Threshold,Threshold,195,98.0,7,10.0
+Threshold,Threshold,196,111.0,7,10.0
+Threshold,Threshold,197,78.0,7,10.0
+Threshold,Threshold,198,121.0,7,10.0
+Threshold,Threshold,199,116.0,7,10.0
+Threshold,Threshold,200,116.0,7,10.0
+Threshold,Threshold,201,117.0,7,10.0
+Threshold,Threshold,202,130.0,7,10.0
+Threshold,Threshold,203,155.0,7,10.0
+Threshold,Threshold,204,161.0,7,10.0
+Threshold,Threshold,205,145.0,7,10.0
+Threshold,Threshold,206,139.0,7,10.0
+Threshold,Threshold,207,151.0,7,10.0
+Threshold,Threshold,208,174.0,7,10.0
+Threshold,Threshold,209,163.0,7,10.0
+Threshold,Threshold,210,167.0,7,10.0
+Threshold,Threshold,211,170.0,7,10.0
+Threshold,Threshold,212,178.0,7,10.0
+Threshold,Threshold,213,194.0,7,10.0
+Threshold,Threshold,214,166.0,7,10.0
+Threshold,Threshold,215,186.0,7,10.0
+Threshold,Threshold,216,192.0,7,10.0
+Threshold,Threshold,217,183.0,7,10.0
+Threshold,Threshold,218,196.0,7,10.0
+Threshold,Threshold,219,194.0,7,10.0
+Threshold,Threshold,220,184.0,7,10.0
+Threshold,Threshold,221,201.0,7,10.0
+Threshold,Threshold,222,205.0,7,10.0
+Threshold,Threshold,223,207.0,7,10.0
+Threshold,Threshold,224,198.0,7,10.0
+Threshold,Threshold,225,187.0,7,10.0
+Threshold,Threshold,226,238.0,7,10.0
+Threshold,Threshold,227,186.0,7,10.0
+Threshold,Threshold,228,199.0,7,10.0
+Threshold,Threshold,229,185.0,7,10.0
+Threshold,Threshold,230,199.0,7,10.0
+Threshold,Threshold,231,212.0,7,10.0
+Threshold,Threshold,232,193.0,7,10.0
+Threshold,Threshold,233,171.0,7,10.0
+Threshold,Threshold,234,193.0,7,10.0
+Threshold,Threshold,235,161.0,7,10.0
+Threshold,Threshold,236,190.0,7,10.0
+Threshold,Threshold,237,190.0,7,10.0
+Threshold,Threshold,238,166.0,7,10.0
+Threshold,Threshold,239,166.0,7,10.0
+Threshold,Threshold,240,169.0,7,10.0
+Threshold,Threshold,241,168.0,7,10.0
+Threshold,Threshold,242,150.0,7,10.0
+Threshold,Threshold,243,152.0,7,10.0
+Threshold,Threshold,244,162.0,7,10.0
+Threshold,Threshold,245,147.0,7,10.0
+Threshold,Threshold,246,140.0,7,10.0
+Threshold,Threshold,247,116.0,7,10.0
+Threshold,Threshold,248,125.0,7,10.0
+Threshold,Threshold,249,128.0,7,10.0
+Threshold,Threshold,250,112.0,7,10.0
+Threshold,Threshold,251,113.0,7,10.0
+Threshold,Threshold,252,113.0,7,10.0
+Threshold,Threshold,253,112.0,7,10.0
+Threshold,Threshold,254,100.0,7,10.0
+Threshold,Threshold,255,90.0,7,10.0
+Threshold,Threshold,256,84.0,7,10.0
+Threshold,Threshold,257,88.0,7,10.0
+Threshold,Threshold,258,64.0,7,10.0
+Threshold,Threshold,259,279.0,7,10.0
+Threshold,Threshold,260,281.0,7,10.0
+Threshold,Threshold,261,277.0,7,10.0
+Threshold,Threshold,262,279.0,7,10.0
+Threshold,Threshold,263,277.0,7,10.0
+Threshold,Threshold,264,264.0,7,10.0
+Threshold,Threshold,265,257.0,7,10.0
+Threshold,Threshold,266,250.0,7,10.0
+Threshold,Threshold,267,50.0,7,10.0
+Threshold,Threshold,268,53.0,7,10.0
+Threshold,Threshold,269,53.0,7,10.0
+Threshold,Threshold,270,39.0,7,10.0
+Threshold,Threshold,271,52.0,7,10.0
+Threshold,Threshold,272,50.0,7,10.0
+Threshold,Threshold,273,35.0,7,10.0
+Threshold,Threshold,274,240.0,7,10.0
+Threshold,Threshold,275,236.0,7,10.0
+Threshold,Threshold,276,233.0,7,10.0
+Threshold,Threshold,277,245.0,7,10.0
+Threshold,Threshold,278,233.0,7,10.0
+Threshold,Threshold,279,243.0,7,10.0
+Threshold,Threshold,280,236.0,7,10.0
+Threshold,Threshold,281,237.0,7,10.0
+Threshold,Threshold,282,41.0,7,10.0
+Threshold,Threshold,283,46.0,7,10.0
+Threshold,Threshold,284,256.0,7,10.0
+Threshold,Threshold,285,257.0,7,10.0
+Threshold,Threshold,286,264.0,7,10.0
+Threshold,Threshold,287,266.0,7,10.0
+Threshold,Threshold,288,259.0,7,10.0
+Threshold,Threshold,289,277.0,7,10.0
+Threshold,Threshold,290,265.0,7,10.0
+Threshold,Threshold,291,287.0,7,10.0
+Threshold,Threshold,292,84.0,7,10.0
+Threshold,Threshold,293,86.0,7,10.0
+Threshold,Threshold,294,72.0,7,10.0
+Threshold,Threshold,295,84.0,7,10.0
+Threshold,Threshold,296,95.0,7,10.0
+Threshold,Threshold,297,100.0,7,10.0
+Threshold,Threshold,298,103.0,7,10.0
+Threshold,Threshold,299,109.0,7,10.0
+Threshold,Threshold,300,117.0,7,10.0
+Threshold,Threshold,301,118.0,7,10.0
+Threshold,Threshold,302,135.0,7,10.0
+Threshold,Threshold,303,132.0,7,10.0
+Threshold,Threshold,304,145.0,7,10.0
+Threshold,Threshold,305,139.0,7,10.0
+Threshold,Threshold,306,153.0,7,10.0
+Threshold,Threshold,307,155.0,7,10.0
+Threshold,Threshold,308,348.0,7,10.0
+Threshold,Threshold,309,356.0,7,13.0
+Threshold,Threshold,310,364.0,8,10.0
+Threshold,Threshold,311,373.0,8,10.0
+Threshold,Threshold,312,377.0,8,10.0
+Threshold,Threshold,313,385.0,8,10.0
+Threshold,Threshold,314,382.0,8,10.0
+Threshold,Threshold,315,384.0,9,10.0
+Threshold,Threshold,316,176.0,9,10.0
+Threshold,Threshold,317,183.0,9,10.0
+Threshold,Threshold,318,198.0,9,10.0
+Threshold,Threshold,319,219.0,9,10.0
+Threshold,Threshold,320,196.0,9,10.0
+Threshold,Threshold,321,175.0,9,10.0
+Threshold,Threshold,322,209.0,9,10.0
+Threshold,Threshold,323,213.0,9,10.0
+Threshold,Threshold,324,191.0,9,10.0
+Threshold,Threshold,325,193.0,9,10.0
+Threshold,Threshold,326,402.0,9,10.0
+Threshold,Threshold,327,408.0,9,10.0
+Threshold,Threshold,328,384.0,9,10.0
+Threshold,Threshold,329,403.0,9,10.0
+Threshold,Threshold,330,391.0,9,10.0
+Threshold,Threshold,331,423.0,9,10.0
+Threshold,Threshold,332,400.0,9,10.0
+Threshold,Threshold,333,376.0,9,10.0
+Threshold,Threshold,334,195.0,9,10.0
+Threshold,Threshold,335,181.0,9,10.0
+Threshold,Threshold,336,172.0,9,10.0
+Threshold,Threshold,337,174.0,9,10.0
+Threshold,Threshold,338,159.0,9,10.0
+Threshold,Threshold,339,175.0,9,10.0
+Threshold,Threshold,340,183.0,9,10.0
+Threshold,Threshold,341,148.0,9,10.0
+Threshold,Threshold,342,143.0,9,10.0
+Threshold,Threshold,343,155.0,9,10.0
+Threshold,Threshold,344,136.0,9,10.0
+Threshold,Threshold,345,160.0,9,10.0
+Threshold,Threshold,346,145.0,9,10.0
+Threshold,Threshold,347,120.0,9,10.0
+Threshold,Threshold,348,107.0,9,10.0
+Threshold,Threshold,349,129.0,9,10.0
+Threshold,Threshold,350,113.0,9,10.0
+Threshold,Threshold,351,112.0,9,10.0
+Threshold,Threshold,352,123.0,9,10.0
+Threshold,Threshold,353,104.0,9,10.0
+Threshold,Threshold,354,105.0,9,10.0
+Threshold,Threshold,355,96.0,9,10.0
+Threshold,Threshold,356,85.0,9,10.0
+Threshold,Threshold,357,95.0,9,10.0
+Threshold,Threshold,358,87.0,9,10.0
+Threshold,Threshold,359,78.0,9,10.0
+Threshold,Threshold,360,86.0,9,10.0
+Threshold,Threshold,361,59.0,9,10.0
+Threshold,Threshold,362,66.0,9,10.0
+Threshold,Threshold,363,44.0,9,10.0
+Threshold,Threshold,364,62.0,8,10.0
+Threshold,Threshold,365,58.0,8,10.0
+Threshold,Threshold,366,61.0,8,10.0
+Threshold,Threshold,367,48.0,8,10.0
+Threshold,Threshold,368,48.0,8,10.0
+Threshold,Threshold,369,53.0,8,10.0
+Threshold,Threshold,370,246.0,8,10.0
+Threshold,Threshold,371,246.0,8,10.0
+Threshold,Threshold,372,233.0,8,10.0
+Threshold,Threshold,373,241.0,8,10.0
+Threshold,Threshold,374,248.0,8,10.0
+Threshold,Threshold,375,238.0,8,10.0
+Threshold,Threshold,376,243.0,8,10.0
+Threshold,Threshold,377,232.0,8,10.0
+Threshold,Threshold,378,36.0,8,10.0
+Threshold,Threshold,379,39.0,7,10.0
+Threshold,Threshold,380,48.0,7,10.0
+Threshold,Threshold,381,60.0,7,10.0
+Threshold,Threshold,382,49.0,7,10.0
+Threshold,Threshold,383,53.0,7,10.0
+Threshold,Threshold,384,252.0,7,10.0
+Threshold,Threshold,385,246.0,7,10.0
+Threshold,Threshold,386,249.0,7,10.0
+Threshold,Threshold,387,258.0,7,10.0
+Threshold,Threshold,388,262.0,7,10.0
+Threshold,Threshold,389,255.0,7,10.0
+Threshold,Threshold,390,257.0,7,10.0
+Threshold,Threshold,391,272.0,7,10.0
+Threshold,Threshold,392,68.0,7,10.0
+Threshold,Threshold,393,105.0,7,10.0
+Threshold,Threshold,394,87.0,7,10.0
+Threshold,Threshold,395,110.0,7,10.0
+Threshold,Threshold,396,95.0,7,10.0
+Threshold,Threshold,397,98.0,7,10.0
+Threshold,Threshold,398,110.0,7,10.0
+Threshold,Threshold,399,124.0,7,10.0
+Threshold,Threshold,400,109.0,7,10.0
+Threshold,Threshold,401,119.0,7,10.0
+Threshold,Threshold,402,112.0,7,10.0
+Threshold,Threshold,403,126.0,7,10.0
+Threshold,Threshold,404,134.0,7,10.0
+Threshold,Threshold,405,156.0,7,10.0
+Threshold,Threshold,406,131.0,7,10.0
+Threshold,Threshold,407,132.0,7,10.0
+Threshold,Threshold,408,159.0,7,10.0
+Threshold,Threshold,409,364.0,7,17.0
+Threshold,Threshold,410,379.0,7,31.5
+Threshold,Threshold,411,365.0,8,14.0
+Threshold,Threshold,412,369.0,8,10.0
+Threshold,Threshold,413,380.0,9,10.0
+Threshold,Threshold,414,374.0,9,10.0
+Threshold,Threshold,415,364.0,9,10.0
+Threshold,Threshold,416,400.0,9,10.0
+Threshold,Threshold,417,191.0,9,10.0
+Threshold,Threshold,418,187.0,9,10.0
+Threshold,Threshold,419,370.0,9,10.0
+Threshold,Threshold,420,385.0,9,10.0
+Threshold,Threshold,421,385.0,9,10.0
+Threshold,Threshold,422,395.0,9,10.0
+Threshold,Threshold,423,383.0,9,10.0
+Threshold,Threshold,424,394.0,9,10.0
+Threshold,Threshold,425,406.0,9,10.0
+Threshold,Threshold,426,436.0,9,10.0
+Threshold,Threshold,427,193.0,9,10.0
+Threshold,Threshold,428,186.0,10,10.0
+Threshold,Threshold,429,169.0,10,10.0
+Threshold,Threshold,430,195.0,10,10.0
+Threshold,Threshold,431,183.0,10,10.0
+Threshold,Threshold,432,180.0,10,10.0
+Threshold,Threshold,433,189.0,10,10.0
+Threshold,Threshold,434,188.0,10,10.0
+Threshold,Threshold,435,175.0,10,10.0
+Threshold,Threshold,436,175.0,10,10.0
+Threshold,Threshold,437,182.0,10,10.0
+Threshold,Threshold,438,175.0,10,10.0
+Threshold,Threshold,439,171.0,10,10.0
+Threshold,Threshold,440,180.0,10,10.0
+Threshold,Threshold,441,178.0,10,10.0
+Threshold,Threshold,442,142.0,10,10.0
+Threshold,Threshold,443,161.0,10,10.0
+Threshold,Threshold,444,145.0,10,10.0
+Threshold,Threshold,445,354.0,10,10.0
+Threshold,Threshold,446,339.0,10,10.0
+Threshold,Threshold,447,338.0,10,10.0
+Threshold,Threshold,448,331.0,10,10.0
+Threshold,Threshold,449,326.0,10,10.0
+Threshold,Threshold,450,307.0,10,10.0
+Threshold,Threshold,451,298.0,10,10.0
+Threshold,Threshold,452,325.0,10,10.0
+Threshold,Threshold,453,297.0,10,10.0
+Threshold,Threshold,454,303.0,10,10.0
+Threshold,Threshold,455,281.0,10,10.0
+Threshold,Threshold,456,310.0,10,10.0
+Threshold,Threshold,457,281.0,10,10.0
+Threshold,Threshold,458,297.0,10,10.0
+Threshold,Threshold,459,288.0,10,10.0
+Threshold,Threshold,460,270.0,10,10.0
+Threshold,Threshold,461,71.0,10,10.0
+Threshold,Threshold,462,65.0,10,10.0
+Threshold,Threshold,463,72.0,10,10.0
+Threshold,Threshold,464,56.0,10,10.0
+Threshold,Threshold,465,72.0,10,10.0
+Threshold,Threshold,466,36.0,10,10.0
+Threshold,Threshold,467,47.0,9,10.0
+Threshold,Threshold,468,41.0,9,10.0
+Threshold,Threshold,469,43.0,8,10.0
+Threshold,Threshold,470,36.0,8,10.0
+Threshold,Threshold,471,41.0,7,10.0
+Threshold,Threshold,472,42.0,7,10.0
+Threshold,Threshold,473,40.0,7,10.0
+Threshold,Threshold,474,40.0,7,10.0
+Threshold,Threshold,475,47.0,7,10.0
+Threshold,Threshold,476,36.0,7,10.0
+Threshold,Threshold,477,46.0,7,10.0
+Threshold,Threshold,478,54.0,7,10.0
+Threshold,Threshold,479,46.0,7,10.0
+Threshold,Threshold,480,44.0,7,10.0
+Threshold,Threshold,481,41.0,7,10.0
+Threshold,Threshold,482,52.0,7,10.0
+Threshold,Threshold,483,244.0,7,10.0
+Threshold,Threshold,484,252.0,7,10.0
+Threshold,Threshold,485,255.0,7,10.0
+Threshold,Threshold,486,259.0,7,10.0
+Threshold,Threshold,487,279.0,7,10.0
+Threshold,Threshold,488,258.0,7,10.0
+Threshold,Threshold,489,281.0,7,10.0
+Threshold,Threshold,490,265.0,7,10.0
+Threshold,Threshold,491,67.0,7,10.0
+Threshold,Threshold,492,96.0,7,10.0
+Threshold,Threshold,493,92.0,7,10.0
+Threshold,Threshold,494,79.0,7,10.0
+Threshold,Threshold,495,80.0,7,10.0
+Threshold,Threshold,496,97.0,7,10.0
+Threshold,Threshold,497,104.0,7,10.0
+Threshold,Threshold,498,115.0,7,10.0
+Threshold,Threshold,499,122.0,7,10.0
+DQN,DQN (seed 0),0,132.0,2,26.0
+DQN,DQN (seed 0),1,128.0,2,40.0
+DQN,DQN (seed 0),2,136.0,3,33.0
+DQN,DQN (seed 0),3,127.0,4,10.0
+DQN,DQN (seed 0),4,143.0,5,10.0
+DQN,DQN (seed 0),5,145.0,6,10.0
+DQN,DQN (seed 0),6,146.0,7,10.0
+DQN,DQN (seed 0),7,166.0,8,10.0
+DQN,DQN (seed 0),8,154.0,8,10.0
+DQN,DQN (seed 0),9,141.0,8,10.0
+DQN,DQN (seed 0),10,143.0,8,10.0
+DQN,DQN (seed 0),11,165.0,8,10.0
+DQN,DQN (seed 0),12,181.0,8,10.0
+DQN,DQN (seed 0),13,211.0,8,10.0
+DQN,DQN (seed 0),14,185.0,8,10.0
+DQN,DQN (seed 0),15,187.0,8,10.0
+DQN,DQN (seed 0),16,196.0,8,10.0
+DQN,DQN (seed 0),17,170.0,8,10.0
+DQN,DQN (seed 0),18,191.0,8,10.0
+DQN,DQN (seed 0),19,182.0,8,10.0
+DQN,DQN (seed 0),20,205.0,8,10.0
+DQN,DQN (seed 0),21,204.0,8,10.0
+DQN,DQN (seed 0),22,191.0,8,10.0
+DQN,DQN (seed 0),23,185.0,7,10.0
+DQN,DQN (seed 0),24,212.0,7,10.0
+DQN,DQN (seed 0),25,205.0,7,10.0
+DQN,DQN (seed 0),26,185.0,7,10.0
+DQN,DQN (seed 0),27,194.0,7,10.0
+DQN,DQN (seed 0),28,216.0,7,10.0
+DQN,DQN (seed 0),29,234.0,7,10.0
+DQN,DQN (seed 0),30,168.0,7,10.0
+DQN,DQN (seed 0),31,385.0,7,27.5
+DQN,DQN (seed 0),32,412.0,7,58.5
+DQN,DQN (seed 0),33,412.0,7,89.5
+DQN,DQN (seed 0),34,394.0,8,86.5
+DQN,DQN (seed 0),35,403.0,9,63.0
+DQN,DQN (seed 0),36,386.0,10,10.0
+DQN,DQN (seed 0),37,386.0,10,10.0
+DQN,DQN (seed 0),38,367.0,9,10.0
+DQN,DQN (seed 0),39,164.0,8,10.0
+DQN,DQN (seed 0),40,163.0,7,10.0
+DQN,DQN (seed 0),41,165.0,6,10.0
+DQN,DQN (seed 0),42,154.0,6,10.0
+DQN,DQN (seed 0),43,148.0,6,10.0
+DQN,DQN (seed 0),44,146.0,6,10.0
+DQN,DQN (seed 0),45,132.0,6,10.0
+DQN,DQN (seed 0),46,139.0,6,10.0
+DQN,DQN (seed 0),47,149.0,6,10.0
+DQN,DQN (seed 0),48,126.0,6,10.0
+DQN,DQN (seed 0),49,138.0,6,10.0
+DQN,DQN (seed 0),50,127.0,6,10.0
+DQN,DQN (seed 0),51,123.0,6,10.0
+DQN,DQN (seed 0),52,123.0,6,10.0
+DQN,DQN (seed 0),53,98.0,5,10.0
+DQN,DQN (seed 0),54,96.0,5,10.0
+DQN,DQN (seed 0),55,105.0,5,10.0
+DQN,DQN (seed 0),56,91.0,5,10.0
+DQN,DQN (seed 0),57,92.0,5,10.0
+DQN,DQN (seed 0),58,88.0,5,10.0
+DQN,DQN (seed 0),59,80.0,5,10.0
+DQN,DQN (seed 0),60,79.0,5,10.0
+DQN,DQN (seed 0),61,64.0,5,10.0
+DQN,DQN (seed 0),62,64.0,5,10.0
+DQN,DQN (seed 0),63,68.0,5,10.0
+DQN,DQN (seed 0),64,51.0,5,10.0
+DQN,DQN (seed 0),65,47.0,5,10.0
+DQN,DQN (seed 0),66,53.0,5,10.0
+DQN,DQN (seed 0),67,38.0,5,10.0
+DQN,DQN (seed 0),68,54.0,5,10.0
+DQN,DQN (seed 0),69,42.0,5,10.0
+DQN,DQN (seed 0),70,42.0,5,10.0
+DQN,DQN (seed 0),71,41.0,5,10.0
+DQN,DQN (seed 0),72,31.0,5,10.0
+DQN,DQN (seed 0),73,34.0,5,10.0
+DQN,DQN (seed 0),74,46.0,5,10.0
+DQN,DQN (seed 0),75,39.0,5,10.0
+DQN,DQN (seed 0),76,43.0,5,10.0
+DQN,DQN (seed 0),77,45.0,5,10.0
+DQN,DQN (seed 0),78,36.0,5,10.0
+DQN,DQN (seed 0),79,49.0,5,10.0
+DQN,DQN (seed 0),80,44.0,5,10.0
+DQN,DQN (seed 0),81,45.0,5,10.0
+DQN,DQN (seed 0),82,46.0,5,10.0
+DQN,DQN (seed 0),83,57.0,5,10.0
+DQN,DQN (seed 0),84,63.0,5,10.0
+DQN,DQN (seed 0),85,54.0,5,10.0
+DQN,DQN (seed 0),86,54.0,5,10.0
+DQN,DQN (seed 0),87,72.0,5,10.0
+DQN,DQN (seed 0),88,73.0,5,10.0
+DQN,DQN (seed 0),89,76.0,5,10.0
+DQN,DQN (seed 0),90,67.0,5,10.0
+DQN,DQN (seed 0),91,79.0,5,10.0
+DQN,DQN (seed 0),92,80.0,5,10.0
+DQN,DQN (seed 0),93,90.0,5,10.0
+DQN,DQN (seed 0),94,89.0,5,10.0
+DQN,DQN (seed 0),95,96.0,5,10.0
+DQN,DQN (seed 0),96,96.0,5,10.0
+DQN,DQN (seed 0),97,94.0,5,10.0
+DQN,DQN (seed 0),98,125.0,5,10.0
+DQN,DQN (seed 0),99,102.0,5,10.0
+DQN,DQN (seed 0),100,132.0,5,10.0
+DQN,DQN (seed 0),101,128.0,6,10.0
+DQN,DQN (seed 0),102,140.0,7,10.0
+DQN,DQN (seed 0),103,142.0,8,10.0
+DQN,DQN (seed 0),104,149.0,8,10.0
+DQN,DQN (seed 0),105,142.0,8,10.0
+DQN,DQN (seed 0),106,140.0,8,10.0
+DQN,DQN (seed 0),107,155.0,8,10.0
+DQN,DQN (seed 0),108,162.0,8,10.0
+DQN,DQN (seed 0),109,148.0,8,10.0
+DQN,DQN (seed 0),110,180.0,8,10.0
+DQN,DQN (seed 0),111,161.0,8,10.0
+DQN,DQN (seed 0),112,151.0,8,10.0
+DQN,DQN (seed 0),113,152.0,8,10.0
+DQN,DQN (seed 0),114,203.0,8,10.0
+DQN,DQN (seed 0),115,178.0,8,10.0
+DQN,DQN (seed 0),116,177.0,8,10.0
+DQN,DQN (seed 0),117,182.0,8,10.0
+DQN,DQN (seed 0),118,199.0,8,10.0
+DQN,DQN (seed 0),119,209.0,8,10.0
+DQN,DQN (seed 0),120,184.0,8,10.0
+DQN,DQN (seed 0),121,213.0,7,10.0
+DQN,DQN (seed 0),122,198.0,7,10.0
+DQN,DQN (seed 0),123,198.0,7,10.0
+DQN,DQN (seed 0),124,188.0,7,10.0
+DQN,DQN (seed 0),125,180.0,7,10.0
+DQN,DQN (seed 0),126,204.0,7,10.0
+DQN,DQN (seed 0),127,219.0,7,10.0
+DQN,DQN (seed 0),128,197.0,7,10.0
+DQN,DQN (seed 0),129,224.0,7,10.0
+DQN,DQN (seed 0),130,200.0,7,10.0
+DQN,DQN (seed 0),131,195.0,7,10.0
+DQN,DQN (seed 0),132,192.0,7,10.0
+DQN,DQN (seed 0),133,164.0,7,10.0
+DQN,DQN (seed 0),134,179.0,7,10.0
+DQN,DQN (seed 0),135,181.0,7,10.0
+DQN,DQN (seed 0),136,179.0,7,10.0
+DQN,DQN (seed 0),137,212.0,7,10.0
+DQN,DQN (seed 0),138,174.0,7,10.0
+DQN,DQN (seed 0),139,174.0,7,10.0
+DQN,DQN (seed 0),140,177.0,7,10.0
+DQN,DQN (seed 0),141,151.0,7,10.0
+DQN,DQN (seed 0),142,165.0,6,10.0
+DQN,DQN (seed 0),143,142.0,6,10.0
+DQN,DQN (seed 0),144,164.0,6,10.0
+DQN,DQN (seed 0),145,143.0,6,10.0
+DQN,DQN (seed 0),146,163.0,6,10.0
+DQN,DQN (seed 0),147,149.0,6,10.0
+DQN,DQN (seed 0),148,138.0,6,10.0
+DQN,DQN (seed 0),149,133.0,6,10.0
+DQN,DQN (seed 0),150,118.0,6,10.0
+DQN,DQN (seed 0),151,112.0,6,10.0
+DQN,DQN (seed 0),152,120.0,5,10.0
+DQN,DQN (seed 0),153,100.0,5,10.0
+DQN,DQN (seed 0),154,99.0,5,10.0
+DQN,DQN (seed 0),155,83.0,5,10.0
+DQN,DQN (seed 0),156,93.0,5,10.0
+DQN,DQN (seed 0),157,90.0,5,10.0
+DQN,DQN (seed 0),158,69.0,5,10.0
+DQN,DQN (seed 0),159,73.0,5,10.0
+DQN,DQN (seed 0),160,90.0,5,10.0
+DQN,DQN (seed 0),161,62.0,5,10.0
+DQN,DQN (seed 0),162,56.0,5,10.0
+DQN,DQN (seed 0),163,45.0,5,10.0
+DQN,DQN (seed 0),164,48.0,5,10.0
+DQN,DQN (seed 0),165,57.0,5,10.0
+DQN,DQN (seed 0),166,52.0,5,10.0
+DQN,DQN (seed 0),167,57.0,5,10.0
+DQN,DQN (seed 0),168,49.0,5,10.0
+DQN,DQN (seed 0),169,50.0,5,10.0
+DQN,DQN (seed 0),170,47.0,5,10.0
+DQN,DQN (seed 0),171,39.0,5,10.0
+DQN,DQN (seed 0),172,43.0,5,10.0
+DQN,DQN (seed 0),173,52.0,5,10.0
+DQN,DQN (seed 0),174,41.0,5,10.0
+DQN,DQN (seed 0),175,42.0,5,10.0
+DQN,DQN (seed 0),176,47.0,5,10.0
+DQN,DQN (seed 0),177,37.0,5,10.0
+DQN,DQN (seed 0),178,38.0,5,10.0
+DQN,DQN (seed 0),179,42.0,5,10.0
+DQN,DQN (seed 0),180,235.0,5,10.0
+DQN,DQN (seed 0),181,240.0,5,10.0
+DQN,DQN (seed 0),182,236.0,6,10.0
+DQN,DQN (seed 0),183,239.0,6,10.0
+DQN,DQN (seed 0),184,247.0,5,10.0
+DQN,DQN (seed 0),185,252.0,5,11.0
+DQN,DQN (seed 0),186,268.0,6,10.0
+DQN,DQN (seed 0),187,253.0,6,10.0
+DQN,DQN (seed 0),188,70.0,5,10.0
+DQN,DQN (seed 0),189,87.0,5,10.0
+DQN,DQN (seed 0),190,68.0,5,10.0
+DQN,DQN (seed 0),191,84.0,5,10.0
+DQN,DQN (seed 0),192,75.0,5,10.0
+DQN,DQN (seed 0),193,90.0,5,10.0
+DQN,DQN (seed 0),194,101.0,5,10.0
+DQN,DQN (seed 0),195,98.0,5,10.0
+DQN,DQN (seed 0),196,111.0,5,10.0
+DQN,DQN (seed 0),197,78.0,5,10.0
+DQN,DQN (seed 0),198,121.0,5,10.0
+DQN,DQN (seed 0),199,116.0,5,10.0
+DQN,DQN (seed 0),200,116.0,5,10.0
+DQN,DQN (seed 0),201,117.0,6,10.0
+DQN,DQN (seed 0),202,130.0,7,10.0
+DQN,DQN (seed 0),203,155.0,8,10.0
+DQN,DQN (seed 0),204,161.0,8,10.0
+DQN,DQN (seed 0),205,145.0,8,10.0
+DQN,DQN (seed 0),206,139.0,8,10.0
+DQN,DQN (seed 0),207,151.0,8,10.0
+DQN,DQN (seed 0),208,174.0,8,10.0
+DQN,DQN (seed 0),209,163.0,8,10.0
+DQN,DQN (seed 0),210,167.0,8,10.0
+DQN,DQN (seed 0),211,170.0,8,10.0
+DQN,DQN (seed 0),212,178.0,8,10.0
+DQN,DQN (seed 0),213,194.0,8,10.0
+DQN,DQN (seed 0),214,166.0,8,10.0
+DQN,DQN (seed 0),215,186.0,8,10.0
+DQN,DQN (seed 0),216,192.0,8,10.0
+DQN,DQN (seed 0),217,183.0,8,10.0
+DQN,DQN (seed 0),218,196.0,8,10.0
+DQN,DQN (seed 0),219,194.0,8,10.0
+DQN,DQN (seed 0),220,184.0,8,10.0
+DQN,DQN (seed 0),221,201.0,7,10.0
+DQN,DQN (seed 0),222,205.0,7,10.0
+DQN,DQN (seed 0),223,207.0,7,10.0
+DQN,DQN (seed 0),224,198.0,7,10.0
+DQN,DQN (seed 0),225,187.0,7,10.0
+DQN,DQN (seed 0),226,238.0,7,10.0
+DQN,DQN (seed 0),227,186.0,7,10.0
+DQN,DQN (seed 0),228,199.0,7,10.0
+DQN,DQN (seed 0),229,185.0,7,10.0
+DQN,DQN (seed 0),230,199.0,7,10.0
+DQN,DQN (seed 0),231,212.0,7,10.0
+DQN,DQN (seed 0),232,193.0,7,10.0
+DQN,DQN (seed 0),233,171.0,7,10.0
+DQN,DQN (seed 0),234,193.0,7,10.0
+DQN,DQN (seed 0),235,161.0,7,10.0
+DQN,DQN (seed 0),236,190.0,7,10.0
+DQN,DQN (seed 0),237,190.0,7,10.0
+DQN,DQN (seed 0),238,166.0,7,10.0
+DQN,DQN (seed 0),239,166.0,7,10.0
+DQN,DQN (seed 0),240,169.0,7,10.0
+DQN,DQN (seed 0),241,168.0,7,10.0
+DQN,DQN (seed 0),242,150.0,7,10.0
+DQN,DQN (seed 0),243,152.0,7,10.0
+DQN,DQN (seed 0),244,162.0,7,10.0
+DQN,DQN (seed 0),245,147.0,7,10.0
+DQN,DQN (seed 0),246,140.0,6,10.0
+DQN,DQN (seed 0),247,116.0,6,10.0
+DQN,DQN (seed 0),248,125.0,6,10.0
+DQN,DQN (seed 0),249,128.0,6,10.0
+DQN,DQN (seed 0),250,112.0,6,10.0
+DQN,DQN (seed 0),251,113.0,5,10.0
+DQN,DQN (seed 0),252,113.0,5,10.0
+DQN,DQN (seed 0),253,112.0,5,10.0
+DQN,DQN (seed 0),254,100.0,5,10.0
+DQN,DQN (seed 0),255,90.0,5,10.0
+DQN,DQN (seed 0),256,84.0,5,10.0
+DQN,DQN (seed 0),257,88.0,5,10.0
+DQN,DQN (seed 0),258,64.0,5,10.0
+DQN,DQN (seed 0),259,279.0,5,24.5
+DQN,DQN (seed 0),260,281.0,5,40.0
+DQN,DQN (seed 0),261,277.0,6,28.5
+DQN,DQN (seed 0),262,279.0,7,10.0
+DQN,DQN (seed 0),263,277.0,7,10.0
+DQN,DQN (seed 0),264,264.0,6,10.0
+DQN,DQN (seed 0),265,257.0,5,13.5
+DQN,DQN (seed 0),266,250.0,5,13.5
+DQN,DQN (seed 0),267,50.0,6,10.0
+DQN,DQN (seed 0),268,53.0,7,10.0
+DQN,DQN (seed 0),269,53.0,6,10.0
+DQN,DQN (seed 0),270,39.0,6,10.0
+DQN,DQN (seed 0),271,52.0,6,10.0
+DQN,DQN (seed 0),272,50.0,5,10.0
+DQN,DQN (seed 0),273,35.0,5,10.0
+DQN,DQN (seed 0),274,240.0,5,10.0
+DQN,DQN (seed 0),275,236.0,5,10.0
+DQN,DQN (seed 0),276,233.0,5,10.0
+DQN,DQN (seed 0),277,245.0,5,10.0
+DQN,DQN (seed 0),278,233.0,5,10.0
+DQN,DQN (seed 0),279,243.0,6,10.0
+DQN,DQN (seed 0),280,236.0,6,10.0
+DQN,DQN (seed 0),281,237.0,5,10.0
+DQN,DQN (seed 0),282,41.0,5,10.0
+DQN,DQN (seed 0),283,46.0,6,10.0
+DQN,DQN (seed 0),284,256.0,6,10.0
+DQN,DQN (seed 0),285,257.0,5,13.5
+DQN,DQN (seed 0),286,264.0,5,20.5
+DQN,DQN (seed 0),287,266.0,6,10.0
+DQN,DQN (seed 0),288,259.0,7,10.0
+DQN,DQN (seed 0),289,277.0,7,10.0
+DQN,DQN (seed 0),290,265.0,6,10.0
+DQN,DQN (seed 0),291,287.0,5,28.5
+DQN,DQN (seed 0),292,84.0,5,10.0
+DQN,DQN (seed 0),293,86.0,5,10.0
+DQN,DQN (seed 0),294,72.0,5,10.0
+DQN,DQN (seed 0),295,84.0,5,10.0
+DQN,DQN (seed 0),296,95.0,5,10.0
+DQN,DQN (seed 0),297,100.0,5,10.0
+DQN,DQN (seed 0),298,103.0,5,10.0
+DQN,DQN (seed 0),299,109.0,5,10.0
+DQN,DQN (seed 0),300,117.0,5,10.0
+DQN,DQN (seed 0),301,118.0,6,10.0
+DQN,DQN (seed 0),302,135.0,7,10.0
+DQN,DQN (seed 0),303,132.0,8,10.0
+DQN,DQN (seed 0),304,145.0,8,10.0
+DQN,DQN (seed 0),305,139.0,8,10.0
+DQN,DQN (seed 0),306,153.0,8,10.0
+DQN,DQN (seed 0),307,155.0,8,10.0
+DQN,DQN (seed 0),308,348.0,8,10.0
+DQN,DQN (seed 0),309,356.0,8,10.0
+DQN,DQN (seed 0),310,364.0,8,10.0
+DQN,DQN (seed 0),311,373.0,8,10.0
+DQN,DQN (seed 0),312,377.0,8,10.0
+DQN,DQN (seed 0),313,385.0,8,10.0
+DQN,DQN (seed 0),314,382.0,8,10.0
+DQN,DQN (seed 0),315,384.0,8,10.0
+DQN,DQN (seed 0),316,176.0,8,10.0
+DQN,DQN (seed 0),317,183.0,7,10.0
+DQN,DQN (seed 0),318,198.0,7,10.0
+DQN,DQN (seed 0),319,219.0,7,10.0
+DQN,DQN (seed 0),320,196.0,7,10.0
+DQN,DQN (seed 0),321,175.0,7,10.0
+DQN,DQN (seed 0),322,209.0,7,10.0
+DQN,DQN (seed 0),323,213.0,7,10.0
+DQN,DQN (seed 0),324,191.0,7,10.0
+DQN,DQN (seed 0),325,193.0,7,10.0
+DQN,DQN (seed 0),326,402.0,7,36.0
+DQN,DQN (seed 0),327,408.0,7,65.0
+DQN,DQN (seed 0),328,384.0,8,57.0
+DQN,DQN (seed 0),329,403.0,9,33.5
+DQN,DQN (seed 0),330,391.0,9,10.0
+DQN,DQN (seed 0),331,423.0,8,21.5
+DQN,DQN (seed 0),332,400.0,7,46.5
+DQN,DQN (seed 0),333,376.0,7,59.5
+DQN,DQN (seed 0),334,195.0,8,10.0
+DQN,DQN (seed 0),335,181.0,8,10.0
+DQN,DQN (seed 0),336,172.0,7,10.0
+DQN,DQN (seed 0),337,174.0,6,10.0
+DQN,DQN (seed 0),338,159.0,6,10.0
+DQN,DQN (seed 0),339,175.0,6,10.0
+DQN,DQN (seed 0),340,183.0,6,10.0
+DQN,DQN (seed 0),341,148.0,6,10.0
+DQN,DQN (seed 0),342,143.0,6,10.0
+DQN,DQN (seed 0),343,155.0,6,10.0
+DQN,DQN (seed 0),344,136.0,6,10.0
+DQN,DQN (seed 0),345,160.0,6,10.0
+DQN,DQN (seed 0),346,145.0,6,10.0
+DQN,DQN (seed 0),347,120.0,6,10.0
+DQN,DQN (seed 0),348,107.0,6,10.0
+DQN,DQN (seed 0),349,129.0,6,10.0
+DQN,DQN (seed 0),350,113.0,6,10.0
+DQN,DQN (seed 0),351,112.0,5,10.0
+DQN,DQN (seed 0),352,123.0,5,10.0
+DQN,DQN (seed 0),353,104.0,5,10.0
+DQN,DQN (seed 0),354,105.0,5,10.0
+DQN,DQN (seed 0),355,96.0,5,10.0
+DQN,DQN (seed 0),356,85.0,5,10.0
+DQN,DQN (seed 0),357,95.0,5,10.0
+DQN,DQN (seed 0),358,87.0,5,10.0
+DQN,DQN (seed 0),359,78.0,5,10.0
+DQN,DQN (seed 0),360,86.0,5,10.0
+DQN,DQN (seed 0),361,59.0,5,10.0
+DQN,DQN (seed 0),362,66.0,5,10.0
+DQN,DQN (seed 0),363,44.0,5,10.0
+DQN,DQN (seed 0),364,62.0,5,10.0
+DQN,DQN (seed 0),365,58.0,5,10.0
+DQN,DQN (seed 0),366,61.0,5,10.0
+DQN,DQN (seed 0),367,48.0,5,10.0
+DQN,DQN (seed 0),368,48.0,5,10.0
+DQN,DQN (seed 0),369,53.0,5,10.0
+DQN,DQN (seed 0),370,246.0,5,10.0
+DQN,DQN (seed 0),371,246.0,5,10.0
+DQN,DQN (seed 0),372,233.0,5,10.0
+DQN,DQN (seed 0),373,241.0,5,10.0
+DQN,DQN (seed 0),374,248.0,5,10.0
+DQN,DQN (seed 0),375,238.0,5,10.0
+DQN,DQN (seed 0),376,243.0,6,10.0
+DQN,DQN (seed 0),377,232.0,6,10.0
+DQN,DQN (seed 0),378,36.0,5,10.0
+DQN,DQN (seed 0),379,39.0,5,10.0
+DQN,DQN (seed 0),380,48.0,5,10.0
+DQN,DQN (seed 0),381,60.0,5,10.0
+DQN,DQN (seed 0),382,49.0,5,10.0
+DQN,DQN (seed 0),383,53.0,5,10.0
+DQN,DQN (seed 0),384,252.0,5,11.0
+DQN,DQN (seed 0),385,246.0,5,10.0
+DQN,DQN (seed 0),386,249.0,6,10.0
+DQN,DQN (seed 0),387,258.0,6,10.0
+DQN,DQN (seed 0),388,262.0,5,16.0
+DQN,DQN (seed 0),389,255.0,5,18.5
+DQN,DQN (seed 0),390,257.0,6,10.0
+DQN,DQN (seed 0),391,272.0,6,10.0
+DQN,DQN (seed 0),392,68.0,5,10.0
+DQN,DQN (seed 0),393,105.0,5,10.0
+DQN,DQN (seed 0),394,87.0,4,10.0
+DQN,DQN (seed 0),395,110.0,4,10.0
+DQN,DQN (seed 0),396,95.0,5,10.0
+DQN,DQN (seed 0),397,98.0,6,10.0
+DQN,DQN (seed 0),398,110.0,5,10.0
+DQN,DQN (seed 0),399,124.0,5,10.0
+DQN,DQN (seed 0),400,109.0,5,10.0
+DQN,DQN (seed 0),401,119.0,6,10.0
+DQN,DQN (seed 0),402,112.0,7,10.0
+DQN,DQN (seed 0),403,126.0,8,10.0
+DQN,DQN (seed 0),404,134.0,8,10.0
+DQN,DQN (seed 0),405,156.0,8,10.0
+DQN,DQN (seed 0),406,131.0,8,10.0
+DQN,DQN (seed 0),407,132.0,8,10.0
+DQN,DQN (seed 0),408,159.0,8,10.0
+DQN,DQN (seed 0),409,364.0,8,10.0
+DQN,DQN (seed 0),410,379.0,8,10.0
+DQN,DQN (seed 0),411,365.0,8,10.0
+DQN,DQN (seed 0),412,369.0,8,10.0
+DQN,DQN (seed 0),413,380.0,8,10.0
+DQN,DQN (seed 0),414,374.0,8,10.0
+DQN,DQN (seed 0),415,364.0,8,10.0
+DQN,DQN (seed 0),416,400.0,8,10.0
+DQN,DQN (seed 0),417,191.0,8,10.0
+DQN,DQN (seed 0),418,187.0,7,10.0
+DQN,DQN (seed 0),419,370.0,7,20.0
+DQN,DQN (seed 0),420,385.0,7,37.5
+DQN,DQN (seed 0),421,385.0,7,55.0
+DQN,DQN (seed 0),422,395.0,8,52.5
+DQN,DQN (seed 0),423,383.0,9,19.0
+DQN,DQN (seed 0),424,394.0,9,10.0
+DQN,DQN (seed 0),425,406.0,8,13.0
+DQN,DQN (seed 0),426,436.0,8,31.0
+DQN,DQN (seed 0),427,193.0,8,10.0
+DQN,DQN (seed 0),428,186.0,8,10.0
+DQN,DQN (seed 0),429,169.0,7,10.0
+DQN,DQN (seed 0),430,195.0,6,10.0
+DQN,DQN (seed 0),431,183.0,6,10.0
+DQN,DQN (seed 0),432,180.0,6,10.0
+DQN,DQN (seed 0),433,189.0,6,10.0
+DQN,DQN (seed 0),434,188.0,6,10.0
+DQN,DQN (seed 0),435,175.0,6,10.0
+DQN,DQN (seed 0),436,175.0,6,10.0
+DQN,DQN (seed 0),437,182.0,6,10.0
+DQN,DQN (seed 0),438,175.0,6,10.0
+DQN,DQN (seed 0),439,171.0,6,10.0
+DQN,DQN (seed 0),440,180.0,6,10.0
+DQN,DQN (seed 0),441,178.0,6,10.0
+DQN,DQN (seed 0),442,142.0,6,10.0
+DQN,DQN (seed 0),443,161.0,6,10.0
+DQN,DQN (seed 0),444,145.0,6,10.0
+DQN,DQN (seed 0),445,354.0,6,37.0
+DQN,DQN (seed 0),446,339.0,6,56.5
+DQN,DQN (seed 0),447,338.0,7,50.5
+DQN,DQN (seed 0),448,331.0,8,16.0
+DQN,DQN (seed 0),449,326.0,8,10.0
+DQN,DQN (seed 0),450,307.0,7,10.0
+DQN,DQN (seed 0),451,298.0,6,10.0
+DQN,DQN (seed 0),452,325.0,6,22.5
+DQN,DQN (seed 0),453,297.0,6,21.0
+DQN,DQN (seed 0),454,303.0,7,10.0
+DQN,DQN (seed 0),455,281.0,7,10.0
+DQN,DQN (seed 0),456,310.0,6,15.0
+DQN,DQN (seed 0),457,281.0,6,10.0
+DQN,DQN (seed 0),458,297.0,7,10.0
+DQN,DQN (seed 0),459,288.0,6,10.0
+DQN,DQN (seed 0),460,270.0,6,10.0
+DQN,DQN (seed 0),461,71.0,6,10.0
+DQN,DQN (seed 0),462,65.0,6,10.0
+DQN,DQN (seed 0),463,72.0,6,10.0
+DQN,DQN (seed 0),464,56.0,5,10.0
+DQN,DQN (seed 0),465,72.0,5,10.0
+DQN,DQN (seed 0),466,36.0,5,10.0
+DQN,DQN (seed 0),467,47.0,5,10.0
+DQN,DQN (seed 0),468,41.0,5,10.0
+DQN,DQN (seed 0),469,43.0,5,10.0
+DQN,DQN (seed 0),470,36.0,5,10.0
+DQN,DQN (seed 0),471,41.0,5,10.0
+DQN,DQN (seed 0),472,42.0,5,10.0
+DQN,DQN (seed 0),473,40.0,5,10.0
+DQN,DQN (seed 0),474,40.0,5,10.0
+DQN,DQN (seed 0),475,47.0,5,10.0
+DQN,DQN (seed 0),476,36.0,5,10.0
+DQN,DQN (seed 0),477,46.0,5,10.0
+DQN,DQN (seed 0),478,54.0,5,10.0
+DQN,DQN (seed 0),479,46.0,5,10.0
+DQN,DQN (seed 0),480,44.0,5,10.0
+DQN,DQN (seed 0),481,41.0,5,10.0
+DQN,DQN (seed 0),482,52.0,5,10.0
+DQN,DQN (seed 0),483,244.0,5,10.0
+DQN,DQN (seed 0),484,252.0,5,11.0
+DQN,DQN (seed 0),485,255.0,6,10.0
+DQN,DQN (seed 0),486,259.0,6,10.0
+DQN,DQN (seed 0),487,279.0,5,24.5
+DQN,DQN (seed 0),488,258.0,5,28.5
+DQN,DQN (seed 0),489,281.0,6,19.0
+DQN,DQN (seed 0),490,265.0,7,10.0
+DQN,DQN (seed 0),491,67.0,7,10.0
+DQN,DQN (seed 0),492,96.0,6,10.0
+DQN,DQN (seed 0),493,92.0,5,10.0
+DQN,DQN (seed 0),494,79.0,5,10.0
+DQN,DQN (seed 0),495,80.0,5,10.0
+DQN,DQN (seed 0),496,97.0,5,10.0
+DQN,DQN (seed 0),497,104.0,5,10.0
+DQN,DQN (seed 0),498,115.0,5,10.0
+DQN,DQN (seed 0),499,122.0,5,10.0
+PPO,PPO (seed 3),0,132.0,2,26.0
+PPO,PPO (seed 3),1,128.0,3,15.0
+PPO,PPO (seed 3),2,136.0,4,10.0
+PPO,PPO (seed 3),3,127.0,5,10.0
+PPO,PPO (seed 3),4,143.0,6,10.0
+PPO,PPO (seed 3),5,145.0,7,10.0
+PPO,PPO (seed 3),6,146.0,7,10.0
+PPO,PPO (seed 3),7,166.0,6,10.0
+PPO,PPO (seed 3),8,154.0,6,10.0
+PPO,PPO (seed 3),9,141.0,7,10.0
+PPO,PPO (seed 3),10,143.0,7,10.0
+PPO,PPO (seed 3),11,165.0,6,10.0
+PPO,PPO (seed 3),12,181.0,6,10.0
+PPO,PPO (seed 3),13,211.0,7,10.0
+PPO,PPO (seed 3),14,185.0,8,10.0
+PPO,PPO (seed 3),15,187.0,8,10.0
+PPO,PPO (seed 3),16,196.0,7,10.0
+PPO,PPO (seed 3),17,170.0,7,10.0
+PPO,PPO (seed 3),18,191.0,7,10.0
+PPO,PPO (seed 3),19,182.0,7,10.0
+PPO,PPO (seed 3),20,205.0,8,10.0
+PPO,PPO (seed 3),21,204.0,8,10.0
+PPO,PPO (seed 3),22,191.0,7,10.0
+PPO,PPO (seed 3),23,185.0,7,10.0
+PPO,PPO (seed 3),24,212.0,8,10.0
+PPO,PPO (seed 3),25,205.0,8,10.0
+PPO,PPO (seed 3),26,185.0,7,10.0
+PPO,PPO (seed 3),27,194.0,6,10.0
+PPO,PPO (seed 3),28,216.0,6,10.0
+PPO,PPO (seed 3),29,234.0,7,10.0
+PPO,PPO (seed 3),30,168.0,8,10.0
+PPO,PPO (seed 3),31,385.0,8,10.0
+PPO,PPO (seed 3),32,412.0,8,16.0
+PPO,PPO (seed 3),33,412.0,9,10.0
+PPO,PPO (seed 3),34,394.0,10,10.0
+PPO,PPO (seed 3),35,403.0,10,10.0
+PPO,PPO (seed 3),36,386.0,9,10.0
+PPO,PPO (seed 3),37,386.0,8,10.0
+PPO,PPO (seed 3),38,367.0,8,10.0
+PPO,PPO (seed 3),39,164.0,9,10.0
+PPO,PPO (seed 3),40,163.0,9,10.0
+PPO,PPO (seed 3),41,165.0,8,10.0
+PPO,PPO (seed 3),42,154.0,7,10.0
+PPO,PPO (seed 3),43,148.0,6,10.0
+PPO,PPO (seed 3),44,146.0,6,10.0
+PPO,PPO (seed 3),45,132.0,7,10.0
+PPO,PPO (seed 3),46,139.0,7,10.0
+PPO,PPO (seed 3),47,149.0,6,10.0
+PPO,PPO (seed 3),48,126.0,6,10.0
+PPO,PPO (seed 3),49,138.0,7,10.0
+PPO,PPO (seed 3),50,127.0,6,10.0
+PPO,PPO (seed 3),51,123.0,6,10.0
+PPO,PPO (seed 3),52,123.0,7,10.0
+PPO,PPO (seed 3),53,98.0,6,10.0
+PPO,PPO (seed 3),54,96.0,5,10.0
+PPO,PPO (seed 3),55,105.0,5,10.0
+PPO,PPO (seed 3),56,91.0,6,10.0
+PPO,PPO (seed 3),57,92.0,6,10.0
+PPO,PPO (seed 3),58,88.0,5,10.0
+PPO,PPO (seed 3),59,80.0,5,10.0
+PPO,PPO (seed 3),60,79.0,6,10.0
+PPO,PPO (seed 3),61,64.0,6,10.0
+PPO,PPO (seed 3),62,64.0,5,10.0
+PPO,PPO (seed 3),63,68.0,5,10.0
+PPO,PPO (seed 3),64,51.0,5,10.0
+PPO,PPO (seed 3),65,47.0,4,10.0
+PPO,PPO (seed 3),66,53.0,4,10.0
+PPO,PPO (seed 3),67,38.0,5,10.0
+PPO,PPO (seed 3),68,54.0,5,10.0
+PPO,PPO (seed 3),69,42.0,4,10.0
+PPO,PPO (seed 3),70,42.0,4,10.0
+PPO,PPO (seed 3),71,41.0,5,10.0
+PPO,PPO (seed 3),72,31.0,5,10.0
+PPO,PPO (seed 3),73,34.0,4,10.0
+PPO,PPO (seed 3),74,46.0,4,10.0
+PPO,PPO (seed 3),75,39.0,5,10.0
+PPO,PPO (seed 3),76,43.0,5,10.0
+PPO,PPO (seed 3),77,45.0,4,10.0
+PPO,PPO (seed 3),78,36.0,4,10.0
+PPO,PPO (seed 3),79,49.0,5,10.0
+PPO,PPO (seed 3),80,44.0,5,10.0
+PPO,PPO (seed 3),81,45.0,4,10.0
+PPO,PPO (seed 3),82,46.0,4,10.0
+PPO,PPO (seed 3),83,57.0,5,10.0
+PPO,PPO (seed 3),84,63.0,5,10.0
+PPO,PPO (seed 3),85,54.0,5,10.0
+PPO,PPO (seed 3),86,54.0,4,10.0
+PPO,PPO (seed 3),87,72.0,4,10.0
+PPO,PPO (seed 3),88,73.0,5,10.0
+PPO,PPO (seed 3),89,76.0,6,10.0
+PPO,PPO (seed 3),90,67.0,5,10.0
+PPO,PPO (seed 3),91,79.0,5,10.0
+PPO,PPO (seed 3),92,80.0,5,10.0
+PPO,PPO (seed 3),93,90.0,5,10.0
+PPO,PPO (seed 3),94,89.0,5,10.0
+PPO,PPO (seed 3),95,96.0,6,10.0
+PPO,PPO (seed 3),96,96.0,6,10.0
+PPO,PPO (seed 3),97,94.0,5,10.0
+PPO,PPO (seed 3),98,125.0,5,10.0
+PPO,PPO (seed 3),99,102.0,6,10.0
+PPO,PPO (seed 3),100,132.0,7,10.0
+PPO,PPO (seed 3),101,128.0,7,10.0
+PPO,PPO (seed 3),102,140.0,6,10.0
+PPO,PPO (seed 3),103,142.0,6,10.0
+PPO,PPO (seed 3),104,149.0,7,10.0
+PPO,PPO (seed 3),105,142.0,7,10.0
+PPO,PPO (seed 3),106,140.0,6,10.0
+PPO,PPO (seed 3),107,155.0,6,10.0
+PPO,PPO (seed 3),108,162.0,7,10.0
+PPO,PPO (seed 3),109,148.0,7,10.0
+PPO,PPO (seed 3),110,180.0,6,10.0
+PPO,PPO (seed 3),111,161.0,6,10.0
+PPO,PPO (seed 3),112,151.0,7,10.0
+PPO,PPO (seed 3),113,152.0,7,10.0
+PPO,PPO (seed 3),114,203.0,6,10.0
+PPO,PPO (seed 3),115,178.0,6,10.0
+PPO,PPO (seed 3),116,177.0,7,10.0
+PPO,PPO (seed 3),117,182.0,7,10.0
+PPO,PPO (seed 3),118,199.0,7,10.0
+PPO,PPO (seed 3),119,209.0,8,10.0
+PPO,PPO (seed 3),120,184.0,8,10.0
+PPO,PPO (seed 3),121,213.0,7,10.0
+PPO,PPO (seed 3),122,198.0,7,10.0
+PPO,PPO (seed 3),123,198.0,8,10.0
+PPO,PPO (seed 3),124,188.0,8,10.0
+PPO,PPO (seed 3),125,180.0,7,10.0
+PPO,PPO (seed 3),126,204.0,6,10.0
+PPO,PPO (seed 3),127,219.0,6,10.0
+PPO,PPO (seed 3),128,197.0,7,10.0
+PPO,PPO (seed 3),129,224.0,8,10.0
+PPO,PPO (seed 3),130,200.0,8,10.0
+PPO,PPO (seed 3),131,195.0,7,10.0
+PPO,PPO (seed 3),132,192.0,7,10.0
+PPO,PPO (seed 3),133,164.0,8,10.0
+PPO,PPO (seed 3),134,179.0,7,10.0
+PPO,PPO (seed 3),135,181.0,6,10.0
+PPO,PPO (seed 3),136,179.0,6,10.0
+PPO,PPO (seed 3),137,212.0,7,10.0
+PPO,PPO (seed 3),138,174.0,8,10.0
+PPO,PPO (seed 3),139,174.0,8,10.0
+PPO,PPO (seed 3),140,177.0,7,10.0
+PPO,PPO (seed 3),141,151.0,6,10.0
+PPO,PPO (seed 3),142,165.0,6,10.0
+PPO,PPO (seed 3),143,142.0,7,10.0
+PPO,PPO (seed 3),144,164.0,7,10.0
+PPO,PPO (seed 3),145,143.0,6,10.0
+PPO,PPO (seed 3),146,163.0,6,10.0
+PPO,PPO (seed 3),147,149.0,7,10.0
+PPO,PPO (seed 3),148,138.0,7,10.0
+PPO,PPO (seed 3),149,133.0,6,10.0
+PPO,PPO (seed 3),150,118.0,6,10.0
+PPO,PPO (seed 3),151,112.0,7,10.0
+PPO,PPO (seed 3),152,120.0,6,10.0
+PPO,PPO (seed 3),153,100.0,6,10.0
+PPO,PPO (seed 3),154,99.0,5,10.0
+PPO,PPO (seed 3),155,83.0,5,10.0
+PPO,PPO (seed 3),156,93.0,6,10.0
+PPO,PPO (seed 3),157,90.0,6,10.0
+PPO,PPO (seed 3),158,69.0,5,10.0
+PPO,PPO (seed 3),159,73.0,5,10.0
+PPO,PPO (seed 3),160,90.0,5,10.0
+PPO,PPO (seed 3),161,62.0,6,10.0
+PPO,PPO (seed 3),162,56.0,6,10.0
+PPO,PPO (seed 3),163,45.0,5,10.0
+PPO,PPO (seed 3),164,48.0,4,10.0
+PPO,PPO (seed 3),165,57.0,4,10.0
+PPO,PPO (seed 3),166,52.0,5,10.0
+PPO,PPO (seed 3),167,57.0,5,10.0
+PPO,PPO (seed 3),168,49.0,5,10.0
+PPO,PPO (seed 3),169,50.0,4,10.0
+PPO,PPO (seed 3),170,47.0,4,10.0
+PPO,PPO (seed 3),171,39.0,5,10.0
+PPO,PPO (seed 3),172,43.0,5,10.0
+PPO,PPO (seed 3),173,52.0,4,10.0
+PPO,PPO (seed 3),174,41.0,4,10.0
+PPO,PPO (seed 3),175,42.0,5,10.0
+PPO,PPO (seed 3),176,47.0,5,10.0
+PPO,PPO (seed 3),177,37.0,4,10.0
+PPO,PPO (seed 3),178,38.0,4,10.0
+PPO,PPO (seed 3),179,42.0,5,10.0
+PPO,PPO (seed 3),180,235.0,5,10.0
+PPO,PPO (seed 3),181,240.0,5,10.0
+PPO,PPO (seed 3),182,236.0,6,10.0
+PPO,PPO (seed 3),183,239.0,7,10.0
+PPO,PPO (seed 3),184,247.0,8,10.0
+PPO,PPO (seed 3),185,252.0,8,10.0
+PPO,PPO (seed 3),186,268.0,7,10.0
+PPO,PPO (seed 3),187,253.0,7,10.0
+PPO,PPO (seed 3),188,70.0,8,10.0
+PPO,PPO (seed 3),189,87.0,8,10.0
+PPO,PPO (seed 3),190,68.0,7,10.0
+PPO,PPO (seed 3),191,84.0,6,10.0
+PPO,PPO (seed 3),192,75.0,5,10.0
+PPO,PPO (seed 3),193,90.0,5,10.0
+PPO,PPO (seed 3),194,101.0,5,10.0
+PPO,PPO (seed 3),195,98.0,6,10.0
+PPO,PPO (seed 3),196,111.0,6,10.0
+PPO,PPO (seed 3),197,78.0,5,10.0
+PPO,PPO (seed 3),198,121.0,5,10.0
+PPO,PPO (seed 3),199,116.0,5,10.0
+PPO,PPO (seed 3),200,116.0,6,10.0
+PPO,PPO (seed 3),201,117.0,7,10.0
+PPO,PPO (seed 3),202,130.0,7,10.0
+PPO,PPO (seed 3),203,155.0,6,10.0
+PPO,PPO (seed 3),204,161.0,6,10.0
+PPO,PPO (seed 3),205,145.0,7,10.0
+PPO,PPO (seed 3),206,139.0,7,10.0
+PPO,PPO (seed 3),207,151.0,6,10.0
+PPO,PPO (seed 3),208,174.0,6,10.0
+PPO,PPO (seed 3),209,163.0,7,10.0
+PPO,PPO (seed 3),210,167.0,7,10.0
+PPO,PPO (seed 3),211,170.0,6,10.0
+PPO,PPO (seed 3),212,178.0,6,10.0
+PPO,PPO (seed 3),213,194.0,7,10.0
+PPO,PPO (seed 3),214,166.0,8,10.0
+PPO,PPO (seed 3),215,186.0,8,10.0
+PPO,PPO (seed 3),216,192.0,7,10.0
+PPO,PPO (seed 3),217,183.0,7,10.0
+PPO,PPO (seed 3),218,196.0,8,10.0
+PPO,PPO (seed 3),219,194.0,8,10.0
+PPO,PPO (seed 3),220,184.0,7,10.0
+PPO,PPO (seed 3),221,201.0,7,10.0
+PPO,PPO (seed 3),222,205.0,8,10.0
+PPO,PPO (seed 3),223,207.0,8,10.0
+PPO,PPO (seed 3),224,198.0,7,10.0
+PPO,PPO (seed 3),225,187.0,7,10.0
+PPO,PPO (seed 3),226,238.0,8,10.0
+PPO,PPO (seed 3),227,186.0,7,10.0
+PPO,PPO (seed 3),228,199.0,6,10.0
+PPO,PPO (seed 3),229,185.0,6,10.0
+PPO,PPO (seed 3),230,199.0,7,10.0
+PPO,PPO (seed 3),231,212.0,8,10.0
+PPO,PPO (seed 3),232,193.0,8,10.0
+PPO,PPO (seed 3),233,171.0,7,10.0
+PPO,PPO (seed 3),234,193.0,6,10.0
+PPO,PPO (seed 3),235,161.0,6,10.0
+PPO,PPO (seed 3),236,190.0,7,10.0
+PPO,PPO (seed 3),237,190.0,8,10.0
+PPO,PPO (seed 3),238,166.0,7,10.0
+PPO,PPO (seed 3),239,166.0,6,10.0
+PPO,PPO (seed 3),240,169.0,6,10.0
+PPO,PPO (seed 3),241,168.0,7,10.0
+PPO,PPO (seed 3),242,150.0,7,10.0
+PPO,PPO (seed 3),243,152.0,6,10.0
+PPO,PPO (seed 3),244,162.0,6,10.0
+PPO,PPO (seed 3),245,147.0,7,10.0
+PPO,PPO (seed 3),246,140.0,7,10.0
+PPO,PPO (seed 3),247,116.0,6,10.0
+PPO,PPO (seed 3),248,125.0,5,10.0
+PPO,PPO (seed 3),249,128.0,5,10.0
+PPO,PPO (seed 3),250,112.0,6,10.0
+PPO,PPO (seed 3),251,113.0,6,10.0
+PPO,PPO (seed 3),252,113.0,5,10.0
+PPO,PPO (seed 3),253,112.0,5,10.0
+PPO,PPO (seed 3),254,100.0,6,10.0
+PPO,PPO (seed 3),255,90.0,6,10.0
+PPO,PPO (seed 3),256,84.0,5,10.0
+PPO,PPO (seed 3),257,88.0,5,10.0
+PPO,PPO (seed 3),258,64.0,6,10.0
+PPO,PPO (seed 3),259,279.0,6,10.0
+PPO,PPO (seed 3),260,281.0,6,10.0
+PPO,PPO (seed 3),261,277.0,7,10.0
+PPO,PPO (seed 3),262,279.0,8,10.0
+PPO,PPO (seed 3),263,277.0,8,10.0
+PPO,PPO (seed 3),264,264.0,7,10.0
+PPO,PPO (seed 3),265,257.0,7,10.0
+PPO,PPO (seed 3),266,250.0,8,10.0
+PPO,PPO (seed 3),267,50.0,8,10.0
+PPO,PPO (seed 3),268,53.0,7,10.0
+PPO,PPO (seed 3),269,53.0,6,10.0
+PPO,PPO (seed 3),270,39.0,5,10.0
+PPO,PPO (seed 3),271,52.0,4,10.0
+PPO,PPO (seed 3),272,50.0,4,10.0
+PPO,PPO (seed 3),273,35.0,5,10.0
+PPO,PPO (seed 3),274,240.0,5,10.0
+PPO,PPO (seed 3),275,236.0,5,10.0
+PPO,PPO (seed 3),276,233.0,6,10.0
+PPO,PPO (seed 3),277,245.0,7,10.0
+PPO,PPO (seed 3),278,233.0,8,10.0
+PPO,PPO (seed 3),279,243.0,8,10.0
+PPO,PPO (seed 3),280,236.0,7,10.0
+PPO,PPO (seed 3),281,237.0,7,10.0
+PPO,PPO (seed 3),282,41.0,8,10.0
+PPO,PPO (seed 3),283,46.0,8,10.0
+PPO,PPO (seed 3),284,256.0,7,10.0
+PPO,PPO (seed 3),285,257.0,7,10.0
+PPO,PPO (seed 3),286,264.0,8,10.0
+PPO,PPO (seed 3),287,266.0,8,10.0
+PPO,PPO (seed 3),288,259.0,7,10.0
+PPO,PPO (seed 3),289,277.0,7,10.0
+PPO,PPO (seed 3),290,265.0,8,10.0
+PPO,PPO (seed 3),291,287.0,8,10.0
+PPO,PPO (seed 3),292,84.0,7,10.0
+PPO,PPO (seed 3),293,86.0,6,10.0
+PPO,PPO (seed 3),294,72.0,5,10.0
+PPO,PPO (seed 3),295,84.0,4,10.0
+PPO,PPO (seed 3),296,95.0,4,10.0
+PPO,PPO (seed 3),297,100.0,5,10.0
+PPO,PPO (seed 3),298,103.0,6,10.0
+PPO,PPO (seed 3),299,109.0,6,10.0
+PPO,PPO (seed 3),300,117.0,6,10.0
+PPO,PPO (seed 3),301,118.0,7,10.0
+PPO,PPO (seed 3),302,135.0,7,10.0
+PPO,PPO (seed 3),303,132.0,6,10.0
+PPO,PPO (seed 3),304,145.0,6,10.0
+PPO,PPO (seed 3),305,139.0,7,10.0
+PPO,PPO (seed 3),306,153.0,7,10.0
+PPO,PPO (seed 3),307,155.0,6,10.0
+PPO,PPO (seed 3),308,348.0,6,34.0
+PPO,PPO (seed 3),309,356.0,7,37.0
+PPO,PPO (seed 3),310,364.0,8,19.0
+PPO,PPO (seed 3),311,373.0,9,10.0
+PPO,PPO (seed 3),312,377.0,10,10.0
+PPO,PPO (seed 3),313,385.0,10,10.0
+PPO,PPO (seed 3),314,382.0,9,10.0
+PPO,PPO (seed 3),315,384.0,9,10.0
+PPO,PPO (seed 3),316,176.0,10,10.0
+PPO,PPO (seed 3),317,183.0,10,10.0
+PPO,PPO (seed 3),318,198.0,9,10.0
+PPO,PPO (seed 3),319,219.0,8,10.0
+PPO,PPO (seed 3),320,196.0,7,10.0
+PPO,PPO (seed 3),321,175.0,7,10.0
+PPO,PPO (seed 3),322,209.0,7,10.0
+PPO,PPO (seed 3),323,213.0,7,10.0
+PPO,PPO (seed 3),324,191.0,8,10.0
+PPO,PPO (seed 3),325,193.0,8,10.0
+PPO,PPO (seed 3),326,402.0,7,36.0
+PPO,PPO (seed 3),327,408.0,7,65.0
+PPO,PPO (seed 3),328,384.0,8,57.0
+PPO,PPO (seed 3),329,403.0,9,33.5
+PPO,PPO (seed 3),330,391.0,10,10.0
+PPO,PPO (seed 3),331,423.0,10,10.0
+PPO,PPO (seed 3),332,400.0,9,10.0
+PPO,PPO (seed 3),333,376.0,9,10.0
+PPO,PPO (seed 3),334,195.0,9,10.0
+PPO,PPO (seed 3),335,181.0,8,10.0
+PPO,PPO (seed 3),336,172.0,7,10.0
+PPO,PPO (seed 3),337,174.0,6,10.0
+PPO,PPO (seed 3),338,159.0,6,10.0
+PPO,PPO (seed 3),339,175.0,7,10.0
+PPO,PPO (seed 3),340,183.0,7,10.0
+PPO,PPO (seed 3),341,148.0,6,10.0
+PPO,PPO (seed 3),342,143.0,6,10.0
+PPO,PPO (seed 3),343,155.0,7,10.0
+PPO,PPO (seed 3),344,136.0,7,10.0
+PPO,PPO (seed 3),345,160.0,6,10.0
+PPO,PPO (seed 3),346,145.0,6,10.0
+PPO,PPO (seed 3),347,120.0,7,10.0
+PPO,PPO (seed 3),348,107.0,7,10.0
+PPO,PPO (seed 3),349,129.0,6,10.0
+PPO,PPO (seed 3),350,113.0,6,10.0
+PPO,PPO (seed 3),351,112.0,6,10.0
+PPO,PPO (seed 3),352,123.0,5,10.0
+PPO,PPO (seed 3),353,104.0,5,10.0
+PPO,PPO (seed 3),354,105.0,6,10.0
+PPO,PPO (seed 3),355,96.0,6,10.0
+PPO,PPO (seed 3),356,85.0,5,10.0
+PPO,PPO (seed 3),357,95.0,5,10.0
+PPO,PPO (seed 3),358,87.0,6,10.0
+PPO,PPO (seed 3),359,78.0,6,10.0
+PPO,PPO (seed 3),360,86.0,5,10.0
+PPO,PPO (seed 3),361,59.0,5,10.0
+PPO,PPO (seed 3),362,66.0,6,10.0
+PPO,PPO (seed 3),363,44.0,5,10.0
+PPO,PPO (seed 3),364,62.0,4,10.0
+PPO,PPO (seed 3),365,58.0,4,10.0
+PPO,PPO (seed 3),366,61.0,5,10.0
+PPO,PPO (seed 3),367,48.0,6,10.0
+PPO,PPO (seed 3),368,48.0,5,10.0
+PPO,PPO (seed 3),369,53.0,4,10.0
+PPO,PPO (seed 3),370,246.0,4,33.0
+PPO,PPO (seed 3),371,246.0,5,31.0
+PPO,PPO (seed 3),372,233.0,6,10.0
+PPO,PPO (seed 3),373,241.0,7,10.0
+PPO,PPO (seed 3),374,248.0,8,10.0
+PPO,PPO (seed 3),375,238.0,8,10.0
+PPO,PPO (seed 3),376,243.0,7,10.0
+PPO,PPO (seed 3),377,232.0,7,10.0
+PPO,PPO (seed 3),378,36.0,8,10.0
+PPO,PPO (seed 3),379,39.0,8,10.0
+PPO,PPO (seed 3),380,48.0,7,10.0
+PPO,PPO (seed 3),381,60.0,6,10.0
+PPO,PPO (seed 3),382,49.0,5,10.0
+PPO,PPO (seed 3),383,53.0,4,10.0
+PPO,PPO (seed 3),384,252.0,4,36.0
+PPO,PPO (seed 3),385,246.0,5,34.0
+PPO,PPO (seed 3),386,249.0,6,10.0
+PPO,PPO (seed 3),387,258.0,7,10.0
+PPO,PPO (seed 3),388,262.0,8,10.0
+PPO,PPO (seed 3),389,255.0,8,10.0
+PPO,PPO (seed 3),390,257.0,7,10.0
+PPO,PPO (seed 3),391,272.0,7,10.0
+PPO,PPO (seed 3),392,68.0,8,10.0
+PPO,PPO (seed 3),393,105.0,8,10.0
+PPO,PPO (seed 3),394,87.0,7,10.0
+PPO,PPO (seed 3),395,110.0,6,10.0
+PPO,PPO (seed 3),396,95.0,5,10.0
+PPO,PPO (seed 3),397,98.0,5,10.0
+PPO,PPO (seed 3),398,110.0,6,10.0
+PPO,PPO (seed 3),399,124.0,6,10.0
+PPO,PPO (seed 3),400,109.0,6,10.0
+PPO,PPO (seed 3),401,119.0,7,10.0
+PPO,PPO (seed 3),402,112.0,7,10.0
+PPO,PPO (seed 3),403,126.0,6,10.0
+PPO,PPO (seed 3),404,134.0,6,10.0
+PPO,PPO (seed 3),405,156.0,7,10.0
+PPO,PPO (seed 3),406,131.0,7,10.0
+PPO,PPO (seed 3),407,132.0,6,10.0
+PPO,PPO (seed 3),408,159.0,6,10.0
+PPO,PPO (seed 3),409,364.0,7,17.0
+PPO,PPO (seed 3),410,379.0,8,10.0
+PPO,PPO (seed 3),411,365.0,9,10.0
+PPO,PPO (seed 3),412,369.0,10,10.0
+PPO,PPO (seed 3),413,380.0,10,10.0
+PPO,PPO (seed 3),414,374.0,9,10.0
+PPO,PPO (seed 3),415,364.0,8,10.0
+PPO,PPO (seed 3),416,400.0,8,10.0
+PPO,PPO (seed 3),417,191.0,9,10.0
+PPO,PPO (seed 3),418,187.0,9,10.0
+PPO,PPO (seed 3),419,370.0,8,10.0
+PPO,PPO (seed 3),420,385.0,8,10.0
+PPO,PPO (seed 3),421,385.0,9,10.0
+PPO,PPO (seed 3),422,395.0,10,10.0
+PPO,PPO (seed 3),423,383.0,10,10.0
+PPO,PPO (seed 3),424,394.0,9,10.0
+PPO,PPO (seed 3),425,406.0,9,10.0
+PPO,PPO (seed 3),426,436.0,10,10.0
+PPO,PPO (seed 3),427,193.0,10,10.0
+PPO,PPO (seed 3),428,186.0,9,10.0
+PPO,PPO (seed 3),429,169.0,8,10.0
+PPO,PPO (seed 3),430,195.0,7,10.0
+PPO,PPO (seed 3),431,183.0,7,10.0
+PPO,PPO (seed 3),432,180.0,6,10.0
+PPO,PPO (seed 3),433,189.0,6,10.0
+PPO,PPO (seed 3),434,188.0,7,10.0
+PPO,PPO (seed 3),435,175.0,8,10.0
+PPO,PPO (seed 3),436,175.0,7,10.0
+PPO,PPO (seed 3),437,182.0,6,10.0
+PPO,PPO (seed 3),438,175.0,6,10.0
+PPO,PPO (seed 3),439,171.0,7,10.0
+PPO,PPO (seed 3),440,180.0,7,10.0
+PPO,PPO (seed 3),441,178.0,6,10.0
+PPO,PPO (seed 3),442,142.0,6,10.0
+PPO,PPO (seed 3),443,161.0,7,10.0
+PPO,PPO (seed 3),444,145.0,7,10.0
+PPO,PPO (seed 3),445,354.0,6,37.0
+PPO,PPO (seed 3),446,339.0,6,56.5
+PPO,PPO (seed 3),447,338.0,7,50.5
+PPO,PPO (seed 3),448,331.0,8,16.0
+PPO,PPO (seed 3),449,326.0,9,10.0
+PPO,PPO (seed 3),450,307.0,9,10.0
+PPO,PPO (seed 3),451,298.0,8,10.0
+PPO,PPO (seed 3),452,325.0,8,10.0
+PPO,PPO (seed 3),453,297.0,8,10.0
+PPO,PPO (seed 3),454,303.0,9,10.0
+PPO,PPO (seed 3),455,281.0,8,10.0
+PPO,PPO (seed 3),456,310.0,7,10.0
+PPO,PPO (seed 3),457,281.0,7,10.0
+PPO,PPO (seed 3),458,297.0,8,10.0
+PPO,PPO (seed 3),459,288.0,9,10.0
+PPO,PPO (seed 3),460,270.0,8,10.0
+PPO,PPO (seed 3),461,71.0,7,10.0
+PPO,PPO (seed 3),462,65.0,6,10.0
+PPO,PPO (seed 3),463,72.0,5,10.0
+PPO,PPO (seed 3),464,56.0,5,10.0
+PPO,PPO (seed 3),465,72.0,4,10.0
+PPO,PPO (seed 3),466,36.0,4,10.0
+PPO,PPO (seed 3),467,47.0,5,10.0
+PPO,PPO (seed 3),468,41.0,5,10.0
+PPO,PPO (seed 3),469,43.0,4,10.0
+PPO,PPO (seed 3),470,36.0,4,10.0
+PPO,PPO (seed 3),471,41.0,5,10.0
+PPO,PPO (seed 3),472,42.0,5,10.0
+PPO,PPO (seed 3),473,40.0,4,10.0
+PPO,PPO (seed 3),474,40.0,4,10.0
+PPO,PPO (seed 3),475,47.0,5,10.0
+PPO,PPO (seed 3),476,36.0,5,10.0
+PPO,PPO (seed 3),477,46.0,4,10.0
+PPO,PPO (seed 3),478,54.0,4,10.0
+PPO,PPO (seed 3),479,46.0,5,10.0
+PPO,PPO (seed 3),480,44.0,5,10.0
+PPO,PPO (seed 3),481,41.0,4,10.0
+PPO,PPO (seed 3),482,52.0,4,10.0
+PPO,PPO (seed 3),483,244.0,5,10.0
+PPO,PPO (seed 3),484,252.0,6,10.0
+PPO,PPO (seed 3),485,255.0,7,10.0
+PPO,PPO (seed 3),486,259.0,8,10.0
+PPO,PPO (seed 3),487,279.0,8,10.0
+PPO,PPO (seed 3),488,258.0,7,10.0
+PPO,PPO (seed 3),489,281.0,7,10.0
+PPO,PPO (seed 3),490,265.0,8,10.0
+PPO,PPO (seed 3),491,67.0,8,10.0
+PPO,PPO (seed 3),492,96.0,7,10.0
+PPO,PPO (seed 3),493,92.0,6,10.0
+PPO,PPO (seed 3),494,79.0,5,10.0
+PPO,PPO (seed 3),495,80.0,5,10.0
+PPO,PPO (seed 3),496,97.0,5,10.0
+PPO,PPO (seed 3),497,104.0,5,10.0
+PPO,PPO (seed 3),498,115.0,6,10.0
+PPO,PPO (seed 3),499,122.0,6,10.0

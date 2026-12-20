@@ -1,0 +1,95 @@
+{
+  "name": "static",
+  "mode": "unseen",
+  "reward": "stable",
+  "params": {
+    "n_vms": 11
+  },
+  "stage1": {
+    "params": {
+      "n_vms": 11
+    },
+    "reward_mean": -3004.8525,
+    "reward_std": 0.27691379525044424,
+    "reward_excl_scale_mean": -3000.8525,
+    "reward_excl_scale_std": 0.27691379525044424,
+    "sla_mean": 0.0,
+    "sla_std": 0.0,
+    "cost_mean": 11.001999999999999,
+    "latency_mean": 10.014100000000001,
+    "n_seeds": 10
+  },
+  "stage2": {
+    "reward_mean": -3004.91,
+    "reward_std": 0.40298883359219884,
+    "reward_excl_scale_mean": -3000.91,
+    "reward_excl_scale_std": 0.40298883359219884,
+    "sla_mean": 0.0,
+    "sla_std": 0.0,
+    "cost_mean": 11.002000000000002,
+    "latency_mean": 10.0164,
+    "n_seeds": 20
+  },
+  "search_ranges": {
+    "n_vms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "on_range_edge": false,
+  "edge_params": [],
+  "n_candidates": 20,
+  "top_k": 10,
+  "stage1_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "stage2_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ]
+}

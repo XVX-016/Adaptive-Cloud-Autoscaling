@@ -1,0 +1,132 @@
+{
+  "name": "target_tracking",
+  "mode": "unseen",
+  "reward": "stable",
+  "params": {
+    "target_util": 0.95,
+    "scale_out_cooldown": 0,
+    "scale_in_consecutive": 30
+  },
+  "stage1": {
+    "params": {
+      "target_util": 0.95,
+      "scale_out_cooldown": 0,
+      "scale_in_consecutive": 30
+    },
+    "reward_mean": -3866.85,
+    "reward_std": 366.1096406815861,
+    "reward_excl_scale_mean": -3806.65,
+    "reward_excl_scale_std": 367.1939664536988,
+    "sla_mean": 2.54,
+    "sla_std": 1.02,
+    "cost_mean": 10.724,
+    "latency_mean": 19.625999999999998,
+    "n_seeds": 10
+  },
+  "stage2": {
+    "reward_mean": -4062.8475000000008,
+    "reward_std": 470.74160606563134,
+    "reward_excl_scale_mean": -4001.5475000000006,
+    "reward_excl_scale_std": 468.5055209720053,
+    "sla_mean": 3.03,
+    "sla_std": 1.2621806526801145,
+    "cost_mean": 10.868199999999998,
+    "latency_mean": 21.079900000000002,
+    "n_seeds": 20
+  },
+  "search_ranges": {
+    "target_util": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "scale_out_cooldown": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "scale_in_consecutive": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+    ]
+  },
+  "on_range_edge": true,
+  "edge_params": [
+    "target_util",
+    "scale_out_cooldown",
+    "scale_in_consecutive"
+  ],
+  "n_candidates": 287,
+  "top_k": 10,
+  "stage1_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "stage2_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ]
+}

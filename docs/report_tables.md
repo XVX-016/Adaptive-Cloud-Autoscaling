@@ -1,0 +1,258 @@
+# Report Tables (Generated from `results/logs/` and Replay Export)
+
+## Table 1: Baselines vs RL (Default Reward)
+
+### Train Mode
+
+| Policy | Variant | Model Seeds | Total Reward | Avg Cost | Avg Latency (ms) | SLA Violation (%) | Scaling Actions | Safe |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Threshold | defaults | 5 | -6324.89 +/- 948.00 | 5.76 +/- 0.31 | 50.96 +/- 11.98 | 14.44 +/- 2.80 | 76.60 +/- 2.94 | False |
+| Threshold | tuned | 5 | -2910.14 +/- 228.65 | 7.28 +/- 0.28 | 16.00 +/- 2.03 | 2.76 +/- 0.64 | 29.00 +/- 3.58 | True |
+| HPA-style | defaults | 5 | -3372.26 +/- 533.56 | 6.41 +/- 0.44 | 20.34 +/- 3.14 | 5.04 +/- 1.60 | 150.80 +/- 23.03 | False |
+| HPA-style | tuned: train | 5 | -2502.54 +/- 173.86 | 8.37 +/- 0.28 | 11.59 +/- 1.06 | 0.48 +/- 0.48 | 36.80 +/- 6.14 | True |
+| Target-tracking | defaults | 5 | -3061.71 +/- 145.09 | 7.38 +/- 0.53 | 17.10 +/- 1.39 | 3.16 +/- 0.93 | 107.40 +/- 4.03 | True |
+| Target-tracking | tuned: train | 5 | -2714.02 +/- 245.08 | 8.69 +/- 0.67 | 12.44 +/- 1.43 | 0.92 +/- 0.84 | 117.40 +/- 2.58 | True |
+| Step-scaling | defaults | 5 | -3365.45 +/- 350.64 | 7.58 +/- 0.49 | 18.03 +/- 1.71 | 4.08 +/- 0.89 | 127.60 +/- 4.13 | True |
+| Step-scaling | tuned: train | 5 | -3038.82 +/- 370.87 | 7.08 +/- 0.36 | 17.56 +/- 2.06 | 3.32 +/- 1.02 | 178.60 +/- 15.63 | True |
+| Scheduled | defaults | 5 | -3622.31 +/- 0.50 | 13.49 +/- 0.00 | 10.03 +/- 0.02 | 0.00 +/- 0.00 | 92.00 +/- 0.00 | True |
+| Scheduled | tuned: train | 5 | -2563.31 +/- 0.50 | 9.25 +/- 0.00 | 10.03 +/- 0.02 | 0.00 +/- 0.00 | 58.00 +/- 0.00 | True |
+| Predictive | defaults | 5 | -3259.73 +/- 137.88 | 12.04 +/- 0.55 | 10.03 +/- 0.02 | 0.00 +/- 0.00 | 293.00 +/- 20.86 | True |
+| Predictive | tuned: train | 5 | -2007.09 +/- 61.84 | 6.94 +/- 0.22 | 10.93 +/- 0.26 | 0.00 +/- 0.00 | 150.80 +/- 28.10 | True |
+| Static | defaults | 5 | -5329.74 +/- 787.43 | 6.00 +/- 0.00 | 39.57 +/- 7.39 | 11.36 +/- 2.49 | 2.00 +/- 0.00 | False |
+| Static | tuned: train | 5 | -2254.11 +/- 2.35 | 8.00 +/- 0.00 | 10.14 +/- 0.09 | 0.00 +/- 0.00 | 2.00 +/- 0.00 | True |
+| DQN | rl | 5 | -2303.39 +/- 395.49 | 6.98 +/- 1.01 | 13.73 +/- 5.64 | 0.86 +/- 1.65 | 308.84 +/- 130.88 | True |
+| PPO | rl | 5 | -2048.33 +/- 123.78 | 6.27 +/- 0.32 | 12.58 +/- 1.08 | 0.66 +/- 0.50 | 418.60 +/- 112.79 | True |
+
+### Unseen Mode
+
+| Policy | Variant | Model Seeds | Total Reward | Avg Cost | Avg Latency (ms) | SLA Violation (%) | Scaling Actions | Safe |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Threshold | defaults | 5 | -8465.67 +/- 587.27 | 7.99 +/- 0.78 | 74.68 +/- 10.53 | 18.40 +/- 1.46 | 93.00 +/- 4.00 | False |
+| Threshold | tuned | 5 | -6532.33 +/- 340.41 | 8.36 +/- 0.75 | 50.53 +/- 4.11 | 12.72 +/- 1.15 | 96.60 +/- 5.46 | False |
+| HPA-style | defaults | 5 | -6143.44 +/- 661.72 | 9.30 +/- 0.87 | 43.56 +/- 6.84 | 10.92 +/- 2.22 | 240.80 +/- 19.78 | False |
+| HPA-style | tuned: unseen | 5 | -3617.24 +/- 538.04 | 12.36 +/- 1.31 | 12.28 +/- 2.01 | 0.88 +/- 0.77 | 24.80 +/- 3.97 | True |
+| HPA-style | tuned: train | 5 | -5559.23 +/- 205.88 | 9.91 +/- 0.72 | 37.27 +/- 4.90 | 8.60 +/- 0.90 | 146.00 +/- 12.23 | False |
+| Target-tracking | defaults | 5 | -4303.35 +/- 477.32 | 10.82 +/- 1.07 | 23.58 +/- 6.61 | 4.04 +/- 1.76 | 123.00 +/- 5.18 | True |
+| Target-tracking | tuned: unseen | 5 | -3407.62 +/- 328.57 | 10.30 +/- 0.68 | 15.27 +/- 3.06 | 1.80 +/- 1.02 | 30.80 +/- 1.17 | True |
+| Target-tracking | tuned: train | 5 | -4057.60 +/- 331.84 | 12.99 +/- 1.40 | 14.36 +/- 3.61 | 1.80 +/- 1.28 | 139.80 +/- 7.93 | True |
+| Step-scaling | defaults | 5 | -4806.64 +/- 211.86 | 10.97 +/- 0.90 | 25.81 +/- 4.63 | 5.68 +/- 1.05 | 145.80 +/- 6.55 | False |
+| Step-scaling | tuned: unseen | 5 | -4810.59 +/- 362.28 | 11.26 +/- 0.93 | 26.59 +/- 7.06 | 5.32 +/- 1.49 | 100.20 +/- 4.75 | False |
+| Step-scaling | tuned: train | 5 | -5896.87 +/- 238.62 | 9.71 +/- 0.76 | 39.95 +/- 3.29 | 9.88 +/- 0.60 | 288.60 +/- 18.73 | False |
+| Scheduled | defaults | 5 | -3644.44 +/- 6.94 | 13.56 +/- 0.00 | 10.18 +/- 0.28 | 0.00 +/- 0.00 | 117.00 +/- 0.00 | True |
+| Scheduled | tuned: unseen | 5 | -2583.93 +/- 7.44 | 9.32 +/- 0.00 | 10.20 +/- 0.30 | 0.00 +/- 0.00 | 74.00 +/- 0.00 | True |
+| Scheduled | tuned: train | 5 | -4923.37 +/- 1094.52 | 9.21 +/- 0.00 | 28.07 +/- 8.89 | 7.68 +/- 3.50 | 74.00 +/- 0.00 | False |
+| Predictive | defaults | 5 | -4512.76 +/- 121.56 | 14.48 +/- 0.71 | 14.49 +/- 1.35 | 2.12 +/- 0.71 | 310.80 +/- 14.40 | True |
+| Predictive | tuned: unseen | 5 | -3589.64 +/- 461.03 | 9.92 +/- 0.87 | 16.76 +/- 2.19 | 2.76 +/- 1.02 | 268.80 +/- 14.69 | True |
+| Predictive | tuned: train | 5 | -4225.95 +/- 559.92 | 8.84 +/- 0.62 | 22.21 +/- 2.42 | 5.84 +/- 1.69 | 284.00 +/- 26.96 | False |
+| Static | defaults | 5 | -13751.52 +/- 3196.55 | 6.00 +/- 0.00 | 138.44 +/- 36.21 | 35.16 +/- 9.19 | 2.00 +/- 0.00 | False |
+| Static | tuned: unseen | 5 | -3000.69 +/- 0.28 | 11.00 +/- 0.00 | 10.01 +/- 0.01 | 0.00 +/- 0.00 | 2.00 +/- 0.00 | True |
+| Static | tuned: train | 5 | -7989.12 +/- 2000.39 | 8.00 +/- 0.00 | 63.94 +/- 21.03 | 17.56 +/- 5.96 | 2.00 +/- 0.00 | False |
+| DQN | rl | 5 | -4794.32 +/- 1875.87 | 7.64 +/- 0.82 | 32.33 +/- 17.88 | 8.30 +/- 6.51 | 347.04 +/- 65.49 | False |
+| PPO | rl | 5 | -5202.40 +/- 936.24 | 7.14 +/- 0.21 | 33.68 +/- 6.92 | 10.30 +/- 3.21 | 434.92 +/- 81.48 | False |
+
+*Source: `results/logs/baseline_comparison.csv`*
+
+## Table 2: Safety Ablation
+
+### Train Mode
+
+| Policy | Model Seeds | Seeds < 5% SLA | Total Reward | Avg Cost | Avg Latency (ms) | SLA Violation (%) | Scaling Actions | Safe |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Threshold | 5 | 5/5 | -2910.14 +/- 228.65 | 7.28 +/- 0.28 | 16.00 +/- 2.03 | 2.76 +/- 0.64 | 29.00 +/- 3.58 | True |
+| DQN | 5 | 5/5 | -2303.39 +/- 395.49 | 6.98 +/- 1.01 | 13.73 +/- 5.64 | 0.86 +/- 1.65 | 308.84 +/- 130.88 | True |
+| PPO | 5 | 5/5 | -2048.33 +/- 123.78 | 6.27 +/- 0.32 | 12.58 +/- 1.08 | 0.66 +/- 0.50 | 418.60 +/- 112.79 | True |
+| DQN (no safety) | 5 | 4/5 | -2528.46 +/- 585.56 | 6.26 +/- 0.73 | 15.88 +/- 5.79 | 2.26 +/- 2.48 | 355.60 +/- 117.92 | True |
+| PPO (no safety) | 5 | 2/5 | -3377.32 +/- 689.76 | 5.04 +/- 0.36 | 23.32 +/- 4.89 | 6.14 +/- 2.63 | 429.36 +/- 97.48 | False |
+
+### Unseen Mode
+
+| Policy | Model Seeds | Seeds < 5% SLA | Total Reward | Avg Cost | Avg Latency (ms) | SLA Violation (%) | Scaling Actions | Safe |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Threshold | 5 | 0/5 | -6532.33 +/- 340.41 | 8.36 +/- 0.75 | 50.53 +/- 4.11 | 12.72 +/- 1.15 | 96.60 +/- 5.46 | False |
+| DQN | 5 | 2/5 | -4794.32 +/- 1875.87 | 7.64 +/- 0.82 | 32.33 +/- 17.88 | 8.30 +/- 6.51 | 347.04 +/- 65.49 | False |
+| PPO | 5 | 0/5 | -5202.40 +/- 936.24 | 7.14 +/- 0.21 | 33.68 +/- 6.92 | 10.30 +/- 3.21 | 434.92 +/- 81.48 | False |
+| DQN (no safety) | 5 | 0/5 | -7016.22 +/- 3523.21 | 6.88 +/- 0.75 | 51.86 +/- 31.65 | 16.00 +/- 11.68 | 354.20 +/- 79.23 | False |
+| PPO (no safety) | 5 | 0/5 | -8379.52 +/- 1347.53 | 6.26 +/- 0.24 | 63.09 +/- 14.28 | 20.95 +/- 4.21 | 443.52 +/- 68.38 | False |
+
+*Sources: `results/logs/final_results.csv`, `results/logs/final_results_per_seed.csv`*
+
+## Table 3: Stable Agents (w_scale = 2.0)
+
+### Train Mode
+
+| Policy | Model Seeds | Total Reward | Reward (excl. scale) | Avg Cost | Avg Latency (ms) | SLA Violation (%) | Scale Flips | Safe |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DQN_stable | 5 | -2903.69 +/- 783.19 | -2581.21 +/- 724.11 | 7.33 +/- 1.86 | 13.99 +/- 6.48 | 1.60 +/- 3.20 | 63.56 +/- 74.12 | True |
+| PPO_stable | 5 | -2207.81 +/- 90.91 | -2128.93 +/- 86.18 | 7.04 +/- 0.65 | 11.51 +/- 1.00 | 0.33 +/- 0.40 | 12.76 +/- 6.42 | True |
+### Unseen Mode
+
+| Policy | Model Seeds | Total Reward | Reward (excl. scale) | Avg Cost | Avg Latency (ms) | SLA Violation (%) | Scale Flips | Safe |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DQN_stable | 5 | -5902.07 +/- 2338.41 | -5456.95 +/- 2407.17 | 8.06 +/- 1.69 | 38.07 +/- 24.69 | 9.96 +/- 8.60 | 69.00 +/- 67.03 | False |
+| PPO_stable | 5 | -5487.28 +/- 1519.95 | -5285.36 +/- 1526.98 | 7.65 +/- 0.52 | 33.22 +/- 12.02 | 10.17 +/- 5.37 | 22.72 +/- 6.92 | False |
+
+
+*Source: `results/logs/final_results.md`*
+
+## Table 4: Robustness & Domain Randomization
+
+### train
+
+| Policy | Source | Model Seeds | Reward (excl. scale) | Avg Cost | SLA Violation (%) | Scaling Actions | Seeds < 5% SLA |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PPO_stable | existing_stable | 5 | -2128.93 +/- 86.18 | 7.04 +/- 0.65 | 0.33 +/- 0.40 | 39.44 +/- 19.73 | 5/5 |
+| PPO_fixed300k | fixed300k | 5 | -1965.85 +/- 76.49 | 6.46 +/- 0.19 | 0.21 +/- 0.24 | 53.88 +/- 16.52 | 5/5 |
+| PPO_rand_base | robust | 5 | -2167.57 +/- 32.89 | 7.64 +/- 0.13 | 0.00 +/- 0.00 | 19.88 +/- 9.12 | 5/5 |
+| PPO_rand_no_time | robust | 5 | -2300.24 +/- 68.77 | 8.19 +/- 0.28 | 0.00 +/- 0.00 | 8.64 +/- 1.87 | 5/5 |
+| PPO_rand_plus | robust | 5 | -2220.24 +/- 67.32 | 7.87 +/- 0.27 | 0.00 +/- 0.00 | 19.08 +/- 3.58 | 5/5 |
+
+### unseen
+
+| Policy | Source | Model Seeds | Reward (excl. scale) | Avg Cost | SLA Violation (%) | Scaling Actions | Seeds < 5% SLA |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PPO_stable | existing_stable | 5 | -5285.36 +/- 1526.98 | 7.65 +/- 0.52 | 10.17 +/- 5.37 | 100.96 +/- 34.04 | 1/5 |
+| PPO_fixed300k | fixed300k | 5 | -6128.92 +/- 1474.16 | 7.10 +/- 0.18 | 13.27 +/- 4.70 | 142.52 +/- 42.90 | 0/5 |
+| PPO_rand_base | robust | 5 | -3469.84 +/- 467.37 | 8.07 +/- 0.15 | 3.81 +/- 1.65 | 88.92 +/- 19.02 | 3/5 |
+| PPO_rand_no_time | robust | 5 | -3032.08 +/- 230.27 | 8.75 +/- 0.36 | 1.82 +/- 1.06 | 63.16 +/- 17.97 | 5/5 |
+| PPO_rand_plus | robust | 5 | -3113.62 +/- 164.24 | 8.23 +/- 0.25 | 2.49 +/- 0.69 | 71.52 +/- 14.13 | 5/5 |
+| Threshold | tuned_train | 5 | -6532.33 +/- 340.41 | 8.36 +/- 0.75 | 12.72 +/- 1.15 | 96.60 +/- 5.46 | 0/5 |
+| Threshold | tuned_randomized | 5 | -5468.97 +/- 296.53 | 10.56 +/- 1.22 | 8.00 +/- 1.02 | 110.20 +/- 5.98 | 0/5 |
+| HPA-style | tuned_train | 5 | -5559.23 +/- 205.88 | 9.91 +/- 0.72 | 8.60 +/- 0.90 | 146.00 +/- 12.23 | 0/5 |
+| HPA-style | tuned_randomized | 5 | -4083.86 +/- 457.61 | 11.97 +/- 1.27 | 2.56 +/- 1.27 | 46.80 +/- 11.27 | 5/5 |
+| Target-tracking | tuned_train | 5 | -4057.60 +/- 331.84 | 12.99 +/- 1.40 | 1.80 +/- 1.28 | 139.80 +/- 7.93 | 5/5 |
+| Target-tracking | tuned_randomized | 5 | -3434.06 +/- 456.07 | 12.24 +/- 1.21 | 0.36 +/- 0.72 | 66.20 +/- 2.32 | 5/5 |
+| Step-scaling | tuned_train | 5 | -5896.87 +/- 238.62 | 9.71 +/- 0.76 | 9.88 +/- 0.60 | 288.60 +/- 18.73 | 0/5 |
+| Step-scaling | tuned_randomized | 5 | -4717.98 +/- 396.63 | 11.18 +/- 1.13 | 5.20 +/- 1.73 | 117.60 +/- 4.67 | 2/5 |
+| Scheduled | tuned_train | 5 | -4923.37 +/- 1094.52 | 9.21 +/- 0.00 | 7.68 +/- 3.50 | 74.00 +/- 0.00 | 2/5 |
+| Scheduled | tuned_randomized | 5 | -2585.62 +/- 7.81 | 9.32 +/- 0.00 | 0.00 +/- 0.00 | 74.00 +/- 0.00 | 5/5 |
+| Predictive | tuned_train | 5 | -4225.95 +/- 559.92 | 8.84 +/- 0.62 | 5.84 +/- 1.69 | 284.00 +/- 26.96 | 3/5 |
+| Predictive | tuned_randomized | 5 | -3589.64 +/- 461.03 | 9.92 +/- 0.87 | 2.76 +/- 1.02 | 268.80 +/- 14.69 | 5/5 |
+| Static | tuned_train | 5 | -7980.02 +/- 2001.11 | 7.96 +/- 0.00 | 17.56 +/- 5.96 | 8.00 +/- 0.00 | 0/5 |
+| Static | tuned_randomized | 5 | -3180.99 +/- 273.79 | 9.93 +/- 0.00 | 1.36 +/- 0.86 | 10.00 +/- 0.00 | 5/5 |
+
+### heldout:shift_a
+
+| Policy | Source | Model Seeds | Reward (excl. scale) | Avg Cost | SLA Violation (%) | Scaling Actions | Seeds < 5% SLA |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PPO_stable | existing_stable | 5 | -8640.33 +/- 2240.83 | 8.40 +/- 0.61 | 19.93 +/- 7.31 | 183.52 +/- 52.08 | 0/5 |
+| PPO_fixed300k | fixed300k | 5 | -9368.88 +/- 1840.84 | 7.85 +/- 0.33 | 22.46 +/- 5.50 | 238.12 +/- 61.71 | 0/5 |
+| PPO_rand_base | robust | 5 | -6460.72 +/- 759.80 | 8.64 +/- 0.16 | 13.16 +/- 2.31 | 200.76 +/- 18.93 | 0/5 |
+| PPO_rand_no_time | robust | 5 | -5612.15 +/- 495.25 | 9.28 +/- 0.25 | 10.08 +/- 1.71 | 154.92 +/- 26.78 | 0/5 |
+| PPO_rand_plus | robust | 5 | -5710.22 +/- 470.02 | 8.67 +/- 0.19 | 10.83 +/- 1.73 | 170.64 +/- 18.21 | 0/5 |
+| Threshold | tuned_train | 5 | -7521.97 +/- 429.64 | 10.15 +/- 0.32 | 14.52 +/- 1.63 | 109.20 +/- 7.05 | 0/5 |
+| Threshold | tuned_randomized | 5 | -5693.97 +/- 425.49 | 12.84 +/- 0.56 | 6.80 +/- 1.11 | 119.20 +/- 7.88 | 0/5 |
+| HPA-style | tuned_train | 5 | -6429.04 +/- 525.74 | 11.86 +/- 0.47 | 9.84 +/- 1.45 | 191.60 +/- 12.18 | 0/5 |
+| HPA-style | tuned_randomized | 5 | -4471.79 +/- 330.96 | 14.36 +/- 0.54 | 2.00 +/- 0.58 | 20.60 +/- 1.36 | 5/5 |
+| Target-tracking | tuned_train | 5 | -4524.44 +/- 302.27 | 16.26 +/- 0.42 | 0.60 +/- 0.76 | 150.80 +/- 3.37 | 5/5 |
+| Target-tracking | tuned_randomized | 5 | -4498.64 +/- 316.91 | 15.09 +/- 0.36 | 1.52 +/- 0.72 | 70.40 +/- 1.50 | 5/5 |
+| Step-scaling | tuned_train | 5 | -6180.08 +/- 663.53 | 12.21 +/- 0.48 | 8.72 +/- 1.64 | 291.80 +/- 10.01 | 0/5 |
+| Step-scaling | tuned_randomized | 5 | -4967.20 +/- 254.51 | 14.16 +/- 0.59 | 3.32 +/- 0.45 | 109.40 +/- 3.93 | 5/5 |
+| Scheduled | tuned_train | 5 | -8983.50 +/- 825.98 | 9.08 +/- 0.00 | 20.68 +/- 2.67 | 172.00 +/- 0.00 | 0/5 |
+| Scheduled | tuned_randomized | 5 | -2756.95 +/- 218.54 | 9.21 +/- 0.00 | 0.44 +/- 0.70 | 172.00 +/- 0.00 | 5/5 |
+| Predictive | tuned_train | 5 | -5459.22 +/- 317.91 | 10.31 +/- 0.36 | 8.56 +/- 0.89 | 374.80 +/- 11.43 | 0/5 |
+| Predictive | tuned_randomized | 5 | -3931.93 +/- 317.14 | 12.12 +/- 0.40 | 1.96 +/- 0.85 | 368.80 +/- 11.14 | 5/5 |
+| Static | tuned_train | 5 | -12543.37 +/- 922.73 | 7.96 +/- 0.00 | 30.60 +/- 2.75 | 8.00 +/- 0.00 | 0/5 |
+| Static | tuned_randomized | 5 | -6260.52 +/- 501.75 | 9.93 +/- 0.00 | 11.76 +/- 1.68 | 10.00 +/- 0.00 | 0/5 |
+
+### heldout:shift_b
+
+| Policy | Source | Model Seeds | Reward (excl. scale) | Avg Cost | SLA Violation (%) | Scaling Actions | Seeds < 5% SLA |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| PPO_stable | existing_stable | 5 | -13542.59 +/- 3773.88 | 9.91 +/- 0.87 | 32.49 +/- 10.42 | 127.40 +/- 60.99 | 0/5 |
+| PPO_fixed300k | fixed300k | 5 | -15014.32 +/- 2324.02 | 9.26 +/- 0.93 | 37.02 +/- 6.40 | 217.04 +/- 83.32 | 0/5 |
+| PPO_rand_base | robust | 5 | -11417.28 +/- 1004.89 | 10.18 +/- 0.17 | 27.16 +/- 3.27 | 228.60 +/- 24.53 | 0/5 |
+| PPO_rand_no_time | robust | 5 | -9188.04 +/- 1105.22 | 10.53 +/- 0.17 | 20.02 +/- 3.54 | 214.72 +/- 26.34 | 0/5 |
+| PPO_rand_plus | robust | 5 | -11642.13 +/- 1257.35 | 10.10 +/- 0.14 | 28.13 +/- 4.28 | 212.16 +/- 23.62 | 0/5 |
+| Threshold | tuned_train | 5 | -5794.86 +/- 364.99 | 15.56 +/- 0.67 | 5.04 +/- 0.54 | 16.40 +/- 0.49 | 1/5 |
+| Threshold | tuned_randomized | 5 | -6368.13 +/- 382.44 | 18.30 +/- 0.47 | 4.64 +/- 0.90 | 53.20 +/- 7.88 | 2/5 |
+| HPA-style | tuned_train | 5 | -5601.78 +/- 456.59 | 18.13 +/- 0.89 | 2.64 +/- 0.73 | 19.40 +/- 1.02 | 5/5 |
+| HPA-style | tuned_randomized | 5 | -5591.59 +/- 536.26 | 18.09 +/- 1.18 | 2.64 +/- 0.73 | 19.00 +/- 0.89 | 5/5 |
+| Target-tracking | tuned_train | 5 | -5531.18 +/- 443.70 | 17.11 +/- 1.14 | 3.28 +/- 1.89 | 112.00 +/- 14.03 | 4/5 |
+| Target-tracking | tuned_randomized | 5 | -5447.69 +/- 288.74 | 16.94 +/- 0.88 | 3.12 +/- 0.27 | 62.40 +/- 3.07 | 5/5 |
+| Step-scaling | tuned_train | 5 | -6804.32 +/- 921.60 | 13.85 +/- 1.04 | 9.76 +/- 2.57 | 243.60 +/- 25.05 | 0/5 |
+| Step-scaling | tuned_randomized | 5 | -5807.64 +/- 178.79 | 15.65 +/- 1.07 | 4.88 +/- 0.71 | 127.20 +/- 9.09 | 3/5 |
+| Scheduled | tuned_train | 5 | -16658.57 +/- 3094.13 | 9.25 +/- 0.00 | 40.68 +/- 8.91 | 58.00 +/- 0.00 | 0/5 |
+| Scheduled | tuned_randomized | 5 | -17871.17 +/- 3450.71 | 9.26 +/- 0.00 | 43.92 +/- 9.81 | 57.00 +/- 0.00 | 0/5 |
+| Predictive | tuned_train | 5 | -9780.39 +/- 1204.35 | 12.09 +/- 1.17 | 19.24 +/- 3.20 | 345.00 +/- 20.62 | 0/5 |
+| Predictive | tuned_randomized | 5 | -5178.48 +/- 382.27 | 14.82 +/- 1.09 | 3.84 +/- 1.10 | 249.80 +/- 15.90 | 4/5 |
+| Static | tuned_train | 5 | -19473.92 +/- 3785.37 | 7.96 +/- 0.00 | 49.00 +/- 10.60 | 8.00 +/- 0.00 | 0/5 |
+| Static | tuned_randomized | 5 | -15853.85 +/- 3055.62 | 9.93 +/- 0.00 | 39.28 +/- 8.93 | 10.00 +/- 0.00 | 0/5 |
+
+*Source: `results/logs/robust_comparison_v2.csv`*
+
+## Shield & Guard-Only Comparison
+
+| Workload | Policy | Mode Type | Model Seeds | Reward (excl. scale) | Avg VMs | SLA Violation (%) | Actions | Flips | Seeds < 5% | Override Frac |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| train | PPO_rand_base | bare | 5 | -2167.57 | 7.64 | 0.00 | 19.88 | 5.88 | 5/5 | 0.0000 |
+| train | PPO_rand_base_randomized | shielded | 5 | -2468.17 | 8.87 | 0.00 | 7.40 | 0.00 | 5/5 | 0.4774 |
+| train | PPO_rand_no_time | bare | 5 | -2300.24 | 8.19 | 0.00 | 8.64 | 1.12 | 5/5 | 0.0000 |
+| train | PPO_rand_no_time_randomized | shielded | 5 | -2467.24 | 8.86 | 0.00 | 7.40 | 0.00 | 5/5 | 0.1970 |
+| train | PPO_rand_plus | bare | 5 | -2220.24 | 7.87 | 0.00 | 19.08 | 8.76 | 5/5 | 0.0000 |
+| train | PPO_rand_plus_randomized | shielded | 5 | -2460.21 | 8.84 | 0.00 | 7.40 | 0.00 | 5/5 | 0.4314 |
+| train | PPO_rand_plus_stress | shielded | 5 | -2588.33 | 9.35 | 0.00 | 7.80 | 0.00 | 5/5 | 0.6075 |
+| train | guard_only | guard_only | 1 | -2850.86 | 8.87 | 1.24 | 7.80 | 0.00 | 1/5 | 0.0156 |
+| unseen | PPO_rand_base | bare | 5 | -3469.84 | 8.07 | 3.81 | 88.92 | 21.72 | 3/5 | 0.0000 |
+| unseen | PPO_rand_base_randomized | shielded | 5 | -3128.26 | 11.40 | 0.07 | 10.16 | 0.00 | 5/5 | 0.8464 |
+| unseen | PPO_rand_no_time | bare | 5 | -3032.08 | 8.75 | 1.82 | 63.16 | 17.00 | 5/5 | 0.0000 |
+| unseen | PPO_rand_no_time_randomized | shielded | 5 | -3147.55 | 11.48 | 0.07 | 10.20 | 0.00 | 5/5 | 0.8355 |
+| unseen | PPO_rand_plus | bare | 5 | -3113.62 | 8.23 | 2.49 | 71.52 | 20.92 | 5/5 | 0.0000 |
+| unseen | PPO_rand_plus_randomized | shielded | 5 | -3137.45 | 11.43 | 0.08 | 10.20 | 0.00 | 5/5 | 0.8697 |
+| unseen | PPO_rand_plus_stress | shielded | 5 | -3166.87 | 11.55 | 0.08 | 10.44 | 0.00 | 5/5 | 0.8814 |
+| unseen | guard_only | guard_only | 1 | -3411.03 | 11.03 | 1.24 | 10.00 | 0.00 | 1/5 | 0.0200 |
+| shift_a | PPO_rand_base | bare | 5 | -6460.72 | 8.64 | 13.16 | 200.76 | 35.80 | 0/5 | 0.0000 |
+| shift_a | PPO_rand_base_randomized | shielded | 5 | -3880.50 | 13.69 | 0.67 | 12.08 | 0.00 | 5/5 | 0.9473 |
+| shift_a | PPO_rand_no_time | bare | 5 | -5612.15 | 9.28 | 10.08 | 154.92 | 29.32 | 0/5 | 0.0000 |
+| shift_a | PPO_rand_no_time_randomized | shielded | 5 | -3923.20 | 13.88 | 0.66 | 12.28 | 0.00 | 5/5 | 0.9435 |
+| shift_a | PPO_rand_plus | bare | 5 | -5710.22 | 8.67 | 10.83 | 170.64 | 35.40 | 0/5 | 0.0000 |
+| shift_a | PPO_rand_plus_randomized | shielded | 5 | -3873.05 | 13.60 | 0.72 | 12.00 | 0.00 | 5/5 | 0.9482 |
+| shift_a | PPO_rand_plus_stress | shielded | 5 | -3886.24 | 13.65 | 0.72 | 12.20 | 0.00 | 5/5 | 0.9482 |
+| shift_a | guard_only | guard_only | 1 | -4280.62 | 12.86 | 2.56 | 11.40 | 0.00 | 1/5 | 0.0228 |
+| shift_b | PPO_rand_base | bare | 5 | -11417.28 | 10.18 | 27.16 | 228.60 | 32.32 | 0/5 | 0.0000 |
+| shift_b | PPO_rand_base_randomized | shielded | 5 | -5241.74 | 17.23 | 2.03 | 16.12 | 0.00 | 5/5 | 0.9102 |
+| shift_b | PPO_rand_no_time | bare | 5 | -9188.04 | 10.53 | 20.02 | 214.72 | 33.20 | 0/5 | 0.0000 |
+| shift_b | PPO_rand_no_time_randomized | shielded | 5 | -5265.61 | 17.32 | 2.04 | 16.20 | 0.00 | 5/5 | 0.9059 |
+| shift_b | PPO_rand_plus | bare | 5 | -11642.13 | 10.10 | 28.13 | 212.16 | 32.04 | 0/5 | 0.0000 |
+| shift_b | PPO_rand_plus_randomized | shielded | 5 | -5260.61 | 17.14 | 2.14 | 16.04 | 0.00 | 5/5 | 0.9064 |
+| shift_b | PPO_rand_plus_stress | shielded | 5 | -5261.97 | 17.15 | 2.14 | 16.04 | 0.00 | 5/5 | 0.9064 |
+| shift_b | guard_only | guard_only | 1 | -5329.63 | 14.73 | 4.24 | 13.80 | 0.00 | 1/5 | 0.0276 |
+
+*Source: `results/logs/shield_comparison.csv`*
+
+## Table 5: Real-World Trace Replay (NASA / Azure, excl. warmup)
+
+### azure_functions_2019_d01
+
+| Scale Mode | Policy | Avg VMs | SLA Violation (%) | Reward (excl. scale) | Scaling Actions |
+| --- | --- | --- | --- | --- | --- |
+| mean | threshold | 5.00 | 0.00 | -1440.00 | 0 |
+| mean | dqn_stable | 6.75 | 0.00 | -1859.50 | 18 |
+| mean | ppo_stable | 6.41 | 0.00 | -1779.00 | 1 |
+| peak | threshold | 9.00 | 0.00 | -2400.00 | 0 |
+| peak | dqn_stable | 8.09 | 0.00 | -2210.40 | 31 |
+| peak | ppo_stable | 9.00 | 0.00 | -2400.00 | 0 |
+| percentile | threshold | 19.00 | 0.00 | -4800.00 | 0 |
+| percentile | dqn_stable | 10.05 | 96.04 | -36968.97 | 13 |
+| percentile | ppo_stable | 12.00 | 58.33 | -22798.40 | 0 |
+| none | threshold | 20.00 | 100.00 | -41040.00 | 240 |
+| none | dqn_stable | 12.00 | 100.00 | -39120.00 | 0 |
+| none | ppo_stable | 17.00 | 100.00 | -40320.00 | 0 |
+
+### nasa_jul95_d01
+
+| Scale Mode | Policy | Avg VMs | SLA Violation (%) | Reward (excl. scale) | Scaling Actions |
+| --- | --- | --- | --- | --- | --- |
+| mean | threshold | 7.37 | 0.00 | -2011.28 | 9 |
+| mean | dqn_stable | 6.07 | 0.00 | -1704.27 | 82 |
+| mean | ppo_stable | 6.82 | 0.00 | -1876.91 | 10 |
+| peak | threshold | 7.37 | 0.00 | -2011.63 | 9 |
+| peak | dqn_stable | 6.08 | 0.00 | -1707.79 | 80 |
+| peak | ppo_stable | 6.82 | 0.00 | -1877.26 | 10 |
+| percentile | threshold | 16.98 | 0.21 | -4376.40 | 11 |
+| percentile | dqn_stable | 7.52 | 43.75 | -16520.40 | 92 |
+| percentile | ppo_stable | 8.53 | 22.29 | -9268.36 | 31 |
+| none | threshold | 1.81 | 0.00 | -674.48 | 5 |
+| none | dqn_stable | 4.86 | 0.00 | -1405.50 | 145 |
+| none | ppo_stable | 6.00 | 0.00 | -1680.00 | 0 |
+
+*Source: `frontend/public/data/replay_modes.json`*

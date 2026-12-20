@@ -1,0 +1,114 @@
+{
+  "name": "scheduled",
+  "mode": "randomized",
+  "reward": "stable",
+  "params": {
+    "lead_steps": 3,
+    "headroom": 0.8,
+    "percentile": 90
+  },
+  "stage1": {
+    "params": {
+      "lead_steps": 3,
+      "headroom": 0.8,
+      "percentile": 90
+    },
+    "reward_mean": -2828.4112150342276,
+    "reward_std": 180.27687973421263,
+    "reward_excl_scale_mean": -2689.8112150342276,
+    "reward_excl_scale_std": 165.7589602509278,
+    "sla_mean": 0.38,
+    "sla_std": 0.5827520913733386,
+    "cost_mean": 9.2994,
+    "latency_mean": 10.798448601369113,
+    "n_seeds": 10
+  },
+  "stage2": {
+    "reward_mean": -2836.8773424898823,
+    "reward_std": 241.13411882285484,
+    "reward_excl_scale_mean": -2702.5773424898825,
+    "reward_excl_scale_std": 233.9406843650028,
+    "sla_mean": 0.39,
+    "sla_std": 0.7469270379361025,
+    "cost_mean": 9.308599999999998,
+    "latency_mean": 11.11709369959529,
+    "n_seeds": 20
+  },
+  "search_ranges": {
+    "lead_steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "headroom": [
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9,
+      2.0
+    ],
+    "percentile": [
+      50,
+      75,
+      90,
+      95
+    ]
+  },
+  "on_range_edge": true,
+  "edge_params": [
+    "headroom"
+  ],
+  "n_candidates": 240,
+  "top_k": 10,
+  "stage1_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "stage2_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ]
+}

@@ -13,8 +13,6 @@ Cloud autoscalers must provision enough VMs to meet latency SLAs during traffic 
 
 > Note: The Render free tier sleeps after ~15 minutes of inactivity, so the first API request can take about a minute to wake up.
 
-![Home](docs/screenshots/home.png)
-
 ## Problem and Environment
 
 The environment (`src/env/autoscaler_env.py`, configured via `configs/config.yaml`) models a discrete-time VM cluster with `episode_len = 500`, `min_vms = 1`, `max_vms = 20`, `initial_vms = 2`, `startup_delay = 2` steps, `vm_capacity = 50.0` req/step, `vm_cost_per_step = 1.0`, `sla_latency_threshold = 100.0` ms, `base_latency_ms = 10.0`, `queue_latency_factor = 0.5`, and `max_queue_len = 1000.0`.
@@ -27,8 +25,6 @@ The environment (`src/env/autoscaler_env.py`, configured via `configs/config.yam
   - `w_sla = 1.0` with `sla_penalty = 50.0` (safety penalty when latency exceeds `100.0` ms)
   - `w_scale = 0.0` (unpenalised) or `w_scale = 2.0` (`stable` variants, penalizing scaling actions)
 
-![Simulator](docs/screenshots/simulator.png)
-
 ## Methods
 
 - **Tuned threshold baseline:** Utilization-based reactive policy. The configured defaults are `scale_up_threshold = 0.75`, `scale_down_threshold = 0.30`, `cooldown_steps = 3`. The single tuned threshold used in every table is `0.95`, `0.10` and `1`, chosen by the two-stage protocol below.
@@ -40,7 +36,7 @@ The environment (`src/env/autoscaler_env.py`, configured via `configs/config.yam
 ## Evaluation Protocol
 
 - **Evaluation seeds:** Fresh seeds `100–104` (`eval_seeds: [100, 101, 102, 103, 104]`).
-- **Training seeds:** `5` seeds (`0–4`) for main and stable agents; `3` seeds for safety-ablation (`no safety`) runs.
+- **Training seeds:** `5` seeds (`0–4`) for main, stable, and safety-ablation (`no safety`) runs.
 - **Rewards:** Reported in raw environment units (`Reward (excl. scale)` excludes the `w_scale` term for fair comparison).
 - **Inference parity:** Backend (`backend/`) loads exported NumPy weights without `torch` or `stable-baselines3`, verified by parity tests.
 
@@ -58,9 +54,8 @@ The environment (`src/env/autoscaler_env.py`, configured via `configs/config.yam
 
 | Policy | Total Reward | Reward (excl. scale) | Avg Cost | Avg Latency (ms) | SLA Violation (%) | Scaling Actions | Scale Flips | Constraint Satisfied |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Threshold | -2910.14 +/- 228.65 | -2910.14 +/- 228.65 | 7.28 +/- 0.28 | 16.00 +/- 2.03 | 2.76 +/- 0.64 | 29.00 +/- 3.58 | 7.80 +/- 1.17 | True |
-| DQN | -2303.39 +/- 395.49 | -2303.39 +/- 395.49 | 6.98 +/- 1.01 | 13.73 +/- 5.64 | 0.86 +/- 1.65 | 308.84 +/- 130.88 | 136.76 +/- 58.46 | True |
-| PPO | -2048.33 +/- 123.78 | -2048.33 +/- 123.78 | 6.27 +/- 0.32 | 12.58 +/- 1.08 | 0.66 +/- 0.50 | 418.60 +/- 112.79 | 187.32 +/- 52.31 | True |
+| DQN (no safety) | -2528.46 +/- 585.56 | -2528.46 +/- 585.56 | 6.26 +/- 0.73 | 15.88 +/- 5.79 | 2.26 +/- 2.48 | 355.60 +/- 117.92 | 155.04 +/- 63.88 | True |
+| PPO (no safety) | -3377.32 +/- 689.76 | -3377.32 +/- 689.76 | 5.04 +/- 0.36 | 23.32 +/- 4.89 | 6.14 +/- 2.63 | 429.36 +/- 97.48 | 172.08 +/- 41.90 | False |
 
 ### Stable Agents (Train Mode)
 
@@ -77,8 +72,8 @@ The environment (`src/env/autoscaler_env.py`, configured via `configs/config.yam
 | Threshold | -6532.33 +/- 340.41 | -6532.33 +/- 340.41 | 8.36 +/- 0.75 | 50.53 +/- 4.11 | 12.72 +/- 1.15 | 96.60 +/- 5.46 | 14.20 +/- 0.75 | False |
 | DQN | -4794.32 +/- 1875.87 | -4794.32 +/- 1875.87 | 7.64 +/- 0.82 | 32.33 +/- 17.88 | 8.30 +/- 6.51 | 347.04 +/- 65.49 | 129.44 +/- 35.98 | False |
 | PPO | -5202.40 +/- 936.24 | -5202.40 +/- 936.24 | 7.14 +/- 0.21 | 33.68 +/- 6.92 | 10.30 +/- 3.21 | 434.92 +/- 81.48 | 146.32 +/- 31.49 | False |
-| DQN (no safety) | -6331.40 +/- 3249.28 | -6331.40 +/- 3249.28 | 7.05 +/- 0.70 | 46.40 +/- 30.25 | 13.64 +/- 10.68 | 335.33 +/- 97.84 | 111.93 +/- 52.46 | False |
-| PPO (no safety) | -7766.41 +/- 1024.24 | -7766.41 +/- 1024.24 | 6.39 +/- 0.16 | 57.55 +/- 12.27 | 18.92 +/- 3.03 | 416.33 +/- 76.04 | 117.93 +/- 29.43 | False |
+| DQN (no safety) | -7016.22 +/- 3523.21 | -7016.22 +/- 3523.21 | 6.88 +/- 0.75 | 51.86 +/- 31.65 | 16.00 +/- 11.68 | 354.20 +/- 79.23 | 121.84 +/- 42.51 | False |
+| PPO (no safety) | -8379.52 +/- 1347.53 | -8379.52 +/- 1347.53 | 6.26 +/- 0.24 | 63.09 +/- 14.28 | 20.95 +/- 4.21 | 443.52 +/- 68.38 | 127.40 +/- 26.18 | False |
 | DQN_stable | -5902.07 +/- 2338.41 | -5456.95 +/- 2407.17 | 8.06 +/- 1.69 | 38.07 +/- 24.69 | 9.96 +/- 8.60 | 222.56 +/- 138.93 | 69.00 +/- 67.03 | False |
 | PPO_stable | -5487.28 +/- 1519.95 | -5285.36 +/- 1526.98 | 7.65 +/- 0.52 | 33.22 +/- 12.02 | 10.17 +/- 5.37 | 100.96 +/- 34.04 | 22.72 +/- 6.92 | False |
 

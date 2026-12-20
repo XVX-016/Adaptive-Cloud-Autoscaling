@@ -9,9 +9,12 @@ env/
 .DS_Store
 Thumbs.db
 results/models/
-results/logs/
-# Generated tuning artefacts (results/logs is ignored above)
-results/logs/baselines_tuned/
+results/logs/*
+!results/logs/*.csv
+!results/logs/*.md
+!results/logs/*.json
+!results/logs/baselines_tuned/
+!results/logs/baselines_tuned/**
 results/logs/profiles/
 .freebuff/
 .agent/

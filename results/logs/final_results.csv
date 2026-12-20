@@ -1,0 +1,71 @@
+mode,policy,metric,mean,std,constraint_satisfied
+train,Threshold,total_reward,-2910.14,228.6519716731084,True
+train,Threshold,reward_excl_scale,-2910.14,228.6519716731084,True
+train,Threshold,avg_cost,7.2804,0.27860624544327783,True
+train,Threshold,avg_latency,16.0016,2.0258912705276164,True
+train,Threshold,sla_violation_pct,2.7600000000000002,0.6374950980203692,True
+train,Threshold,scaling_actions,29.0,3.5777087639996634,True
+train,Threshold,scale_flips,7.8,1.16619037896906,True
+train,DQN,total_reward,-2303.385,395.48627565315087,True
+train,DQN,reward_excl_scale,-2303.385,395.48627565315087,True
+train,DQN,avg_cost,6.976560000000001,1.01297178953809,True
+train,DQN,avg_latency,13.729800000000001,5.637960628454229,True
+train,DQN,sla_violation_pct,0.8639999999999999,1.6491646370208157,True
+train,DQN,scaling_actions,308.84000000000003,130.87651584604473,True
+train,DQN,scale_flips,136.76000000000002,58.45523415400883,True
+train,PPO,total_reward,-2048.3269999999998,123.78173433911795,True
+train,PPO,reward_excl_scale,-2048.3269999999998,123.78173433911795,True
+train,PPO,avg_cost,6.271520000000001,0.3207584411983575,True
+train,PPO,avg_latency,12.57788,1.0826223541013735,True
+train,PPO,sla_violation_pct,0.664,0.49998399974399177,True
+train,PPO,scaling_actions,418.6,112.78921934298508,True
+train,PPO,scale_flips,187.32,52.31376109591051,True
+train,DQN (no safety),total_reward,-2528.457,585.5649369250176,True
+train,DQN (no safety),reward_excl_scale,-2528.457,585.5649369250176,True
+train,DQN (no safety),avg_cost,6.2620000000000005,0.7324378144252248,True
+train,DQN (no safety),avg_latency,15.87828,5.793619215102077,True
+train,DQN (no safety),sla_violation_pct,2.2640000000000002,2.479948386559688,True
+train,DQN (no safety),scaling_actions,355.6,117.9171234384557,True
+train,DQN (no safety),scale_flips,155.04000000000002,63.87567925274845,True
+train,PPO (no safety),total_reward,-3377.322,689.7591104697351,False
+train,PPO (no safety),reward_excl_scale,-3377.322,689.7591104697351,False
+train,PPO (no safety),avg_cost,5.041680000000001,0.36278975950266296,False
+train,PPO (no safety),avg_latency,23.31608,4.894981292058223,False
+train,PPO (no safety),sla_violation_pct,6.136,2.62743677373976,False
+train,PPO (no safety),scaling_actions,429.36,97.47519889695019,False
+train,PPO (no safety),scale_flips,172.07999999999998,41.89579453835432,False
+unseen,Threshold,total_reward,-6532.33,340.4079065621128,False
+unseen,Threshold,reward_excl_scale,-6532.33,340.4079065621128,False
+unseen,Threshold,avg_cost,8.356399999999999,0.7456298277295511,False
+unseen,Threshold,avg_latency,50.5292,4.1125522683608535,False
+unseen,Threshold,sla_violation_pct,12.72,1.1496086290559937,False
+unseen,Threshold,scaling_actions,96.6,5.4626001134990645,False
+unseen,Threshold,scale_flips,14.2,0.7483314773547882,False
+unseen,DQN,total_reward,-4794.321,1875.873194998532,False
+unseen,DQN,reward_excl_scale,-4794.321,1875.873194998532,False
+unseen,DQN,avg_cost,7.640560000000001,0.8239382734161578,False
+unseen,DQN,avg_latency,32.32724,17.87890074446413,False
+unseen,DQN,sla_violation_pct,8.303999999999998,6.512147418478793,False
+unseen,DQN,scaling_actions,347.0400000000001,65.48739115280132,False
+unseen,DQN,scale_flips,129.44,35.97897163622107,False
+unseen,PPO,total_reward,-5202.398,936.2364413255874,False
+unseen,PPO,reward_excl_scale,-5202.398,936.2364413255874,False
+unseen,PPO,avg_cost,7.1376800000000005,0.2144599020796196,False
+unseen,PPO,avg_latency,33.67912,6.922267580612588,False
+unseen,PPO,sla_violation_pct,10.304,3.206752874794065,False
+unseen,PPO,scaling_actions,434.9200000000001,81.48105055778306,False
+unseen,PPO,scale_flips,146.32,31.488054878000963,False
+unseen,DQN (no safety),total_reward,-7016.223,3523.2107703550746,False
+unseen,DQN (no safety),reward_excl_scale,-7016.223,3523.2107703550746,False
+unseen,DQN (no safety),avg_cost,6.878959999999999,0.7507656934090685,False
+unseen,DQN (no safety),avg_latency,51.859320000000004,31.649364495003688,False
+unseen,DQN (no safety),sla_violation_pct,16.0,11.681671113329633,False
+unseen,DQN (no safety),scaling_actions,354.2,79.23312438620604,False
+unseen,DQN (no safety),scale_flips,121.83999999999999,42.508991989930784,False
+unseen,PPO (no safety),total_reward,-8379.523,1347.5344656764817,False
+unseen,PPO (no safety),reward_excl_scale,-8379.523,1347.5344656764817,False
+unseen,PPO (no safety),avg_cost,6.256959999999999,0.2365598241460291,False
+unseen,PPO (no safety),avg_latency,63.091319999999996,14.27611938453865,False
+unseen,PPO (no safety),sla_violation_pct,20.951999999999998,4.209353394525103,False
+unseen,PPO (no safety),scaling_actions,443.52,68.38275806078606,False
+unseen,PPO (no safety),scale_flips,127.4,26.175408306270988,False

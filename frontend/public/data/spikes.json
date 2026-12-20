@@ -3,10 +3,10 @@
     "mode": "train",
     "policy": "Threshold",
     "n_spikes": 100,
-    "peak_latency_mean": 28.9,
-    "peak_latency_std": 41.00993781999675,
-    "sla_steps_mean": 0.36,
-    "sla_steps_std": 1.1959933110180845
+    "peak_latency_mean": 28.095,
+    "peak_latency_std": 49.043689451345315,
+    "sla_steps_mean": 0.29,
+    "sla_steps_std": 1.2271511724314978
   },
   {
     "mode": "train",
@@ -30,10 +30,10 @@
     "mode": "unseen",
     "policy": "Threshold",
     "n_spikes": 80,
-    "peak_latency_mean": 59.6625,
-    "peak_latency_std": 119.55939358222756,
-    "sla_steps_mean": 1.225,
-    "sla_steps_std": 3.267166203302183
+    "peak_latency_mean": 138.20625,
+    "peak_latency_std": 184.8251148679137,
+    "sla_steps_mean": 2.9625,
+    "sla_steps_std": 4.610975357774101
   },
   {
     "mode": "unseen",

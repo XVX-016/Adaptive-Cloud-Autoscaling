@@ -339,112 +339,112 @@
     "mode": "train",
     "policy": "DQN (no safety)",
     "metric": "total_reward",
-    "mean": -2479.241666666667,
-    "std": 577.7843354334057,
+    "mean": -2528.457,
+    "std": 585.5649369250176,
     "constraint_satisfied": true
   },
   {
     "mode": "train",
     "policy": "DQN (no safety)",
     "metric": "reward_excl_scale",
-    "mean": -2479.241666666667,
-    "std": 577.7843354334057,
+    "mean": -2528.457,
+    "std": 585.5649369250176,
     "constraint_satisfied": true
   },
   {
     "mode": "train",
     "policy": "DQN (no safety)",
     "metric": "avg_cost",
-    "mean": 6.276000000000001,
-    "std": 0.7865566476738979,
+    "mean": 6.2620000000000005,
+    "std": 0.7324378144252248,
     "constraint_satisfied": true
   },
   {
     "mode": "train",
     "policy": "DQN (no safety)",
     "metric": "avg_latency",
-    "mean": 15.476333333333335,
-    "std": 5.886486164843072,
+    "mean": 15.87828,
+    "std": 5.793619215102077,
     "constraint_satisfied": true
   },
   {
     "mode": "train",
     "policy": "DQN (no safety)",
     "metric": "sla_violation_pct",
-    "mean": 2.0933333333333333,
-    "std": 2.4916571906174325,
+    "mean": 2.2640000000000002,
+    "std": 2.479948386559688,
     "constraint_satisfied": true
   },
   {
     "mode": "train",
     "policy": "DQN (no safety)",
     "metric": "scaling_actions",
-    "mean": 310.1333333333333,
-    "std": 121.01805191329468,
+    "mean": 355.6,
+    "std": 117.9171234384557,
     "constraint_satisfied": true
   },
   {
     "mode": "train",
     "policy": "DQN (no safety)",
     "metric": "scale_flips",
-    "mean": 129.73333333333332,
-    "std": 68.59938451294994,
+    "mean": 155.04000000000002,
+    "std": 63.87567925274845,
     "constraint_satisfied": true
   },
   {
     "mode": "train",
     "policy": "PPO (no safety)",
     "metric": "total_reward",
-    "mean": -3127.275,
-    "std": 758.423271047683,
+    "mean": -3377.322,
+    "std": 689.7591104697351,
     "constraint_satisfied": false
   },
   {
     "mode": "train",
     "policy": "PPO (no safety)",
     "metric": "reward_excl_scale",
-    "mean": -3127.275,
-    "std": 758.423271047683,
+    "mean": -3377.322,
+    "std": 689.7591104697351,
     "constraint_satisfied": false
   },
   {
     "mode": "train",
     "policy": "PPO (no safety)",
     "metric": "avg_cost",
-    "mean": 5.203600000000001,
-    "std": 0.3547582839060982,
+    "mean": 5.041680000000001,
+    "std": 0.36278975950266296,
     "constraint_satisfied": false
   },
   {
     "mode": "train",
     "policy": "PPO (no safety)",
     "metric": "avg_latency",
-    "mean": 21.321666666666662,
-    "std": 5.116786328242452,
+    "mean": 23.31608,
+    "std": 4.894981292058223,
     "constraint_satisfied": false
   },
   {
     "mode": "train",
     "policy": "PPO (no safety)",
     "metric": "sla_violation_pct",
-    "mean": 5.173333333333333,
-    "std": 2.8741298200015635,
+    "mean": 6.136,
+    "std": 2.62743677373976,
     "constraint_satisfied": false
   },
   {
     "mode": "train",
     "policy": "PPO (no safety)",
     "metric": "scaling_actions",
-    "mean": 382.26666666666665,
-    "std": 101.44572714291891,
+    "mean": 429.36,
+    "std": 97.47519889695019,
     "constraint_satisfied": false
   },
   {
     "mode": "train",
     "policy": "PPO (no safety)",
     "metric": "scale_flips",
-    "mean": 150.8,
-    "std": 42.29452289205621,
+    "mean": 172.07999999999998,
+    "std": 41.89579453835432,
     "constraint_satisfied": false
   },
   {
@@ -563,112 +563,112 @@
     "mode": "unseen",
     "policy": "DQN (no safety)",
     "metric": "total_reward",
-    "mean": -6331.403333333333,
-    "std": 3249.2819412764966,
+    "mean": -7016.223,
+    "std": 3523.2107703550746,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "DQN (no safety)",
     "metric": "reward_excl_scale",
-    "mean": -6331.403333333333,
-    "std": 3249.2819412764966,
+    "mean": -7016.223,
+    "std": 3523.2107703550746,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "DQN (no safety)",
     "metric": "avg_cost",
-    "mean": 7.045999999999999,
-    "std": 0.7024659042734147,
+    "mean": 6.878959999999999,
+    "std": 0.7507656934090685,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "DQN (no safety)",
     "metric": "avg_latency",
-    "mean": 46.39613333333333,
-    "std": 30.24567288691429,
+    "mean": 51.859320000000004,
+    "std": 31.649364495003688,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "DQN (no safety)",
     "metric": "sla_violation_pct",
-    "mean": 13.639999999999999,
-    "std": 10.675179936032302,
+    "mean": 16.0,
+    "std": 11.681671113329633,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "DQN (no safety)",
     "metric": "scaling_actions",
-    "mean": 335.3333333333333,
-    "std": 97.84304892133227,
+    "mean": 354.2,
+    "std": 79.23312438620604,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "DQN (no safety)",
     "metric": "scale_flips",
-    "mean": 111.93333333333332,
-    "std": 52.45578031913059,
+    "mean": 121.83999999999999,
+    "std": 42.508991989930784,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "PPO (no safety)",
     "metric": "total_reward",
-    "mean": -7766.413333333333,
-    "std": 1024.2428384285743,
+    "mean": -8379.523,
+    "std": 1347.5344656764817,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "PPO (no safety)",
     "metric": "reward_excl_scale",
-    "mean": -7766.413333333333,
-    "std": 1024.2428384285743,
+    "mean": -8379.523,
+    "std": 1347.5344656764817,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "PPO (no safety)",
     "metric": "avg_cost",
-    "mean": 6.390533333333333,
-    "std": 0.15858888849965352,
+    "mean": 6.256959999999999,
+    "std": 0.2365598241460291,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "PPO (no safety)",
     "metric": "avg_latency",
-    "mean": 57.5512,
-    "std": 12.273078169717655,
+    "mean": 63.091319999999996,
+    "std": 14.27611938453865,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "PPO (no safety)",
     "metric": "sla_violation_pct",
-    "mean": 18.92,
-    "std": 3.028575022459682,
+    "mean": 20.951999999999998,
+    "std": 4.209353394525103,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "PPO (no safety)",
     "metric": "scaling_actions",
-    "mean": 416.3333333333333,
-    "std": 76.03654092313481,
+    "mean": 443.52,
+    "std": 68.38275806078606,
     "constraint_satisfied": false
   },
   {
     "mode": "unseen",
     "policy": "PPO (no safety)",
     "metric": "scale_flips",
-    "mean": 117.93333333333334,
-    "std": 29.432106429694926,
+    "mean": 127.4,
+    "std": 26.175408306270988,
     "constraint_satisfied": false
   },
   {

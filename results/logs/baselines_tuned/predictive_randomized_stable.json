@@ -1,0 +1,136 @@
+{
+  "name": "predictive",
+  "mode": "randomized",
+  "reward": "stable",
+  "params": {
+    "lead_steps": 20,
+    "headroom": 1.4,
+    "ewma_alpha": 0.02,
+    "percentile": 50
+  },
+  "stage1": {
+    "params": {
+      "lead_steps": 20,
+      "headroom": 1.4,
+      "ewma_alpha": 0.02,
+      "percentile": 50
+    },
+    "reward_mean": -3420.6296653959457,
+    "reward_std": 585.811279651787,
+    "reward_excl_scale_mean": -2970.8296653959455,
+    "reward_excl_scale_std": 547.2663104158357,
+    "sla_mean": 1.9600000000000002,
+    "sla_std": 1.8863721796082558,
+    "cost_mean": 8.4538,
+    "latency_mean": 14.695186615837816,
+    "n_seeds": 10
+  },
+  "stage2": {
+    "reward_mean": -3496.5889670584256,
+    "reward_std": 728.9090616239924,
+    "reward_excl_scale_mean": -3039.888967058425,
+    "reward_excl_scale_std": 688.4761449130724,
+    "sla_mean": 1.6600000000000001,
+    "sla_std": 1.6249307677559683,
+    "cost_mean": 9.072600000000001,
+    "latency_mean": 14.269558682337015,
+    "n_seeds": 20
+  },
+  "search_ranges": {
+    "lead_steps": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ],
+    "headroom": [
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9,
+      2.0
+    ],
+    "ewma_alpha": [
+      0.0,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "percentile": [
+      50,
+      75,
+      90,
+      95
+    ]
+  },
+  "on_range_edge": true,
+  "edge_params": [
+    "lead_steps",
+    "percentile"
+  ],
+  "n_candidates": 292,
+  "top_k": 10,
+  "stage1_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "stage2_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ]
+}

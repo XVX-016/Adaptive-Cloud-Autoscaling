@@ -1,0 +1,91 @@
+{
+  "name": "step_scaling",
+  "mode": "train",
+  "reward": "default",
+  "params": {
+    "cooldown": 0
+  },
+  "stage1": {
+    "params": {
+      "cooldown": 0
+    },
+    "reward_mean": -3180.9800000000005,
+    "reward_std": 586.1456648948281,
+    "reward_excl_scale_mean": -3180.9800000000005,
+    "reward_excl_scale_std": 586.1456648948281,
+    "sla_mean": 3.7,
+    "sla_std": 1.6254230218623091,
+    "cost_mean": 7.177,
+    "latency_mean": 18.469199999999997,
+    "n_seeds": 10
+  },
+  "stage2": {
+    "reward_mean": -3262.0687499999995,
+    "reward_std": 447.27207686394587,
+    "reward_excl_scale_mean": -3262.0687499999995,
+    "reward_excl_scale_std": 447.27207686394587,
+    "sla_mean": 3.9900000000000007,
+    "sla_std": 1.3601102896456596,
+    "cost_mean": 7.2018,
+    "latency_mean": 18.564749999999997,
+    "n_seeds": 20
+  },
+  "search_ranges": {
+    "cooldown": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20
+    ]
+  },
+  "on_range_edge": true,
+  "edge_params": [
+    "cooldown"
+  ],
+  "n_candidates": 14,
+  "top_k": 10,
+  "stage1_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "stage2_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ]
+}
