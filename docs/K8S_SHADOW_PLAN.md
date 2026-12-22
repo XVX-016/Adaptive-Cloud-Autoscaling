@@ -6,6 +6,28 @@ Docker 29.7.2 and kubectl v1.36.1 were available. Neither kind nor minikube
 was on PATH. No software was installed and no cluster was contacted. All
 measurements are pending. This is a design for a single feasibility run.
 
+### Gate recheck after the ten-seed jobs (2026-12-22)
+
+Both training queues finished before the recheck. Docker CLI 29.7.2
+(a7dcaa6) and kubectl client v1.36.1 (Kustomize v5.8.1) responded.
+PowerShell could not find either kind or minikube. The gate remains closed.
+Docker daemon readiness, pod startup, HPA and metrics availability remain
+unverified. Keep this descriptive demonstration outside the main claims.
+
+### Two-session limit
+
+1. In session one, verify no training or evaluation is running, confirm
+   the Docker daemon and a disposable local cluster, then check metrics-server,
+   fresh CPU samples via `kubectl top pods`, and a working HPA. If kind's
+   local kubelet certificate prevents scraping, prefer a trusted certificate.
+   Restrict any `--kubelet-insecure-tls` workaround to metrics-server on
+   that disposable cluster and record the loss of certificate verification.
+   Measure readiness times and single-replica throughput before replay.
+2. In session two, finish policy parity, run the read-only replay if all
+   gates pass, and document the observations or blockers. Stop at the end
+   of this session even if replay is incomplete. Record missing data as
+   pending and remove only resources created for this demonstration.
+
 ## Setup and calibration
 
 Use an isolated disposable local cluster only. Check the context before

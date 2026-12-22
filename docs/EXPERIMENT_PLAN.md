@@ -329,3 +329,46 @@ mean (10,000 resamples of ten training seeds with replacement, NumPy
 default_rng(20261222), common indices across variants, linear 2.5th and
 97.5th percentiles). Count models strictly below 5% SLA as x/10. Keep existing
 criteria unchanged. New training uses CPU. Earlier device choices may differ.
+
+## Results 4 - Ten training seeds (2026-12-22)
+
+All 55 new jobs finished. Table 8 in docs/report_tables.md uses 110 models
+and 380 model-workload means. Re-evaluating seeds 0-4 reproduced their
+published metrics to the recorded precision. The intervals describe variation
+over training seeds conditional on evaluation seeds 100-104. The extension
+was planned after the first five results and includes those same models.
+
+- The PPO conclusions for criteria (a) and (b) are unchanged at the mean.
+  Randomised plus met the unseen SLA and reward thresholds in 10/10 seeds.
+  Its mean train reward was -2221.83, with 7/10 meeting -2250 (previously
+  4/5). Its train reward interval includes -2250. Randomised base met both
+  mean criteria but only 7/10 met (a). No-time met (a) in 10/10 but missed
+  (b) at -2277.80. Fixed 300k met (a) in 0/10 and stable in 1/10.
+- On unseen, the mean reward ordering of PPO plus and no-time reversed.
+  Plus averaged -3002.22 and no-time -3108.43. Their intervals overlap.
+  The fixed control had higher train reward than every randomised PPO
+  variant at five seeds. At ten seeds randomised base averaged -2123.59
+  versus -2155.90 for the control. These are descriptive comparisons.
+- Default PPO met the train SLA in 10/10 versus 4/10 without the SLA penalty,
+  preserving the earlier 5/5 versus 2/5 proportions. Neither met the unseen
+  SLA in any seed. No-safety reduced mean train cost from 6.21 to 5.03.
+- Randomised base DQN met the unseen SLA in 10/10 versus 2/10 for fixed
+  300k. Plus had the lowest unseen mean violation rate (1.32%) but met the
+  limit in 9/10. Its unseen cost rose from 8.01 at five seeds to 8.96,
+  above randomised base at 8.59. Fixed DQN now misses the train SLA in
+  one seed. All three randomised DQN train reward means fall below -2250.
+- No 300k group achieved mean SLA violations below 5% on either held-out
+  shift. On shift_a, DQN base changed from 0/5 to 2/10 below the limit,
+  no-time from 2/5 to 3/10 and plus from 3/5 to 6/10. Plus averaged 5.73%
+  with a 95% interval of 2.82-9.06%. No tested PPO seed passed shift_a.
+  No tested seed passed shift_b. The unseen workload lies inside the
+  training ranges and does not establish transfer beyond them.
+
+### Reproduction
+
+Use CPU and run the five new seeds 5 through 9 with the same training
+commands as seeds 0 through 4. With all model files present, run
+`python -m src.eval.run_all_eval --model-seeds 0 1 2 3 4 5 6 7 8 9`
+and `python -m scripts.make_report_tables`. The table command alone
+reconstructs the tables from the committed CSVs. The study CSVs are
+separate from all earlier evaluation files.
