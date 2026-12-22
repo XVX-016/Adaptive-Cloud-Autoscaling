@@ -229,3 +229,81 @@ Post-hoc grid on `shift_a` and `shift_b` (`up_guard` in `[0.5, 0.6, 0.7, 0.8, 0.
 - The safety shield does **not** beat fixed-VM provisioning (`fixed_vm_N11` on `shift_a`, `fixed_vm_N14` on `shift_b`) on cost.
 - The safety shield does **not** improve over tuned baselines on cost+SLA combined.
 - The safety shield does **not** achieve generalisation under workload shift without over-provisioning.
+
+## Amendment 5: Lagrangian PPO (2026-12-21)
+
+- **Hypothesis**: A PPO whose SLA limit (5% of steps) is enforced by a learned multiplier, instead of a fixed penalty, meets the limit on the unseen workload in more seeds than the penalty-based `PPO_rand_plus` (5/5 train, 5/5 unseen).
+- **Design**:
+  - Randomised training variant `"plus"`, 300,000 steps, training seeds 0-4, evaluation seeds 100-104, using the same evaluation code.
+  - The SLA penalty term (`w_sla * sla_violation * sla_penalty`) is removed from the reward; `lambda >= 0` is updated from the measured SLA fraction.
+  - Proposed Lagrangian hyperparameters (to be tuned only on seeds 10-29, never 100-104):
+    - `lambda_init = 0.0`: starts with zero SLA penalty so the policy explores cost/latency trade-offs before ramping up constraint pressure.
+    - `lambda_lr = 0.05`: small dual step size relative to episode-scale SLA excess (in `[-0.05, +0.95]`) to avoid oscillating between over-provisioning and SLA violations.
+    - `lambda_update_interval = 2048` steps (1 PPO rollout): aligns dual updates with on-policy rollout collection so the multiplier reflects the current policy's SLA fraction.
+    - `lambda_clip = [0.0, 20.0]`: enforces non-negativity (`lambda >= 0`) and caps the maximum per-violation penalty to prevent reward scale explosion.
+- **Success criteria**:
+  - (a) `train` SLA < 5% in 5/5 seeds.
+  - (b) `unseen` SLA < 5% in at least 4/5 seeds with reward at least -4057.60.
+  - (c) Held-out `shift_a` and `shift_b` are reported, but have no success criterion.
+- **Known risks**: The constraint is on average SLA fraction, so it is still soft.
+
+
+### Revision 5.1 (written before any Lagrangian run)
+
+Supersedes the **Hypothesis**, **Proposed Lagrangian hyperparameters** (dual update, `lambda_lr`, and `lambda_clip`), and **Success criteria** (clarifying the reward metric) in **Amendment 5** above. Reason: with `lambda_lr = 0.05` and 146 PPO rollouts over 300,000 steps (`300,000 / 2048 ≈ 146`), `lambda` could move by at most `~7` over the entire run, far below the baseline's fixed penalty of `50`, and `lambda_clip = [0.0, 20.0]` would cap it below `50` even if reached.
+
+- **Hypothesis**: A learned multiplier achieves the 5% SLA limit without a hand-set penalty weight (non-inferiority to `PPO_rand_plus`). Cost is a reported secondary result with no criterion.
+- **Dual update**: `lambda <- clip(lambda + eta * (sla_fraction - 0.05), 0, 100)`, updated once per PPO rollout (`2048` steps), with `lambda_init = 0.0`. The original `eta = 0.05` could move `lambda` by at most `~7` over the run, far below the baseline's fixed penalty of `50`.
+- **Tuning grid for `eta`**: `{1, 5, 25, 100}`. Train 3 tuning models per `eta` (seeds `10, 11, 12`, `300,000` steps). Evaluate them on randomised-training episodes with seeds `10-29`. Never use `unseen`, `shift_a`, `shift_b`, or seeds `100-104` for selection.
+- **Selection rule**: Choose the `eta` where all 3 models have SLA < 5%, then the lowest mean cost. If none qualify, choose the lowest mean SLA.
+- **Success criteria**:
+  - (a) `train` SLA < 5% in 5/5 seeds.
+  - (b) `unseen` SLA < 5% in >= 4/5 seeds with reward (excl. scale, same metric as Table 4) >= `-4057.60`.
+  - (c) Held-out `shift_a` and `shift_b` are reported only (no success criterion).
+
+### Revision 5.2 (2026-12-22, after partial tuning training)
+
+Evaluate tuning models only on seeds 13 through 29. RandomizedWorkloadEnv derives
+workloads from the seed and episode index. Evaluating on seeds 10 through 12
+could replay a tuning model's own training episode zero. Keep the grid, selection
+rule and success criteria unchanged. Seed 10 training logs already existed for
+all four rates. No tuning CSV was present at revision time.
+
+Implementation clarification: the configured PPO rollout is 1,024 steps.
+The specified 2,048-step dual update covers two rollouts.
+
+## Results 3 - Lagrangian PPO
+
+### Run history and comparability
+
+Codex wrote Revision 5.2 after partial seed-10 training and before generating
+or inspecting the completed tuning results for this run. Before the revision,
+Codex inspected the last rows of the partial training and multiplier logs,
+including intermediate rewards and SLA measurements. No tuning CSV was present.
+That absence cannot establish what anyone inspected in earlier sessions.
+
+The original training logs ended at 170,000, 165,000, 155,000 and 145,000
+steps for eta 1, 5, 25 and 100 respectively. No seed-10 Lagrangian model
+archives or sidecars were present to resume or evaluate. Codex trained seed 10
+from scratch at all four rates to reach the same 300,000-step target as seeds
+11 and 12. The new logs use the `_rev52` suffix to preserve the partial logs.
+The suffix identifies the log files, not a change to the training algorithm.
+
+The owner authorised Codex to run and monitor the full CPU workflow without
+the planned pauses. The runner applied Revision 5.1 automatically on evaluation
+seeds 13–29. All four rates qualified. Eta 25 had the lowest mean cost and
+went directly into final training without an intervening manual review.
+
+The comparison reuses the existing PPO rows from `robust_comparison_v2.csv`.
+The local robust trainer now explicitly selects CPU for DQN and PPO and refuses
+to overwrite existing outputs. This run used that trainer for the new DQN
+models only. Lagrangian PPO used its separate CPU trainer. No baseline PPO
+model was retrained for this comparison.
+
+### Outcomes
+
+- (a) met. Train SLA below 5% for 5/5 seeds.
+- (b) not met. Unseen SLA below 5% for 0/5 seeds. Mean reward excluding scaling was -4734.521000.
+- (c) Report only. Mean SLA violations were 20.304000% on shift_a and 33.864000% on shift_b.
+- Secondary unseen cost averaged 7.246240 versus 8.228640 for PPO_rand_plus.
+- The constraint applies to the average SLA fraction and remains soft.

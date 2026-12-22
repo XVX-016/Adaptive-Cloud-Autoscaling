@@ -256,3 +256,59 @@
 | none | ppo_stable | 6.00 | 0.00 | -1680.00 | 0 |
 
 *Source: `frontend/public/data/replay_modes.json`*
+
+## Table 6: Lagrangian PPO vs Penalty-Based PPO
+
+Revision 5.2 followed partial seed-10 training. Codex inspected the partial training and multiplier logs before the revision, and first inspected the completed tuning results after it. The tuning evaluation used seeds 13–29.
+
+| Mode | Policy | Seeds < 5% SLA | Reward excl. scale | Avg cost | SLA violation (%) | Final lambda by seed |
+| --- | --- | --- | --- | --- | --- | --- |
+| train | PPO_fixed300k | 5/5 | -1965.85 +/- 76.49 | 6.46 +/- 0.19 | 0.21 +/- 0.24 | - |
+| train | PPO_rand_plus | 5/5 | -2220.24 +/- 67.32 | 7.87 +/- 0.27 | 0.00 +/- 0.00 | - |
+| train | PPO_lagrangian | 5/5 | -1999.47 +/- 58.89 | 6.62 +/- 0.32 | 0.22 +/- 0.27 | s0=0.007324, s1=3.754883, s2=0.000000, s3=0.000000, s4=0.239258 |
+| unseen | PPO_fixed300k | 0/5 | -6128.92 +/- 1474.16 | 7.10 +/- 0.18 | 13.27 +/- 4.70 | - |
+| unseen | PPO_rand_plus | 5/5 | -3113.62 +/- 164.24 | 8.23 +/- 0.25 | 2.49 +/- 0.69 | - |
+| unseen | PPO_lagrangian | 0/5 | -4734.52 +/- 439.72 | 7.25 +/- 0.17 | 8.69 +/- 1.58 | s0=0.007324, s1=3.754883, s2=0.000000, s3=0.000000, s4=0.239258 |
+| shift_a | PPO_fixed300k | 0/5 | -9368.88 +/- 1840.84 | 7.85 +/- 0.33 | 22.46 +/- 5.50 | - |
+| shift_a | PPO_rand_plus | 0/5 | -5710.22 +/- 470.02 | 8.67 +/- 0.19 | 10.83 +/- 1.73 | - |
+| shift_a | PPO_lagrangian | 0/5 | -8539.69 +/- 633.54 | 7.95 +/- 0.08 | 20.30 +/- 1.90 | s0=0.007324, s1=3.754883, s2=0.000000, s3=0.000000, s4=0.239258 |
+| shift_b | PPO_fixed300k | 0/5 | -15014.32 +/- 2324.02 | 9.26 +/- 0.93 | 37.02 +/- 6.40 | - |
+| shift_b | PPO_rand_plus | 0/5 | -11642.13 +/- 1257.35 | 10.10 +/- 0.14 | 28.13 +/- 4.28 | - |
+| shift_b | PPO_lagrangian | 0/5 | -13669.06 +/- 242.79 | 9.68 +/- 0.09 | 33.86 +/- 0.77 | s0=0.007324, s1=3.754883, s2=0.000000, s3=0.000000, s4=0.239258 |
+
+*Sources: `lagrangian_comparison.csv`, `robust_comparison_v2.csv`*
+
+## Table 7: Randomised DQN, fixed-workload DQN and randomised PPO
+
+| Mode | Policy | Seeds < 5% SLA | Reward excl. scale | Avg cost | SLA violation (%) |
+| --- | --- | --- | --- | --- | --- |
+| train | PPO_rand_base | 5/5 | -2167.57 +/- 32.89 | 7.64 +/- 0.13 | 0.00 +/- 0.00 |
+| train | PPO_rand_no_time | 5/5 | -2300.24 +/- 68.77 | 8.19 +/- 0.28 | 0.00 +/- 0.00 |
+| train | PPO_rand_plus | 5/5 | -2220.24 +/- 67.32 | 7.87 +/- 0.27 | 0.00 +/- 0.00 |
+| train | DQN_rand_base | 5/5 | -2283.87 +/- 86.21 | 8.12 +/- 0.35 | 0.00 +/- 0.00 |
+| train | DQN_rand_no_time | 5/5 | -2366.58 +/- 252.79 | 8.33 +/- 1.14 | 0.07 +/- 0.14 |
+| train | DQN_rand_plus | 5/5 | -2204.54 +/- 162.42 | 7.78 +/- 0.66 | 0.00 +/- 0.00 |
+| train | DQN_fixed300k | 5/5 | -2086.24 +/- 152.63 | 6.56 +/- 0.41 | 0.52 +/- 0.59 |
+| unseen | PPO_rand_base | 3/5 | -3469.84 +/- 467.37 | 8.07 +/- 0.15 | 3.81 +/- 1.65 |
+| unseen | PPO_rand_no_time | 5/5 | -3032.08 +/- 230.27 | 8.75 +/- 0.36 | 1.82 +/- 1.06 |
+| unseen | PPO_rand_plus | 5/5 | -3113.62 +/- 164.24 | 8.23 +/- 0.25 | 2.49 +/- 0.69 |
+| unseen | DQN_rand_base | 5/5 | -2995.96 +/- 271.63 | 8.62 +/- 0.30 | 1.75 +/- 0.87 |
+| unseen | DQN_rand_no_time | 3/5 | -3409.96 +/- 825.84 | 8.69 +/- 0.96 | 3.14 +/- 3.40 |
+| unseen | DQN_rand_plus | 4/5 | -2879.77 +/- 510.53 | 8.01 +/- 0.50 | 1.82 +/- 2.05 |
+| unseen | DQN_fixed300k | 1/5 | -4860.16 +/- 848.62 | 7.45 +/- 0.30 | 8.81 +/- 2.84 |
+| shift_a | PPO_rand_base | 0/5 | -6460.72 +/- 759.80 | 8.64 +/- 0.16 | 13.16 +/- 2.31 |
+| shift_a | PPO_rand_no_time | 0/5 | -5612.15 +/- 495.25 | 9.28 +/- 0.25 | 10.08 +/- 1.71 |
+| shift_a | PPO_rand_plus | 0/5 | -5710.22 +/- 470.02 | 8.67 +/- 0.19 | 10.83 +/- 1.73 |
+| shift_a | DQN_rand_base | 0/5 | -5516.97 +/- 791.65 | 9.01 +/- 0.42 | 9.86 +/- 2.56 |
+| shift_a | DQN_rand_no_time | 2/5 | -5526.89 +/- 2495.77 | 9.23 +/- 0.83 | 9.42 +/- 8.63 |
+| shift_a | DQN_rand_plus | 3/5 | -4175.73 +/- 1421.13 | 8.34 +/- 0.41 | 5.76 +/- 5.10 |
+| shift_a | DQN_fixed300k | 0/5 | -8360.84 +/- 1551.46 | 8.24 +/- 0.37 | 19.09 +/- 4.73 |
+| shift_b | PPO_rand_base | 0/5 | -11417.28 +/- 1004.89 | 10.18 +/- 0.17 | 27.16 +/- 3.27 |
+| shift_b | PPO_rand_no_time | 0/5 | -9188.04 +/- 1105.22 | 10.53 +/- 0.17 | 20.02 +/- 3.54 |
+| shift_b | PPO_rand_plus | 0/5 | -11642.13 +/- 1257.35 | 10.10 +/- 0.14 | 28.13 +/- 4.28 |
+| shift_b | DQN_rand_base | 0/5 | -13163.61 +/- 2014.41 | 10.32 +/- 0.45 | 31.86 +/- 5.90 |
+| shift_b | DQN_rand_no_time | 0/5 | -10592.20 +/- 4438.94 | 10.30 +/- 1.30 | 23.51 +/- 13.64 |
+| shift_b | DQN_rand_plus | 0/5 | -11986.56 +/- 1936.17 | 10.08 +/- 0.22 | 28.94 +/- 5.94 |
+| shift_b | DQN_fixed300k | 0/5 | -13706.58 +/- 2136.81 | 9.86 +/- 0.50 | 33.10 +/- 5.91 |
+
+*Sources: `robust_comparison_dqn.csv`, `robust_comparison_v2.csv`*
