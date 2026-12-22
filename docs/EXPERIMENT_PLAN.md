@@ -307,3 +307,25 @@ model was retrained for this comparison.
 - (c) Report only. Mean SLA violations were 20.304000% on shift_a and 33.864000% on shift_b.
 - Secondary unseen cost averaged 7.246240 versus 8.228640 for PPO_rand_plus.
 - The constraint applies to the average SLA fraction and remains soft.
+
+## Amendment 6 (2026-12-22, before training seeds 5-9)
+
+Extend the existing five-seed study after observing its results. Train every
+seed 5-9 for PPO default, stable and no-safety (100,000 steps each), and for
+PPO and DQN randomised base, no_time, plus and fixed-workload base controls
+(300,000 steps each). Include the optional DQN extension in full. Exclude
+Lagrangian PPO. Complete and report all five new seeds per variant regardless
+of results. Retry technical failures only. No early stopping, seed selection
+or retuning. Report any change in conclusions. Preserve the five-seed results
+in an appendix.
+
+Evaluate training seeds 0-9 on evaluation seeds 100-104 with the standard
+reward excluding scaling, including for no-safety. Use train and unseen for
+the 100k models and also shift_a and shift_b for all 300k models. Average
+each model over its five evaluation episodes first. For SLA violation percent,
+reward excluding scaling and average cost, report the ten-model mean,
+population standard deviation and percentile 95% bootstrap interval for the
+mean (10,000 resamples of ten training seeds with replacement, NumPy
+default_rng(20261222), common indices across variants, linear 2.5th and
+97.5th percentiles). Count models strictly below 5% SLA as x/10. Keep existing
+criteria unchanged. New training uses CPU. Earlier device choices may differ.

@@ -7,6 +7,10 @@ from src.eval.plots import generate_all_plots
 
 def main() -> None:
     """Execute full_eval, adaptation, and plots in order with a short summary."""
+    from src.eval.seed_study import custom_study
+
+    if custom_study("standard", "ppo", "dqn"):
+        return
     print("=== Step 1: Full Evaluation ===")
     run_full_eval()
 

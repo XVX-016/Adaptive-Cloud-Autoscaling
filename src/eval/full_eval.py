@@ -270,4 +270,7 @@ def _run_stable_section(
 
 
 if __name__ == "__main__":
-    run_full_eval()
+    from src.eval.seed_study import custom_study
+
+    if not custom_study("standard"):
+        run_full_eval()

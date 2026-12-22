@@ -166,7 +166,7 @@ def robust_groups() -> dict[tuple[str, str], list[Path]]:
     pattern = re.compile(r"^(dqn|ppo)_seed(\d+)_rand_(base|no_time|plus)\.zip$")
     for path in sorted(MODELS_DIR.glob("*_rand_*.zip")):
         match = pattern.match(path.name)
-        if match:
+        if match and int(match.group(2)) in range(5):
             groups.setdefault((match.group(1), match.group(3)), []).append(path)
     return groups
 
@@ -180,7 +180,7 @@ def collect_rows(config: dict[str, Any], profile: dict[str, Any]) -> list[dict[s
         paths = [
             p
             for p in sorted(MODELS_DIR.glob(f"{label.split('_')[0].lower()}_seed*_stable.zip"))
-            if "nosafety" not in p.name and "rand" not in p.name
+            if re.fullmatch(r"(ppo|dqn)_seed[0-4]_stable.zip", p.name)
         ]
         if paths:
             rows += rl_group_rows(
@@ -197,6 +197,10 @@ def collect_rows(config: dict[str, Any], profile: dict[str, Any]) -> list[dict[s
 
 def main() -> None:
     """Run the evaluation, save CSV and Markdown, and print everything."""
+    from src.eval.seed_study import custom_study
+
+    if custom_study("ppo", "dqn"):
+        return
     config = load_config("configs/config.yaml")
     profile = load_profile(config, mode="train")
     rows = collect_rows(config, profile)

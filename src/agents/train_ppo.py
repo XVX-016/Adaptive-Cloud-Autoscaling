@@ -61,6 +61,7 @@ def train_ppo(
         ent_coef=float(ppo_cfg["ent_coef"]),
         clip_range=float(ppo_cfg["clip_range"]),
         seed=seed,
+        device="cpu",
         verbose=0,
     )
 

@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import pandas as pd
 
+from src.eval.seed_summary import ten_seed_tables
+
 LOGS_DIR = Path("results/logs")
 REPLAY_PATH = Path("frontend/public/data/replay_modes.json")
 OUT_PATH = Path("docs/report_tables.md")
@@ -267,6 +269,7 @@ def main() -> None:
     sections = [
         "# Report Tables (Generated from `results/logs/` and Replay Export)",
         "",
+        *ten_seed_tables(LOGS_DIR),
         *_build_table1_baselines(),
         *_build_table2_safety_ablation(),
         *_build_table3_stable(),

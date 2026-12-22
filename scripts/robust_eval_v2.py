@@ -56,7 +56,7 @@ def inventory_md() -> str:
     found: dict[tuple[str, str], list[str]] = {}
     for path in sorted(MODELS_DIR.glob("*.zip")):
         match = pattern.match(path.name)
-        if match:
+        if match and int(match.group(2)) in range(5):
             key = (match.group(1), match.group(3))
             found.setdefault(key, []).append(f"{path.name} ({load_timesteps(path)} steps)")
     lines = ["## Model inventory (rand and fixed300k)", ""]
@@ -83,7 +83,7 @@ def rl_records(config: dict[str, Any]) -> list[dict]:
     """Evaluate the five PPO rows over four workloads, keeping model seeds apart."""
     records: list[dict] = []
     for policy, source, variant, min_steps, pattern in RL_SOURCES:
-        paths = sorted(MODELS_DIR.glob(pattern))
+        paths = [MODELS_DIR / pattern.replace("*", str(seed)) for seed in range(5)]
         paths = [p for p in paths if "nosafety" not in p.name]
         assert len(paths) == 5, f"{policy}: found {len(paths)} models, expected 5"
         for path in paths:
@@ -144,6 +144,10 @@ def write_csv(records: list[dict]) -> None:
 
 def main() -> None:
     """Run the full v2 evaluation, write the CSV and markdown report, and print it."""
+    from src.eval.seed_study import custom_study
+
+    if custom_study("ppo"):
+        return
     config = load_config(str(ROOT / "configs" / "config.yaml"))
     profile = load_profile(config, mode="train")
     records = rl_records(config) + baseline_records(config, profile)

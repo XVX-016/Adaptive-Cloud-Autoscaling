@@ -68,7 +68,16 @@ def main() -> None:
     """Run 5-seed DQN robust evaluation and write robust_comparison_dqn.csv."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed-zero-only", action="store_true", help="Preview only, no CSV")
-    preview = parser.parse_args().seed_zero_only
+    from src.eval.seed_study import DEFAULT, add_seeds, evaluate
+
+    add_seeds(parser)
+    args = parser.parse_args()
+    preview = args.seed_zero_only
+    if sorted(args.model_seeds) != DEFAULT:
+        if preview:
+            parser.error("Choose either seed-zero preview or a model-seed study")
+        evaluate("dqn", args.model_seeds)
+        return
     config = load_config("configs/config.yaml")
     all_rows: list[dict[str, Any]] = []
     for variant in (VARIANTS if preview else [*VARIANTS, "fixed300k"]):
