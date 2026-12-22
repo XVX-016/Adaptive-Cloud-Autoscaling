@@ -42,6 +42,7 @@ export const POLICY_STYLES: Record<string, PolicyStyle> = {
   ppo: { color: "#4f46e5", dashed: false, label: "PPO" },
   PPO_stable: { color: "#4f46e5", dashed: true, label: "PPO (stable)" },
   ppo_stable: { color: "#4f46e5", dashed: true, label: "PPO (stable)" },
+  ppo_rand_plus: { color: "#0ea5e9", dashed: false, label: "PPO (rand+)" },
 };
 
 export function getPolicyStyle(policy: string): PolicyStyle {
@@ -65,6 +66,7 @@ export const POLICY_LABELS: Record<string, string> = {
   "PPO (no safety)": "PPO (no safety)",
   DQN_stable: "DQN (stable)",
   PPO_stable: "PPO (stable)",
+  ppo_rand_plus: "PPO (rand+)",
 };
 
 export function policyLabel(policy: string): string {

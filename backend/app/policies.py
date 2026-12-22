@@ -43,6 +43,56 @@ class NumpyPolicy:
         return action, None
 
 
+class PlusNumpyPolicy(NumpyPolicy):
+    """Pure-NumPy MLP policy for 9D 'plus' observation variant."""
+
+    def __init__(self, npz_path: str | Path) -> None:
+        """Load weights and initialize previous-action state."""
+        super().__init__(npz_path)
+        self._prev_action: int = 1
+
+    def reset(self) -> None:
+        """Reset previous action to hold (1) at episode start."""
+        self._prev_action = 1
+
+    @staticmethod
+    def build_plus_obs(
+        base_obs: np.ndarray,
+        prev_action: int,
+        pending_count: int = 0,
+        startup_delay: int = 1,
+    ) -> np.ndarray:
+        """Expand 5D base observation to 9D plus observation."""
+        base = np.asarray(base_obs, dtype=np.float32).reshape(-1)
+        if base.shape[0] == 9:
+            return base
+        pending_norm = float(np.clip(pending_count / max(1, startup_delay), 0.0, 1.0))
+        one_hot = np.zeros(3, dtype=np.float32)
+        one_hot[int(prev_action) % 3] = 1.0
+        return np.concatenate(
+            [base, np.array([pending_norm], dtype=np.float32), one_hot]
+        ).astype(np.float32)
+
+    def predict(
+        self,
+        obs: np.ndarray,
+        deterministic: bool = True,
+        env: Any | None = None,
+    ) -> tuple[int, None]:
+        """Build 9D plus observation if needed, predict action, and update state."""
+        pending_count = len(getattr(env, "pending_vms", [])) if env is not None else 0
+        startup_delay = int(getattr(env, "startup_delay", 1)) if env is not None else 1
+        plus_obs = self.build_plus_obs(
+            obs,
+            prev_action=self._prev_action,
+            pending_count=pending_count,
+            startup_delay=startup_delay,
+        )
+        action, _ = super().predict(plus_obs, deterministic=deterministic)
+        self._prev_action = int(action)
+        return action, None
+
+
 class ThresholdPolicy:
     """Rule-based CPU threshold autoscaler reading a baseline JSON."""
 

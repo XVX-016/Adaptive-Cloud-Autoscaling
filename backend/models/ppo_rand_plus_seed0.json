@@ -1,0 +1,15 @@
+{
+  "algo": "ppo_rand_plus",
+  "type": "ppo",
+  "variant": "plus",
+  "seed_model": "ppo_seed0_rand_plus",
+  "activation": "tanh",
+  "layer_sizes": [
+    9,
+    64,
+    64,
+    3
+  ],
+  "num_layers": 3,
+  "num_timesteps": 300032
+}

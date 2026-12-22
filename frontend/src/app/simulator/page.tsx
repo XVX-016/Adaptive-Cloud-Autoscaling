@@ -21,6 +21,12 @@ import {
 import { formatNum, getPolicyStyle } from "@/lib/types";
 import { SimulatorCharts } from "@/components/simulator/simulator-charts";
 
+import robust from "../../../public/data/robust.json";
+
+const shifts = robust.filter(
+  (row) => row.policy === "PPO_rand_plus" && row.mode.startsWith("heldout:")
+);
+
 const DEFAULT_POLICIES = ["threshold", "dqn", "ppo"];
 const SPEED_OPTIONS = [1, 2, 4, 8];
 
@@ -353,6 +359,16 @@ function SimulatorContent() {
                   </label>
                 );
               })}
+              {meta?.policies.includes("ppo_rand_plus") && (
+                <p className="basis-full text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+                  <strong>PPO (rand+)</strong> trained on randomised ranges that include
+                  the &ldquo;unseen&rdquo; workload. It missed the SLA target on both held-out
+                  workloads. Across training seeds, the average share of steps over
+                  the latency limit was {shifts.map((row) =>
+                    row.sla_violation_pct_mean + "% on " + row.mode.split(":")[1]
+                  ).join(" and ")}.
+                </p>
+              )}
             </div>
           )}
         </div>

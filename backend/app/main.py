@@ -1,6 +1,7 @@
 """FastAPI backend for Safe Multi-Objective RL Cloud Autoscaling."""
 
 import os
+from copy import copy
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -11,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .env.autoscale_env import AutoscaleEnv, load_config
 from .env.replay_env import ReplayAutoscaleEnv
-from .policies import NumpyPolicy, ThresholdPolicy
+from .policies import NumpyPolicy, PlusNumpyPolicy, ThresholdPolicy
 from .schemas import (
     VALID_POLICIES,
     PolicyRollout,
@@ -48,6 +49,7 @@ def load_resources() -> None:
         "ppo": NumpyPolicy(MODELS_DIR / "ppo.npz"),
         "dqn_stable": NumpyPolicy(MODELS_DIR / "dqn_stable.npz"),
         "ppo_stable": NumpyPolicy(MODELS_DIR / "ppo_stable.npz"),
+        "ppo_rand_plus": PlusNumpyPolicy(MODELS_DIR / "ppo_rand_plus_seed0.npz"),
         "threshold": ThresholdPolicy(CONFIG_DIR / "best_baseline.json"),
     }
     state.loaded = True
@@ -80,7 +82,10 @@ def _run_episode(
     seed: int | None = None,
 ) -> PolicyRollout:
     """Run a single deterministic episode and collect per-step + summary metrics."""
-    if isinstance(policy, ThresholdPolicy):
+    if isinstance(policy, PlusNumpyPolicy):
+        # Share immutable weights while keeping previous actions local to this request.
+        policy = copy(policy)
+    if hasattr(policy, "reset"):
         policy.reset()
 
     obs, _ = env.reset(seed=seed)
@@ -99,7 +104,10 @@ def _run_episode(
 
     done = False
     while not done:
-        action, _ = policy.predict(obs, deterministic=True)
+        if isinstance(policy, PlusNumpyPolicy):
+            action, _ = policy.predict(obs, deterministic=True, env=env)
+        else:
+            action, _ = policy.predict(obs, deterministic=True)
         obs, _reward, terminated, truncated, info = env.step(int(action))
         done = bool(terminated or truncated)
 
