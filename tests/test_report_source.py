@@ -46,9 +46,16 @@ def test_table_eight_against_logs() -> None:
 
 def test_report_is_current() -> None:
     """Keep the registration abstract, analysis and unedited source tables together."""
-    from scripts.make_report import render
+    from scripts.make_report import build_report, render
 
     source = Path("docs/report_tables.md").read_text(encoding="utf8")
     report = Path("docs/REPORT.md").read_text(encoding="utf8")
     assert report == render(source)
-    assert report.endswith(source[source.index("## Table 8:"):])
+    tables = source[source.index("## Table 8:"):]
+    assert report.count(tables) == 1
+    main, shadow = report.split("## Appendix B. Kubernetes shadow experiment")
+    assert main.rstrip().endswith(tables.rstrip())
+    assert "Kubernetes" not in main
+    assert "Timing during latency violations" in shadow
+    raw = Path("docs/report_tables.md").read_bytes()
+    assert build_report().count(raw[raw.index(b"## Table 8:"):]) == 1
