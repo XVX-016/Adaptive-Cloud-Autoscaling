@@ -193,6 +193,75 @@ def _build_table5_replay() -> list[str]:
     return lines
 
 
+def _build_table6_lagrangian() -> list[str]:
+    """Build Table 6 (Lagrangian PPO vs PPO_rand_plus and PPO_fixed300k)."""
+    lag_src = LOGS_DIR / "lagrangian_comparison.csv"
+    rob_src = LOGS_DIR / "robust_comparison_v2.csv"
+    lines = ["## Table 6: Lagrangian PPO vs Penalty-Based PPO", ""]
+    if not lag_src.exists():
+        lines.extend([
+            f"*Pending: `{lag_src.as_posix()}` not yet generated (run training and `python -m src.eval.lagrangian_eval`).*",
+            "",
+        ])
+        return lines
+
+    lines.extend([
+        "Revision 5.2 followed partial seed-10 training. Codex inspected the partial "
+        "training and multiplier logs before the revision, and first inspected the "
+        "completed tuning results after it. The tuning evaluation used seeds 13–29.",
+        "",
+    ])
+    lag_df = pd.read_csv(lag_src)
+    rob_df = pd.read_csv(rob_src)
+    rows = []
+    for mode, group in lag_df.groupby("mode"):
+        group = group.sort_values("model_seed")
+        if group.model_seed.tolist() != list(range(5)):
+            raise ValueError(f"Incomplete Lagrangian group: {mode}")
+        row = dict(mode=mode, policy="PPO_lagrangian", n=5,
+                   seeds_under_sla=int((group.sla_violation_pct < 5).sum()),
+                   lambdas=", ".join(f"s{r.model_seed}={r.final_lambda:.6f}" for r in group.itertuples()))
+        for metric in ("reward_excl_scale", "avg_cost", "sla_violation_pct"):
+            row[metric + "_mean"] = group[metric].mean()
+            row[metric + "_std"] = group[metric].std(ddof=0)
+        rows.append(row)
+    controls = rob_df[rob_df.policy.isin(["PPO_rand_plus", "PPO_fixed300k"])]
+    return lines + _comparison_rows(pd.concat([controls, pd.DataFrame(rows)]), lag_src, True)
+
+
+def _comparison_rows(df: pd.DataFrame, source: Path, show_lambda: bool) -> list[str]:
+    """Use common metrics, population deviations and the v2 mode names."""
+    headers = ["Mode", "Policy", "Seeds < 5% SLA", "Reward excl. scale", "Avg cost", "SLA violation (%)"]
+    if show_lambda:
+        headers.append("Final lambda by seed")
+    lines = ["| " + " | ".join(headers) + " |", "| " + " | ".join(["---"] * len(headers)) + " |"]
+    modes = df["mode"].str.replace("heldout:", "", regex=False)
+    for mode in ["train", "unseen", "shift_a", "shift_b"]:
+        group = df[modes == mode]
+        if len(group) != (3 if show_lambda else 7) or group.policy.duplicated().any() or not group.n.eq(5).all():
+            raise ValueError(f"Incomplete comparison for {mode}")
+        for _, row in group.iterrows():
+            cells = [mode, row["policy"], f"{int(row['seeds_under_sla'])}/{int(row['n'])}"]
+            for metric in ("reward_excl_scale", "avg_cost", "sla_violation_pct"):
+                cells.append(_fmt_pm(row[metric + "_mean"], row[metric + "_std"]))
+            if show_lambda:
+                cells.append(row["lambdas"] if pd.notna(row["lambdas"]) else "-")
+            lines.append("| " + " | ".join(cells) + " |")
+    return lines + ["", f"*Sources: `{source.name}`, `robust_comparison_v2.csv`*", ""]
+
+
+def _build_table7_dqn_robust() -> list[str]:
+    """Compare DQN variants and the fixed control with corresponding PPO runs."""
+    src = LOGS_DIR / "robust_comparison_dqn.csv"
+    lines = ["## Table 7: Randomised DQN, fixed-workload DQN and randomised PPO", ""]
+    if not src.exists():
+        return lines + ["*Pending five training seeds for each DQN variant and the fixed control.*", ""]
+    dqn = pd.read_csv(src).rename(columns={"n_seeds": "n", "seeds_under_5": "seeds_under_sla"})
+    ppo = pd.read_csv(LOGS_DIR / "robust_comparison_v2.csv")
+    controls = ppo[ppo.policy.isin(["PPO_rand_base", "PPO_rand_no_time", "PPO_rand_plus"])]
+    return lines + _comparison_rows(pd.concat([controls, dqn]), src, False)
+
+
 def main() -> None:
     """Generate docs/report_tables.md from results/logs and replay_modes.json."""
     sections = [
@@ -204,6 +273,8 @@ def main() -> None:
         *_build_table4_robust(),
         *_build_shield_table(),
         *_build_table5_replay(),
+        *_build_table6_lagrangian(),
+        *_build_table7_dqn_robust(),
     ]
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text("\n".join(sections), encoding="utf-8")

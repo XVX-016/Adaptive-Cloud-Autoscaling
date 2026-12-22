@@ -68,6 +68,7 @@ def build_model(algo: str, vec_env: VecNormalize, config: dict[str, Any], seed: 
             exploration_fraction=float(cfg["exploration_fraction"]),
             target_update_interval=int(cfg["target_update_interval"]),
             seed=seed,
+            device="cpu",
             verbose=0,
         )
     if algo == "ppo":
@@ -83,6 +84,7 @@ def build_model(algo: str, vec_env: VecNormalize, config: dict[str, Any], seed: 
             ent_coef=float(cfg["ent_coef"]),
             clip_range=float(cfg["clip_range"]),
             seed=seed,
+            device="cpu",
             verbose=0,
         )
     raise ValueError(f"Unsupported algorithm: {algo}")
@@ -119,6 +121,8 @@ def train_robust(
     tag = robust_tag(algo, seed, variant, fixed_workload=fixed_workload)
     model_path = Path(out_dir) / "models" / f"{tag}.zip"
     log_path = Path(out_dir) / "logs" / f"{tag}.csv"
+    if model_path.exists() or model_path.with_suffix(".json").exists() or log_path.exists():
+        raise FileExistsError(f"Existing training artifacts for {tag}")
     os.makedirs(model_path.parent, exist_ok=True)
 
     model = build_model(algo, vec_env, config, seed)
