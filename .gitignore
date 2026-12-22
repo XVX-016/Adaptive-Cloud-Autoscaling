@@ -24,3 +24,4 @@ goal.d
 !backend/app/env/**
 backend/app/env/__pycache__/
 results/logs/_quarantine_shield/
+k8s/weights/

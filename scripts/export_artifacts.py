@@ -71,43 +71,50 @@ def export_models() -> None:
     BACKEND_MODELS.mkdir(parents=True, exist_ok=True)
     for algo in ("dqn", "ppo", "dqn_stable", "ppo_stable"):
         stem, best_rew = _pick_best_seed(algo)
-        model_path = MODELS_DIR / f"{stem}.zip"
-        assert_full_models([model_path])
-        is_ppo = algo.startswith("ppo")
-        model = PPO.load(model_path, device="cpu") if is_ppo else DQN.load(model_path, device="cpu")
+        export_policy(stem, algo, BACKEND_MODELS, best_rew)
 
-        arrays: dict[str, np.ndarray] = {}
-        layer_sizes: list[int] = []
-        if is_ppo:
-            net = model.policy.mlp_extractor.policy_net
-            activation = _activation_name(net)
-            linears = [m for m in net.modules() if isinstance(m, nn.Linear)]
-            linears.append(model.policy.action_net)
-        else:
-            net = model.q_net.q_net
-            activation = _activation_name(net)
-            linears = [m for m in net.modules() if isinstance(m, nn.Linear)]
 
-        for idx, layer in enumerate(linears):
-            arrays[f"w{idx}"] = layer.weight.detach().cpu().numpy().astype(np.float32)
-            arrays[f"b{idx}"] = layer.bias.detach().cpu().numpy().astype(np.float32)
-            if idx == 0:
-                layer_sizes.append(int(layer.in_features))
-            layer_sizes.append(int(layer.out_features))
+def export_policy(stem: str, algo: str, destination: Path, best_rew: float | None = None) -> None:
+    """Export a named checkpoint without copying unrelated assets."""
+    destination.mkdir(parents=True, exist_ok=True)
+    model_path = MODELS_DIR / f"{stem}.zip"
+    assert_full_models([model_path])
+    is_ppo = algo.startswith("ppo")
+    model = PPO.load(model_path, device="cpu") if is_ppo else DQN.load(model_path, device="cpu")
 
-        np.savez(BACKEND_MODELS / f"{algo}.npz", **arrays)
-        meta: dict[str, Any] = {
-            "algo": algo,
-            "type": "ppo" if is_ppo else "dqn",
-            "seed_model": stem,
-            "best_reward": best_rew,
-            "activation": activation,
-            "layer_sizes": layer_sizes,
-            "num_layers": len(linears),
-            "num_timesteps": int(model.num_timesteps),
-        }
-        with (BACKEND_MODELS / f"{algo}.json").open("w", encoding="utf-8") as f:
-            json.dump(meta, f, indent=2)
+    arrays: dict[str, np.ndarray] = {}
+    layer_sizes: list[int] = []
+    if is_ppo:
+        net = model.policy.mlp_extractor.policy_net
+        activation = _activation_name(net)
+        linears = [m for m in net.modules() if isinstance(m, nn.Linear)]
+        linears.append(model.policy.action_net)
+    else:
+        net = model.q_net.q_net
+        activation = _activation_name(net)
+        linears = [m for m in net.modules() if isinstance(m, nn.Linear)]
+
+    for idx, layer in enumerate(linears):
+        arrays[f"w{idx}"] = layer.weight.detach().cpu().numpy().astype(np.float32)
+        arrays[f"b{idx}"] = layer.bias.detach().cpu().numpy().astype(np.float32)
+        if idx == 0:
+            layer_sizes.append(int(layer.in_features))
+        layer_sizes.append(int(layer.out_features))
+
+    np.savez(destination / f"{algo}.npz", **arrays)
+    meta: dict[str, Any] = {
+        "algo": algo,
+        "type": "ppo" if is_ppo else "dqn",
+        "seed_model": stem,
+        "activation": activation,
+        "layer_sizes": layer_sizes,
+        "num_layers": len(linears),
+        "num_timesteps": int(model.num_timesteps),
+    }
+    if best_rew is not None:
+        meta["best_reward"] = best_rew
+    with (destination / f"{algo}.json").open("w", encoding="utf-8") as f:
+        json.dump(meta, f, indent=2)
 
 
 def copy_configs_and_env() -> None:
@@ -212,10 +219,10 @@ def export_frontend_assets() -> None:
 
     curves: dict[str, list[dict[str, float]]] = {}
     patterns = {
-        "dqn": "dqn_seed[0-9].csv",
-        "ppo": "ppo_seed[0-9].csv",
-        "dqn_stable": "dqn_seed[0-9]_stable.csv",
-        "ppo_stable": "ppo_seed[0-9]_stable.csv",
+        "dqn": "dqn_seed[0-4].csv",
+        "ppo": "ppo_seed[0-4].csv",
+        "dqn_stable": "dqn_seed[0-4]_stable.csv",
+        "ppo_stable": "ppo_seed[0-4]_stable.csv",
     }
     for algo, pat in patterns.items():
         by_step: dict[int, list[float]] = {}

@@ -1,0 +1,76 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: cpu-service}
+data:
+  serve.py: |
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    import time
+    from threading import Thread
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            """Spend eight milliseconds of CPU on a request."""
+            if self.path != '/ready':
+                end = time.process_time() + .008
+                while time.process_time() < end:
+                    pass
+            self.send_response(204)
+            self.end_headers()
+
+        def log_message(self, *args: object) -> None:
+            """Do not write a line per request."""
+    HTTPServer.request_queue_size = 128
+    service = HTTPServer(('', 8000), Handler)
+    health = HTTPServer(('', 8001), Handler)
+    Thread(target=health.serve_forever, daemon=True).start()
+    service.serve_forever()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: cpu}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: cpu}
+  template:
+    metadata:
+      labels: {app: cpu}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 1
+      containers:
+      - name: cpu
+        image: python:3.12-alpine
+        imagePullPolicy: Never
+        command: [python, /app/serve.py]
+        resources:
+          requests: {cpu: 200m, memory: 32Mi}
+          limits: {cpu: 200m, memory: 64Mi}
+        readinessProbe:
+          httpGet: {path: /ready, port: 8001}
+          periodSeconds: 1
+          failureThreshold: 5
+        volumeMounts:
+        - {name: code, mountPath: /app}
+      volumes:
+      - name: code
+        configMap: {name: cpu-service}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: cpu}
+spec:
+  selector: {app: cpu}
+  ports:
+  - {port: 8000, targetPort: 8000}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: traffic}
+spec:
+  automountServiceAccountToken: false
+  terminationGracePeriodSeconds: 1
+  containers:
+  - name: traffic
+    image: python:3.12-alpine
+    imagePullPolicy: Never
+    command: [sleep, "10800"]
