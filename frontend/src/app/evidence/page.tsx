@@ -124,7 +124,14 @@ export default function EvidencePage() {
             Evidence
           </h1>
           <p className="text-base leading-[1.6] text-neutral-600 dark:text-neutral-400">
-            Quantitative evaluation across train, unseen, ablation, and stable modes.
+            These tables use training seeds 0–4.{" "}
+            <a
+              className="underline underline-offset-4"
+              href="https://github.com/XVX-016/Adaptive-Cloud-Autoscaling/blob/main/docs/report_tables.md#table-8-ten-training-seeds"
+            >
+              Table 8 in the report
+            </a>{" "}
+            extends selected PPO and DQN comparisons to ten training seeds (0–9).
           </p>
         </div>
 
@@ -183,7 +190,7 @@ export default function EvidencePage() {
             <li>Fixed random seeds across NumPy, PyTorch, and Gymnasium environments.</li>
             <li>Fresh evaluation seeds separated from training seeds.</li>
             <li>Raw-unit rewards reported alongside SLA violation and scaling counts.</li>
-            <li>5 training seeds for main runs; 3 seeds for ablation runs.</li>
+            <li>Five training seeds for the main and ablation results shown here.</li>
           </ul>
         </div>
 

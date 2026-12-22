@@ -2,6 +2,10 @@
 
 Safe multi-objective reinforcement learning (DQN and PPO) for adaptive cloud VM autoscaling, balancing compute cost, latency SLA compliance, and scaling stability. Includes a FastAPI inference backend and a Next.js interactive dashboard.
 
+## Ten-seed study
+
+Read the [report and registration abstract](docs/REPORT.md) and [Table 8](docs/report_tables.md#table-8-ten-training-seeds) for the ten-seed results. The Evidence page and the earlier comparisons below retain training seeds 0–4. Table 8 extends the selected PPO and DQN comparisons to seeds 0–9. The same evaluation seeds are used throughout the extension.
+
 ## Overview
 
 Cloud autoscalers must provision enough VMs to meet latency SLAs during traffic spikes while avoiding over-provisioning costs and erratic scaling oscillations. This project trains DQN and PPO agents in a custom Gymnasium environment with a 2-step VM startup delay, a safety penalty for SLA violations, and an optional scaling-stability penalty (`w_scale = 2.0`). We compare them against a tuned threshold baseline across synthetic training/unseen workloads and a real-world Azure Functions trace.
@@ -15,9 +19,9 @@ Cloud autoscalers must provision enough VMs to meet latency SLAs during traffic 
 
 ## Problem and Environment
 
-The environment (`src/env/autoscaler_env.py`, configured via `configs/config.yaml`) models a discrete-time VM cluster with `episode_len = 500`, `min_vms = 1`, `max_vms = 20`, `initial_vms = 2`, `startup_delay = 2` steps, `vm_capacity = 50.0` req/step, `vm_cost_per_step = 1.0`, `sla_latency_threshold = 100.0` ms, `base_latency_ms = 10.0`, `queue_latency_factor = 0.5`, and `max_queue_len = 1000.0`.
+The environment (`src/env/autoscale_env.py`, configured via `configs/config.yaml`) models a discrete-time VM cluster with `episode_len = 500`, `min_vms = 1`, `max_vms = 20`, `initial_vms = 2`, `startup_delay = 2` steps, `vm_capacity = 50.0` req/step, `vm_cost_per_step = 1.0`, `sla_latency_threshold = 100.0` ms, `base_latency_ms = 10.0`, `queue_latency_factor = 0.5`, and `max_queue_len = 1000.0`.
 
-- **State:** Observation vector including normalized queue length, active VMs, pending VMs (startup delay), current latency, and arrival-rate trend (`trend_window = 5`).
+- **State:** Observation vector including normalized CPU utilization, queue length, active VMs, episode time, and arrival-rate trend (`trend_window = 5`).
 - **Actions:** Discrete `{-1, 0, +1}` (scale down by 1 VM, hold, scale up by 1 VM), clamped to `[min_vms, max_vms]`.
 - **Reward terms and weights (`configs/config.yaml`):**
   - `w_cost = 0.5` (per-step VM cost)
@@ -36,7 +40,7 @@ The environment (`src/env/autoscaler_env.py`, configured via `configs/config.yam
 ## Evaluation Protocol
 
 - **Evaluation seeds:** Fresh seeds `100–104` (`eval_seeds: [100, 101, 102, 103, 104]`).
-- **Training seeds:** `5` seeds (`0–4`) for main, stable, and safety-ablation (`no safety`) runs.
+- **Training seeds:** The original comparisons use seeds 0–4. The extension uses seeds 0–9 for default, stable and no-safety PPO and all 300k PPO and DQN comparisons.
 - **Rewards:** Reported in raw environment units (`Reward (excl. scale)` excludes the `w_scale` term for fair comparison).
 - **Inference parity:** Backend (`backend/`) loads exported NumPy weights without `torch` or `stable-baselines3`, verified by parity tests.
 
@@ -254,7 +258,7 @@ Domain randomisation ablates training steps, not just the workload. `PPO_fixed30
 | PPO_rand_no_time | 0.00 ± 0.00 (5/5) | 1.82 ± 1.06 (5/5) | 10.08 ± 1.71 (0/5) | 20.02 ± 3.54 (0/5) | -3032.08 ± 230.27 |
 | PPO_rand_plus | 0.00 ± 0.00 (5/5) | 2.49 ± 0.69 (5/5) | 10.83 ± 1.73 (0/5) | 28.13 ± 4.28 (0/5) | -3113.62 ± 164.24 |
 
-The unseen workload lies inside the randomised training ranges; shift_a and shift_b lie outside and are not solved. Bootstrap CIs over the 5 model seeds, `PPO_rand_plus` minus `PPO_fixed300k` on unseen: SLA -10.77 points, 95% CI [-15.34, -7.25]; reward +3010.12, 95% CI [+1934.36, +4450.81]. Both intervals exclude 0, so randomisation, not more steps, explains the unseen improvement. Criterion (b) holds for `PPO_rand_plus` (-2220.24 ± 67.32, 4 of 5 seeds at or above -2250) and `PPO_rand_base`, but not for `PPO_rand_no_time` (-2300.24 ± 68.77). Scheduled tuned on `randomized_train` still beats the best randomised PPO on unseen reward (-2585.62 ± 7.81 against -3032.08 ± 230.27). The DQN randomised variants have one seed each, so they do not support a claim.
+The unseen workload lies inside the randomised training ranges; shift_a and shift_b lie outside and are not solved. Bootstrap CIs over the 5 model seeds, `PPO_rand_plus` minus `PPO_fixed300k` on unseen: SLA -10.77 points, 95% CI [-15.34, -7.25]; reward +3010.12, 95% CI [+1934.36, +4450.81]. Both intervals exclude 0, so randomisation, not more steps, explains the unseen improvement. Criterion (b) holds for `PPO_rand_plus` (-2220.24 ± 67.32, 4 of 5 seeds at or above -2250) and `PPO_rand_base`, but not for `PPO_rand_no_time` (-2300.24 ± 68.77). Scheduled tuned on `randomized_train` still beats the best randomised PPO on unseen reward (-2585.62 ± 7.81 against -3032.08 ± 230.27). Table 8 supersedes this preliminary comparison and includes all three randomised DQN variants and their fixed control over ten training seeds.
 
 ## Findings
 

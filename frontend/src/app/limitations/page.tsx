@@ -19,7 +19,7 @@ const LIMITATIONS = [
   {
     title: "Unseen success is interpolation",
     detail:
-      "The unseen workload lies inside the randomised training ranges, so randomised PPO holds the SLA there (PPO_rand_plus 2.49% and PPO_rand_no_time 1.82%, 5 of 5 seeds under 5%). The two shifted configs lie outside every range and are not solved: every PPO variant is above 5% SLA on every seed (10.08-22.46% on shift_a, 20.02-37.02% on shift_b). This is not evidence for unseen workload shapes in general.",
+      "In the original five-seed study, the unseen workload lies inside the randomised training ranges, so randomised PPO holds the SLA there (PPO_rand_plus 2.49% and PPO_rand_no_time 1.82%, 5 of 5 seeds under 5%). The two shifted configs lie outside every range and are not solved: every PPO variant is above 5% SLA on every seed (10.08-22.46% on shift_a, 20.02-37.02% on shift_b). This is not evidence for unseen workload shapes in general.",
   },
   {
     title: "Baseline tuning on the same workload family",
@@ -32,9 +32,9 @@ const LIMITATIONS = [
       "Comparisons are against re-implemented baselines in a simulator; results may not transfer to real autoscalers or clusters.",
   },
   {
-    title: "Smaller seed count for ablation",
+    title: "Training seed coverage",
     detail:
-      "Ablation experiments were run with 3 random seeds, whereas main training runs used 5 seeds.",
+      "The dashboard shows the original five training seeds. Table 8 extends selected comparisons to ten seeds with the same five evaluation workloads.",
   },
   {
     title: "Overlapping spike windows",
