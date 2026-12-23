@@ -1,0 +1,26 @@
+Five more training seeds changed which of my cloud autoscalers came out ahead.
+
+When I first tested two PPO variants for ScaleIQ, the version without a clock had the higher average reward on a new workload. After I doubled the number of training seeds from five to ten, the version that could see pending capacity and its previous action took the lead.
+
+Their confidence intervals overlapped. I wouldn’t pick a winner from those results.
+
+What held up was the benefit of varying demand during training.
+
+I gave each model the same budget of 300,000 steps and compared fixed workload parameters with parameters that changed every episode. On a new simulated workload, the share of steps above the 100 ms latency limit fell for both algorithms.
+
+PPO: 11.48% to 3.89%
+DQN: 10.98% to 1.73%
+
+Both randomised policies used more virtual machines. And when I pushed background demand and burst size beyond the training ranges, none of the 80 models in that study met the 5% violation target.
+
+I also replayed an Azure Functions trace on a local Kubernetes cluster. PPO suggested replica counts while the Horizontal Pod Autoscaler stayed in control. In 450 of 500 intervals, the oldest CPU reading had the same timestamp as before.
+
+That leaves me with a question for the next experiment. How much does an autoscaling policy lose when it has to act on delayed measurements?
+
+Live demo
+https://adaptive-cloud-autoscaling.vercel.app
+
+Full report and code
+https://github.com/XVX-016/Adaptive-Cloud-Autoscaling/blob/main/docs/REPORT.md
+
+#ReinforcementLearning #CloudComputing #Kubernetes
